@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sojourner — Cobalu</title>
+  <meta name="description" content="Sojourner is a continuous threat exposure management tool: it discovers what an organization exposes, then safely validates which exposures are reachable.">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090c16" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Cobalu home"><i></i>Cobalu</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#tools" aria-current="page">Tools</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="product-hero">
+      <div class="wrap">
+        <a class="label back rise" href="index.html#tools">← All tools</a>
+        <span class="label kind rise"><b>04</b> / Asset and exposure scanning</span>
+        <h1 class="display rise d1">Sojour<em>ner</em></h1>
+        <p class="lede rise d2">Continuous threat exposure management in one tool. Discovery maps what an organization exposes to the internet. Validation confirms which of those exposures an attacker could actually reach, using read-only probes inside an authorized scope.</p>
+        <dl class="facts rise d3">
+          <div><dt>Status</dt><dd>In development, 96 tests</dd></div>
+          <div><dt>Interface</dt><dd>Web dashboard and REST API</dd></div>
+          <div><dt>Model</dt><dd>Local via Ollama, for finding enrichment</dd></div>
+          <div><dt>Stack</dt><dd>Python, FastAPI</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Discovery</span>
+        <div>
+          <div class="section-head">
+            <h2 class="title">Seven views of one attack surface.</h2>
+          </div>
+          <div class="grid three">
+            <div class="item"><h3>Domain</h3><p>DNS records, subdomains, and email configuration.</p></div>
+            <div class="item"><h3>Code</h3><p>Public repositories and secrets left in them.</p></div>
+            <div class="item"><h3>Employees</h3><p>Staff footprint and breach exposure.</p></div>
+            <div class="item"><h3>Ports</h3><p>Exposed ports and the services behind them.</p></div>
+            <div class="item"><h3>Cloud</h3><p>Publicly reachable cloud storage.</p></div>
+            <div class="item"><h3>Social</h3><p>The organization's social media footprint.</p></div>
+            <div class="item"><h3>Documents</h3><p>Metadata leaked in published files.</p></div>
+            <div class="item"><h3>Correlation</h3><p>Findings from every scan and both stages are linked into one picture of each asset.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Validation</span>
+        <div>
+          <div class="section-head">
+            <h2 class="title">A probe is sent only when two things are true.</h2>
+          </div>
+          <ol class="steps">
+            <li><div><h3>The host is in scope</h3><p>Scope is an allow-list: the target itself, or an asset that discovery attributed to it. Lookalike domains and coincidentally named third-party buckets are excluded.</p></div></li>
+            <li><div><h3>The scan is authorized</h3><p>Each scan must be individually authorized, and a platform-wide kill switch must be on. Both default to off.</p></div></li>
+          </ol>
+          <p class="specimen-note">If either check fails, the engine runs dry: it reports what it would have validated and sends nothing. Checks are limited to non-destructive confirmations, such as a safe Heartbleed probe or detecting an unauthenticated database. The answer is confirmed or not confirmed, with no exploitation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Sample</span>
+        <div>
+          <div class="specimen">
+            <header><span>A full, authorized scan</span><span>REST API</span></header>
+<pre><code><span class="k">$</span> curl -X POST http://127.0.0.1:8000/api/v1/scans \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "scan_type":  "sojourner",
+      "target":     "example.com",
+      "authorized": true
+    }'
+
+<span class="c"># discovery  →  scope gate  →  validation, in one pass</span></code></pre>
+          </div>
+          <p class="specimen-note">Validation reuses the ports discovery already found instead of scanning again. Proven exposures are tagged so they stand apart from everything that is merely visible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding:0">
+      <div class="wrap">
+        <a class="next" href="network-analyst.html">
+          <div><span class="label">Next <b>/</b> 01</span><h2>Network Analyst</h2></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Cobalu</span>
+      <nav aria-label="Tools">
+        <a href="network-analyst.html">Network Analyst</a>
+        <a href="pinecone.html">PineCone</a>
+        <a href="renegade.html">Renegade</a>
+        <a href="sojourner.html">Sojourner</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

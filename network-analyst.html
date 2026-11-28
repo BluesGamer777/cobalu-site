@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Analyst — Cobalu</title>
+  <meta name="description" content="Network Analyst reads a packet capture with a local language model and explains how the traffic works, citing packets and protocol RFCs.">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090c16" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Cobalu home"><i></i>Cobalu</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#tools" aria-current="page">Tools</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="product-hero">
+      <div class="wrap">
+        <a class="label back rise" href="index.html#tools">← All tools</a>
+        <span class="label kind rise"><b>01</b> / Packet capture analysis</span>
+        <h1 class="display rise d1">Network <em>Analyst</em></h1>
+        <p class="lede rise d2">Upload a packet capture. A local model describes how the traffic works: the protocol stack, the shape of each flow, the timing, and what it depends on. Every observation points back to the evidence behind it.</p>
+        <dl class="facts rise d3">
+          <div><dt>Status</dt><dd>Working prototype</dd></div>
+          <div><dt>Input</dt><dd>pcap and pcapng captures</dd></div>
+          <div><dt>Model</dt><dd>Gemma, served locally by Ollama</dd></div>
+          <div><dt>Stack</dt><dd>Python, FastAPI, tshark, ChromaDB</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">What it does</span>
+        <div class="grid">
+          <div class="item">
+            <h3>Characterizes a capture</h3>
+            <p>Protocol hierarchy, the TCP, UDP and QUIC mix, TLS versions and ALPN tokens, and what stack those imply.</p>
+          </div>
+          <div class="item">
+            <h3>Finds the rhythm</h3>
+            <p>Detects periodic contact with each destination, such as heartbeats, polling and sync intervals, and profiles payload sizes and throughput over time.</p>
+          </div>
+          <div class="item">
+            <h3>Reads packets closely</h3>
+            <p>Select a range of packets and the model reconstructs the exchange step by step from the full dissection: flags, sequence numbers, handshake messages.</p>
+          </div>
+          <div class="item">
+            <h3>Cites the standards</h3>
+            <p>A searchable library of protocol RFCs (QUIC, TLS 1.3, HTTP/2 and HTTP/3, TCP) is retrieved alongside the capture, and answers cite their sources.</p>
+          </div>
+          <div class="item">
+            <h3>Answers follow-ups</h3>
+            <p>Each capture is a conversation. Ask a question, filter by protocol or display filter, and pick the thread up later.</p>
+          </div>
+          <div class="item">
+            <h3>Keeps the capture private</h3>
+            <p>Parsing and inference happen on your machine. Looking up where a public IP belongs is off until you switch it on, and private addresses are never sent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">How it works</span>
+        <ol class="steps">
+          <li><div><h3>Parse</h3><p>tshark dissects the capture into protocol counts, flows, DNS names, TLS server names, and timing.</p></div></li>
+          <li><div><h3>Summarize</h3><p>The parser condenses that into a compact profile: top flows, periodicity per destination, size percentiles, and a throughput timeline.</p></div></li>
+          <li><div><h3>Retrieve</h3><p>Relevant passages are pulled from the RFC library, with optional web context for unfamiliar hosts.</p></div></li>
+          <li><div><h3>Explain</h3><p>The local model streams its analysis, showing its reasoning and its answer separately, with citations.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Sample</span>
+        <div>
+          <div class="specimen">
+            <header><span>The analyst's brief</span><span>analyst.py</span></header>
+<pre><code><span class="c"># What the model is asked to produce for every capture</span>
+
+<span class="k">1</span>  Transport and protocol profile
+   <span class="c">hierarchy, TCP/UDP/QUIC mix, TLS versions, ALPN</span>
+<span class="k">2</span>  Flow signatures
+   <span class="c">duration, throughput, packet counts, payload sizes</span>
+<span class="k">3</span>  Temporal structure
+   <span class="c">heartbeats, polling cadence, sync intervals</span>
+<span class="k">4</span>  Dependency map
+   <span class="c">hosts resolved by DNS, contacted by SNI, CDNs, backends</span>
+<span class="k">5</span>  What is distinctive
+   <span class="c">non-standard ports, unusual transports, custom ALPN</span></code></pre>
+          </div>
+          <p class="specimen-note">The operating principle, from the source: assume nothing, and let the traffic tell you how the system behaves. The output is a description of the traffic, with uncertainty noted instead of guessed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding:0">
+      <div class="wrap">
+        <a class="next" href="pinecone.html">
+          <div><span class="label">Next <b>/</b> 02</span><h2>PineCone</h2></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Cobalu</span>
+      <nav aria-label="Tools">
+        <a href="network-analyst.html">Network Analyst</a>
+        <a href="pinecone.html">PineCone</a>
+        <a href="renegade.html">Renegade</a>
+        <a href="sojourner.html">Sojourner</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

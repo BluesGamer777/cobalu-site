@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PineCone — Cobalu</title>
+  <meta name="description" content="PineCone is a local-first network guardian: it finds every device on a home network, flags real problems, and explains how to fix them in plain language.">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090c16" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Cobalu home"><i></i>Cobalu</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#tools" aria-current="page">Tools</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="product-hero">
+      <div class="wrap">
+        <a class="label back rise" href="index.html#tools">← All tools</a>
+        <span class="label kind rise"><b>02</b> / AI network monitoring</span>
+        <h1 class="display rise d1">Pine<em>Cone</em></h1>
+        <p class="lede rise d2">A network guardian for households without a security team. PineCone finds every device on the network, says what each one is, spots real problems, and walks you through the fix in plain language. An AI analyst answers questions about what it found.</p>
+        <dl class="facts rise d3">
+          <div><dt>Status</dt><dd>All planned phases built, 56 tests</dd></div>
+          <div><dt>Runs on</dt><dd>A home PC or a Raspberry Pi</dd></div>
+          <div><dt>Model</dt><dd>Local via Ollama. Cloud is opt-in.</dd></div>
+          <div><dt>Stack</dt><dd>Python, FastAPI, SQLite, scapy</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">What it does</span>
+        <div class="grid">
+          <div class="item">
+            <h3>Finds every device</h3>
+            <p>ARP sweeps, mDNS and SSDP listening, and vendor lookup build an inventory, then fingerprinting names the device type and brand.</p>
+          </div>
+          <div class="item">
+            <h3>Flags what matters</h3>
+            <p>A rules engine produces findings with a severity and a confidence score. It is deliberately conservative, because false alarms cost trust.</p>
+          </div>
+          <div class="item">
+            <h3>Guides the fix</h3>
+            <p>Each finding comes with step-by-step, device-specific instructions. Port numbers and technical detail sit behind an advanced toggle.</p>
+          </div>
+          <div class="item">
+            <h3>Answers questions</h3>
+            <p>Ask "is my TV safe?" and the analyst answers from the last scan. It writes a nightly health digest in plain English.</p>
+          </div>
+          <div class="item">
+            <h3>Watches in the background</h3>
+            <p>Scheduled scans notice new devices and new findings, and notify you through ntfy, Pushover, or email.</p>
+          </div>
+          <div class="item">
+            <h3>Stays at home</h3>
+            <p>The dashboard binds to localhost only. There is no cloud storage and no log shipping, and it does not need admin rights to run.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Sample</span>
+        <div>
+          <div class="specimen">
+            <header><span>Command line</span><span>pinecone</span></header>
+<pre><code><span class="k">$</span> pinecone setup                 <span class="c"># guided first-run wizard</span>
+<span class="k">$</span> pinecone scan                  <span class="c"># scan the network now</span>
+<span class="k">$</span> pinecone scan --demo           <span class="c"># try it on built-in sample devices</span>
+<span class="k">$</span> pinecone serve                 <span class="c"># dashboard at http://127.0.0.1:8787</span>
+<span class="k">$</span> pinecone ask "is my TV safe?"  <span class="c"># question answered from the last scan</span>
+<span class="k">$</span> pinecone digest                <span class="c"># plain-English health summary</span>
+<span class="k">$</span> pinecone install-service       <span class="c"># run always-on (systemd or launchd)</span></code></pre>
+          </div>
+          <p class="specimen-note">The dashboard has three screens: Home, Devices, and To-Do.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Design rules</span>
+        <ul class="rules">
+          <li><strong>Remediation is the product.</strong> Scanning is commodity. The effort goes into the fix guidance and the analyst.</li>
+          <li><strong>The analyst never invents findings.</strong> It explains and ranks what the rules engine produced, and never surfaces speculative CVE IDs.</li>
+          <li><strong>It works with no model at all.</strong> If no model is configured, templated guidance takes over.</li>
+          <li><strong>Reassurance first.</strong> The default view is written for someone who has never heard of a port.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" style="padding:0">
+      <div class="wrap">
+        <a class="next" href="renegade.html">
+          <div><span class="label">Next <b>/</b> 03</span><h2>Renegade</h2></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Cobalu</span>
+      <nav aria-label="Tools">
+        <a href="network-analyst.html">Network Analyst</a>
+        <a href="pinecone.html">PineCone</a>
+        <a href="renegade.html">Renegade</a>
+        <a href="sojourner.html">Sojourner</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renegade — Cobalu</title>
+  <meta name="description" content="Renegade is a platform for authorized penetration testing. A local model proposes commands, a deterministic gate enforces scope and risk tier, and an operator stays in charge.">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090c16" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Cobalu home"><i></i>Cobalu</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#tools" aria-current="page">Tools</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="product-hero">
+      <div class="wrap">
+        <a class="label back rise" href="index.html#tools">← All tools</a>
+        <span class="label kind rise"><b>03</b> / AI-assisted penetration testing</span>
+        <h1 class="display rise d1">Rene<em>gade</em></h1>
+        <p class="lede rise d2">A platform for authorized penetration tests. A local model proposes the next command and explains why. A deterministic gate checks scope and risk before anything can run. An operator approves whatever would change a target, and every decision lands in a tamper-evident log.</p>
+        <dl class="facts rise d3">
+          <div><dt>Status</dt><dd>In development, 780 tests</dd></div>
+          <div><dt>Use</dt><dd>Authorized engagements only</dd></div>
+          <div><dt>Model</dt><dd>Local, via Ollama or llama.cpp</dd></div>
+          <div><dt>Stack</dt><dd>Python, FastAPI, Postgres, Docker</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">What it does</span>
+        <div class="grid">
+          <div class="item">
+            <h3>Proposes, never executes</h3>
+            <p>The model emits proposals with its reasoning and confidence. The orchestrator is the only component allowed to act.</p>
+          </div>
+          <div class="item">
+            <h3>Enforces scope in code</h3>
+            <p>Every IP, range, and hostname a command references must be positively confirmed in the engagement's scope. What the model says its target is does not count.</p>
+          </div>
+          <div class="item">
+            <h3>Maps the engagement</h3>
+            <p>The operator console lays out a decision path across the phases of a test, from recon to reporting, with candidate moves to inspect, choose, or rewrite.</p>
+          </div>
+          <div class="item">
+            <h3>Budgets autonomy</h3>
+            <p>A pre-authorized risk budget lets low-risk steps run on their own. It can never widen scope, and destructive or privileged actions always wait for a person.</p>
+          </div>
+          <div class="item">
+            <h3>Records everything</h3>
+            <p>An append-only, hash-chained audit log captures each proposal and decision, and can verify its own integrity.</p>
+          </div>
+          <div class="item">
+            <h3>Writes the report</h3>
+            <p>Findings, evidence, and remediation are assembled into a report labelled with MITRE ATT&amp;CK techniques and tied back to audit entries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Tiers and gates</span>
+        <div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Tier</th><th>Meaning</th><th>Gate</th></tr></thead>
+              <tbody>
+                <tr><td>0 Passive</td><td>Recon that does not touch the target</td><td><strong>Runs automatically</strong></td></tr>
+                <tr><td>1 Active</td><td>Scanning that does not change state</td><td><strong>Runs automatically</strong></td></tr>
+                <tr><td>2 State-changing</td><td>Authentication, exploitation, writes</td><td><strong>Operator approval</strong></td></tr>
+                <tr><td>3 Destructive</td><td>Risk to availability or integrity</td><td><strong>Blocked</strong> unless authorized in writing</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="specimen-note">The effective tier is the higher of what the model declares and what the classifier derives, so a model cannot claim a low tier to slip past a gate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">How it works</span>
+        <ol class="steps">
+          <li><div><h3>Define the engagement</h3><p>Client, authorization reference, allowed networks and hosts, and an optional time window.</p></div></li>
+          <li><div><h3>Propose</h3><p>The model fills a typed schema for a known tool, such as an nmap scan or an HTTP probe. No free-form shell.</p></div></li>
+          <li><div><h3>Validate</h3><p>The command is linted, checked against scope, classified into a tier, and assigned a gate. Anything unparseable fails closed.</p></div></li>
+          <li><div><h3>Decide</h3><p>The operator approves, edits, or rejects. Edited commands go through the same gate from scratch.</p></div></li>
+          <li><div><h3>Run and record</h3><p>Dry-run is the default. Live execution is opt-in and happens in a disposable container with default-deny egress.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Design rules</span>
+        <ul class="rules">
+          <li><strong>Authorization is deterministic.</strong> It is never left to the model's judgment.</li>
+          <li><strong>Escalate, never downgrade.</strong> Risk tiers only ever move up.</li>
+          <li><strong>Fail closed.</strong> Unknown tools, command substitution, and interpreter calls go to a human or are rejected.</li>
+          <li><strong>Operators are gated too.</strong> Not even an operator can push an out-of-scope command through.</li>
+          <li><strong>No evasion.</strong> There is deliberately no detection-evasion capability anywhere in the system.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" style="padding:0">
+      <div class="wrap">
+        <a class="next" href="sojourner.html">
+          <div><span class="label">Next <b>/</b> 04</span><h2>Sojourner</h2></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Cobalu</span>
+      <nav aria-label="Tools">
+        <a href="network-analyst.html">Network Analyst</a>
+        <a href="pinecone.html">PineCone</a>
+        <a href="renegade.html">Renegade</a>
+        <a href="sojourner.html">Sojourner</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
