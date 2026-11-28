@@ -344,7 +344,7 @@ td strong { color: var(--ink); font-weight: 600; }
 /* =========================================================
    v3 — digital ocean home, light grey-blue system
    ========================================================= */
-:root { --pixel: "Silkscreen", "IBM Plex Mono", ui-monospace, monospace; --navy: #0b1640; --mist: #e9edf4; --sky: #bac7de; }
+:root { --pixel: "Pixelify Sans", "IBM Plex Mono", ui-monospace, monospace; --navy: #0b1640; --mist: #e9edf4; --sky: #bac7de; }
 
 /* Floating pill nav (home) */
 .site-header.float {
@@ -373,20 +373,20 @@ td strong { color: var(--ink); font-weight: 600; }
 /* ---------- Ocean hero ---------- */
 .ocean-hero {
   position: relative; isolation: isolate; overflow: hidden;
-  height: clamp(640px, 100svh, 900px);
+  height: clamp(600px, calc(100svh - 56px), 860px);
   color: var(--navy);
   /* fallback when canvas is unavailable: sky over sea */
   background: linear-gradient(180deg, #bac7de 0%, #eef1f7 55%, #e2e8f2 55.2%, #a0b1d0 100%);
 }
 .ocean-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
 .no-canvas .ocean-canvas { display: none; }
-.hero-inner { position: relative; padding-top: clamp(112px, 15vh, 150px); }
+.hero-inner { position: relative; padding-top: clamp(96px, 12vh, 128px); }
 .hero-copy { max-width: 900px; }
 .kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(11,22,64,.7); }
 .kicker b { color: var(--cobalt-500); font-weight: 500; }
 .pixel-title {
   font-family: var(--pixel); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(2.4rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 6.4vw, 5.8rem); line-height: .95; letter-spacing: 0;
   margin: 18px 0 0; color: var(--navy); max-width: 14ch;
 }
 .pixel-title .cursor { color: var(--cobalt-500); margin-left: .05em; }
@@ -399,18 +399,22 @@ td strong { color: var(--ink); font-weight: 600; }
 .ocean-hero .btn.primary:hover { background: var(--cobalt-500); border-color: var(--cobalt-500); }
 .ocean-hero .btn.ghost { border-color: rgba(11,22,64,.25); background: rgba(255,255,255,.55); color: var(--navy); backdrop-filter: blur(6px); }
 .ocean-hero .btn.ghost:hover { border-color: var(--navy); }
-.hero-strip { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 0 20px; }
+.hero-strip { background: var(--navy); color: #fff; }
 .hero-strip .wrap {
-  display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px 24px;
-  font-family: var(--pixel); font-size: .8125rem; text-transform: uppercase; color: var(--navy);
+  display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+  font-family: var(--pixel); font-weight: 500; font-size: .9375rem; letter-spacing: .02em;
 }
-.hero-strip a { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; background: rgba(255,255,255,.62); border-radius: 8px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .15s, color .15s; }
-.hero-strip a b { color: var(--cobalt-500); font-weight: 400; }
-.hero-strip a:hover { background: var(--navy); color: #fff; }
+.hero-strip a { display: flex; gap: 10px; align-items: baseline; padding: 18px 16px; border-left: 1px solid rgba(255,255,255,.12); transition: background .15s; }
+.hero-strip a:last-child { border-right: 1px solid rgba(255,255,255,.12); }
+.hero-strip a b { color: var(--cobalt-300); font-weight: 500; }
+.hero-strip a:hover { background: var(--cobalt-500); }
 @media (max-width: 760px) {
-  .ocean-hero { height: max(100svh, 720px); max-height: 900px; }
-  .hero-inner { padding-top: 104px; }
-  .hero-strip { display: none; }
+  .ocean-hero { height: max(calc(100svh - 96px), 620px); max-height: 860px; }
+  .hero-inner { padding-top: 96px; }
+  .hero-sub { font-size: 1rem; margin-top: 16px; }
+  .pixel-title { margin-top: 12px; }
+  .hero-strip .wrap { grid-template-columns: repeat(2, minmax(0,1fr)); font-size: .8125rem; padding: 0; }
+  .hero-strip a { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.12); }
   .actions .btn { padding: 11px 18px; }
 }
 
