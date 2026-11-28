@@ -1,16 +1,16 @@
 # cobalu-site
 
-Static site for Cobalu. Plain HTML and CSS: no build step, no JavaScript.
+Static site for Cobalu. Plain HTML and CSS, no build step. The only JavaScript is assets/ocean.js, the home hero animation.
 
 ```
-index.html             home (cobalt hero + product bento)
+index.html             home (animated digital-ocean hero + product cards)
 renegade.html          01 Renegade
 sojourner.html         02 Sojourner
 api.html               03 CyberData API
 network-analyst.html   04 Network Analyst
 pinecone.html          Lab: PineCone
 assets/styles.css      all styling (colors and fonts are variables at the top)
-assets/img/            hero art (webp, 768 and 1280 wide)
+assets/ocean.js        canvas renderer for the home hero (no dependencies)
 assets/favicon.svg
 .nojekyll              tells GitHub Pages to serve the files as-is
 ```

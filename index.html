@@ -8,18 +8,17 @@
   <meta property="og:title" content="Cobalu — Security tools where AI advises and people decide">
   <meta property="og:description" content="AI-assisted security tools that keep people in charge: Renegade, Sojourner, CyberData API and Network Analyst.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#040819">
+  <meta name="theme-color" content="#bac7de">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/img/hero-1280.webp" imagesrcset="assets/img/hero-768.webp 768w, assets/img/hero-1280.webp 1280w" imagesizes="100vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header over">
+  <header class="site-header float">
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="Cobalu home"><i></i>Cobalu</a>
       <nav class="nav" aria-label="Primary">
@@ -31,49 +30,34 @@
   </header>
 
   <main id="main">
-    <section class="cobalt-hero" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true">
-        <img src="assets/img/hero-1280.webp"
-             srcset="assets/img/hero-768.webp 768w, assets/img/hero-1280.webp 1280w"
-             sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
-      </div>
-      <svg class="data-lines" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g transform="translate(-260 70)">
-        <path d="M520 470 C 640 420, 720 440, 820 380 S 1010 330, 1120 360 S 1300 300, 1440 320"/>
-        <path d="M600 560 C 700 500, 820 520, 930 450 S 1120 420, 1250 440 S 1380 400, 1440 410"/>
-        <path d="M760 300 C 860 330, 930 300, 1010 330 S 1180 280, 1300 250"/>
-        <path class="pulse" d="M520 470 C 640 420, 720 440, 820 380 S 1010 330, 1120 360 S 1300 300, 1440 320"/>
-        <path class="pulse p2" d="M600 560 C 700 500, 820 520, 930 450 S 1120 420, 1250 440 S 1380 400, 1440 410"/>
-        <path class="pulse p3" d="M760 300 C 860 330, 930 300, 1010 330 S 1180 280, 1300 250"/>
-        <g>
-          <circle cx="820" cy="380" r="3"/><circle cx="1120" cy="360" r="3.5"/><circle cx="930" cy="450" r="3"/>
-          <circle cx="1250" cy="440" r="3"/><circle cx="1010" cy="330" r="2.5"/><circle cx="1300" cy="250" r="3"/>
-        </g>
-      </g></svg>
-
-      <div class="wrap">
+    <section class="ocean-hero" aria-labelledby="hero-title">
+      <canvas id="ocean" class="ocean-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
         <div class="hero-copy">
-          <span class="overline rise"><span class="dot" aria-hidden="true"></span>AI-assisted security tooling</span>
-          <h1 class="hero-title rise d1" id="hero-title">See the whole terrain. <em>Decide</em> every move.</h1>
-          <p class="hero-sub rise d2">Cobalu builds security tools for testing defenses, mapping exposure, prioritizing vulnerabilities and reading network traffic. Where a model is involved, it runs on your own hardware and advises. Rules written in code, and the people running the work, decide.</p>
+          <span class="kicker rise">Cobalu <b>/</b> security tools</span>
+          <h1 class="pixel-title rise d1" id="hero-title">See the whole surface<span class="cursor" aria-hidden="true">_</span></h1>
+          <p class="hero-sub rise d2">A network is an ocean of ones and zeros. Cobalu builds tools that read it: what is exposed, what can be reached, which vulnerabilities matter and what the traffic is really doing. Models advise. Code and people decide.</p>
           <div class="actions rise d3">
-            <a class="btn light" href="#products">Explore products <span aria-hidden="true">→</span></a>
-            <a class="btn glass" href="mailto:hello@cobalu.com">hello@cobalu.com</a>
+            <a class="btn primary" href="#products">Explore products <span aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="mailto:hello@cobalu.com">hello@cobalu.com</a>
           </div>
         </div>
-        <nav class="hero-strip rise d4" aria-label="Products">
+      </div>
+      <nav class="hero-strip" aria-label="Products">
+        <div class="wrap">
           <a href="renegade.html"><b>01</b> Renegade</a>
           <a href="sojourner.html"><b>02</b> Sojourner</a>
           <a href="api.html"><b>03</b> CyberData API</a>
           <a href="network-analyst.html"><b>04</b> Network Analyst</a>
-        </nav>
-      </div>
+        </div>
+      </nav>
     </section>
 
     <section class="section" id="products" style="border-top:0">
       <div class="wrap">
         <div class="products-head">
           <div>
-            <span class="label">Products <b>/</b> In development</span>
+            <span class="label">Products <b>/</b> 04</span>
             <h2 class="title" style="margin-top:14px">Four tools, one rule: the model proposes, code decides.</h2>
           </div>
           <p class="lede">Each tool is built for authorized, accountable security work. Demos and early access are available on request.</p>
@@ -82,7 +66,7 @@
         <div class="bento">
           <!-- Renegade -->
           <a class="card wide" href="renegade.html">
-            <div class="card-art" style="--hx:85%;--hy:10%">
+            <div class="card-art">
               <div class="mock" aria-hidden="true">
                 <div class="mock-bar"><i></i><i></i><i></i><span>Gate · proposed commands</span></div>
                 <div class="mock-body">
@@ -103,7 +87,7 @@
 
           <!-- Sojourner -->
           <a class="card narrow" href="sojourner.html">
-            <div class="card-art" style="--hx:15%;--hy:15%">
+            <div class="card-art">
               <div class="mock" aria-hidden="true">
                 <div class="mock-bar"><i></i><i></i><i></i><span>Exposure pipeline</span></div>
                 <div class="mock-body">
@@ -123,7 +107,7 @@
 
           <!-- CyberData API -->
           <a class="card narrow" href="api.html">
-            <div class="card-art" style="--hx:80%;--hy:85%">
+            <div class="card-art">
               <div class="mock" aria-hidden="true">
                 <div class="mock-bar"><i></i><i></i><i></i><span>GET /v1/vulns/CVE-2021-44228</span></div>
                 <div class="mock-body">
@@ -149,7 +133,7 @@
 
           <!-- Network Analyst -->
           <a class="card wide" href="network-analyst.html">
-            <div class="card-art" style="--hx:20%;--hy:90%">
+            <div class="card-art">
               <div class="mock" aria-hidden="true">
                 <div class="mock-bar"><i></i><i></i><i></i><span>capture.pcapng · analyst brief</span></div>
                 <div class="mock-body">
@@ -173,7 +157,7 @@
       </div>
     </section>
 
-    <section class="band" id="approach">
+    <section class="section approach" id="approach">
       <div class="wrap">
         <span class="label">Approach <b>/</b> Three rules</span>
         <h2 class="title">Every tool follows the same three rules.</h2>
@@ -227,5 +211,6 @@
       </nav>
     </div>
   </footer>
+  <script src="assets/ocean.js" defer></script>
 </body>
 </html>
