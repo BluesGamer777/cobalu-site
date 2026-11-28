@@ -171,10 +171,11 @@
       }
       if (!ok) continue;
       var zs = shoreZ(xc), inSea = zc > zs;
-      var h = Math.max(r * (rng() < 0.3 ? 1.0 + 0.5 * rng() : 0.45 + 0.45 * rng()), 0.09 * L * scale);
+      // tall enough that a passing crest wets but never swallows the rock
+      var h = Math.max(r * (rng() < 0.3 ? 1.0 + 0.5 * rng() : 0.45 + 0.45 * rng()), (inSea ? 0.15 : 0.09) * L * scale);
       var rock = {
         x: xc, z: zc, r: r, rx: r * (0.95 + 0.5 * rng()), rz: r * (0.8 + 0.4 * rng()), h: h,
-        yb: inSea ? -h * (0.05 + 0.25 * rng()) : -h * (0.08 + 0.15 * rng()),
+        yb: inSea ? -h * (0.04 + 0.16 * rng()) : -h * (0.08 + 0.15 * rng()),
         seed: rng() * 100, inSea: inSea, wetTop: -1e3, ring: []
       };
       for (var a = 0; a < 22; a++) rock.ring.push({ a: (a / 22) * TAU + rng() * 0.2, k: 1.05 + rng() * 0.35, b: rng() < 0.5 ? 1 : 0 });
