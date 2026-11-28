@@ -3,12 +3,14 @@
 Static site for Cobalu. Plain HTML and CSS: no build step, no JavaScript.
 
 ```
-index.html             home
-network-analyst.html   01 Network Analyst
-pinecone.html          02 PineCone
-renegade.html          03 Renegade
-sojourner.html         04 Sojourner
+index.html             home (cobalt hero + product bento)
+renegade.html          01 Renegade
+sojourner.html         02 Sojourner
+api.html               03 CyberData API
+network-analyst.html   04 Network Analyst
+pinecone.html          Lab: PineCone
 assets/styles.css      all styling (colors and fonts are variables at the top)
+assets/img/            hero art (webp, 768 and 1280 wide)
 assets/favicon.svg
 .nojekyll              tells GitHub Pages to serve the files as-is
 ```

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberData API — Cobalu</title>
+  <meta name="description" content="CyberData API: vulnerability intelligence that joins CISA KEV, EPSS, OSV advisories and public exploit signals into one explainable priority score.">
+  <meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090c16" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Cobalu home"><i></i>Cobalu</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#products" aria-current="page">Products</a>
+        <a class="hide-sm" href="index.html#approach">Approach</a>
+        <a class="pill" href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="product-hero">
+      <div class="wrap">
+        <a class="label back rise" href="index.html#products">← All products</a>
+        <span class="label kind rise"><b>03</b> / Vulnerability intelligence</span>
+        <h1 class="display rise d1">CyberData <em>API</em></h1>
+        <p class="lede rise d2">Which vulnerabilities actually matter. The API joins CISA's Known Exploited Vulnerabilities catalog, FIRST EPSS scores, OSV and GitHub advisories, and public exploit signals into one explainable priority score. Every response lists the reasons, the points each one added, and the source it came from.</p>
+        <dl class="facts rise d3">
+          <div><dt>Status</dt><dd>In development: MVP built and tested, not yet hosted</dd></div>
+          <div><dt>Interface</dt><dd>REST API with API keys and OpenAPI docs</dd></div>
+          <div><dt>Coverage</dt><dd>CVEs plus packages in npm, PyPI, Maven, Go, Cargo, RubyGems, NuGet and Composer</dd></div>
+          <div><dt>Stack</dt><dd>Python, FastAPI, SQLite, AWS Lambda</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">What it does</span>
+        <div class="grid">
+          <div class="item">
+            <h3>Scores what attackers use</h3>
+            <p>Being in the KEV catalog, a high or rising EPSS probability, and a public Metasploit module, Nuclei template or Exploit-DB entry all raise a CVE's score. Network-reachable bugs that need no privileges or user interaction get a nudge too.</p>
+          </div>
+          <div class="item">
+            <h3>Explains every score</h3>
+            <p>Responses carry a list of reasons with the signal, its value, the points it added and its source, so a priority can be checked rather than trusted.</p>
+          </div>
+          <div class="item">
+            <h3>Answers by package</h3>
+            <p>Ask about a package version by its package URL and get the vulnerabilities that affect it, with aliases merged and fixed versions from the advisories.</p>
+          </div>
+          <div class="item">
+            <h3>Tracks change</h3>
+            <p>Filter for CVEs whose score inputs changed since a date, so a team can watch for new KEV entries and exploit releases instead of re-reading everything.</p>
+          </div>
+          <div class="item">
+            <h3>Keeps the paper trail</h3>
+            <p>Every stored record carries its source and licence, every response carries attribution, and only sources whose licences allow it are served.</p>
+          </div>
+          <div class="item">
+            <h3>Configurable weights</h3>
+            <p>Scoring weights and tiers live in a config file and can be changed and re-applied. They are starting points, not yet calibrated.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Tiers</span>
+        <div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Tier</th><th>Score</th><th>Typical signals</th></tr></thead>
+              <tbody>
+                <tr><td>P0</td><td><strong>80 and above</strong></td><td>In KEV with high exploit likelihood or a weaponized exploit</td></tr>
+                <tr><td>P1</td><td><strong>60 to 79</strong></td><td>Strong exploitation signals</td></tr>
+                <tr><td>P2</td><td><strong>30 to 59</strong></td><td>Some exploitation signal</td></tr>
+                <tr><td>P3</td><td><strong>Below 30</strong></td><td>Little evidence of exploitation</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="specimen-note">Scores are capped at 100. The data comes from public, licence-checked sources; Cobalu is not affiliated with or endorsed by CISA or FIRST.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Endpoints</span>
+        <ol class="steps">
+          <li><div><h3><code>GET /v1/vulns/{cve}</code></h3><p>Score, tier, reasons, KEV entry, EPSS with its seven-day change, known exploits, CVSS and advisories with fixed versions.</p></div></li>
+          <li><div><h3><code>GET /v1/vulns</code></h3><p>Filter by KEV, minimum EPSS, exploit type, ecosystem, minimum score, tier, or inputs changed since a date. Paginated.</p></div></li>
+          <li><div><h3><code>GET /v1/packages/{purl}</code></h3><p>Vulnerabilities affecting a specific package version.</p></div></li>
+          <li><div><h3><code>GET /v1/health</code> and <code>/v1/attribution</code></h3><p>Data freshness per source, and the sources, licences and notices behind the data.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <span class="label">Sample</span>
+        <div>
+          <div class="specimen">
+            <header><span>Log4Shell, scored</span><span>GET /v1/vulns/CVE-2021-44228</span></header>
+<pre><code>{
+  <span class="k">"cve"</span>:   "CVE-2021-44228",
+  <span class="k">"score"</span>: 100,
+  <span class="k">"tier"</span>:  "P0",
+  <span class="k">"reasons"</span>: [
+    { "signal": "kev",                "points": 50, "source": "cisa_kev" },
+    { "signal": "epss",               "points": 25, "source": "epss" },
+    { "signal": "weaponized_exploit", "points": 15, "source": "metasploit,nuclei" },
+    { "signal": "exploitdb",          "points": 5,  "source": "exploitdb" },
+    { "signal": "network_no_priv_no_ui", "points": 5 }
+  ]
+}
+<span class="c"># trimmed from a real response produced by a local ingest run</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding:0">
+      <div class="wrap">
+        <a class="next" href="network-analyst.html">
+          <div><span class="label">Next <b>/</b> 04</span><h2>Network Analyst</h2></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Cobalu</span>
+      <nav aria-label="Products">
+        <a href="renegade.html">Renegade</a>
+        <a href="sojourner.html">Sojourner</a>
+        <a href="api.html">CyberData API</a>
+        <a href="network-analyst.html">Network Analyst</a>
+        <a href="pinecone.html">PineCone</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

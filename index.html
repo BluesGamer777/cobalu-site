@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cobalu — Security tools where AI advises and people decide</title>
-  <meta name="description" content="Cobalu builds AI-assisted security tools: packet capture analysis, home network monitoring, gated penetration testing, and exposure scanning. Local models, deterministic guardrails.">
-  <meta property="og:title" content="Cobalu">
-  <meta property="og:description" content="AI-assisted security tools that run on your hardware and keep people in charge.">
+  <meta name="description" content="Cobalu builds AI-assisted security tools: gated penetration testing (Renegade), exposure scanning (Sojourner), vulnerability intelligence (CyberData API) and packet capture analysis (Network Analyst).">
+  <meta property="og:title" content="Cobalu — Security tools where AI advises and people decide">
+  <meta property="og:description" content="AI-assisted security tools that keep people in charge: Renegade, Sojourner, CyberData API and Network Analyst.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#090c16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#040819">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/img/hero-1280.webp" imagesrcset="assets/img/hero-768.webp 768w, assets/img/hero-1280.webp 1280w" imagesizes="100vw">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -19,118 +19,197 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header over">
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="Cobalu home"><i></i>Cobalu</a>
       <nav class="nav" aria-label="Primary">
-        <a href="#tools">Tools</a>
-        <a href="#approach">Approach</a>
-        <a href="#contact">Contact</a>
+        <a href="#products">Products</a>
+        <a class="hide-sm" href="#approach">Approach</a>
+        <a class="pill" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <span class="label rise">Cobalu <b>/</b> Security tooling</span>
-        <h1 class="display rise d1">Security tools where AI advises and <em>people decide.</em></h1>
-        <p class="lede rise d2">Cobalu builds four tools for the work security teams and households actually do: reading packet captures, watching a network, testing defenses, and mapping what is exposed. Each one runs a language model on your own hardware and keeps it behind rules written in code.</p>
-        <div class="actions rise d3">
-          <a class="btn primary" href="#tools">See the tools <span aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="#contact">Get in touch</a>
-        </div>
+    <section class="cobalt-hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/img/hero-1280.webp"
+             srcset="assets/img/hero-768.webp 768w, assets/img/hero-1280.webp 1280w"
+             sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
       </div>
-    </section>
+      <svg class="data-lines" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g transform="translate(-260 70)">
+        <path d="M520 470 C 640 420, 720 440, 820 380 S 1010 330, 1120 360 S 1300 300, 1440 320"/>
+        <path d="M600 560 C 700 500, 820 520, 930 450 S 1120 420, 1250 440 S 1380 400, 1440 410"/>
+        <path d="M760 300 C 860 330, 930 300, 1010 330 S 1180 280, 1300 250"/>
+        <path class="pulse" d="M520 470 C 640 420, 720 440, 820 380 S 1010 330, 1120 360 S 1300 300, 1440 320"/>
+        <path class="pulse p2" d="M600 560 C 700 500, 820 520, 930 450 S 1120 420, 1250 440 S 1380 400, 1440 410"/>
+        <path class="pulse p3" d="M760 300 C 860 330, 930 300, 1010 330 S 1180 280, 1300 250"/>
+        <g>
+          <circle cx="820" cy="380" r="3"/><circle cx="1120" cy="360" r="3.5"/><circle cx="930" cy="450" r="3"/>
+          <circle cx="1250" cy="440" r="3"/><circle cx="1010" cy="330" r="2.5"/><circle cx="1300" cy="250" r="3"/>
+        </g>
+      </g></svg>
 
-    <section class="section" id="tools">
       <div class="wrap">
-        <div class="section-head">
-          <span class="label">Tools <b>/</b> In development</span>
-        </div>
-        <ol class="tools">
-          <li>
-            <a href="network-analyst.html">
-              <span class="num">01</span>
-              <div>
-                <h3>Network Analyst</h3>
-                <span class="label kind">Packet capture analysis</span>
-              </div>
-              <p>Upload a capture and get a cited account of how the traffic works: protocol stack, flow shapes, timing, and dependencies.</p>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="pinecone.html">
-              <span class="num">02</span>
-              <div>
-                <h3>PineCone</h3>
-                <span class="label kind">AI network monitoring</span>
-              </div>
-              <p>Finds every device on a home network, flags real problems, and walks a non-technical person through fixing them.</p>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="renegade.html">
-              <span class="num">03</span>
-              <div>
-                <h3>Renegade</h3>
-                <span class="label kind">AI-assisted penetration testing</span>
-              </div>
-              <p>A model proposes the next command. A deterministic gate checks scope and risk. An operator approves anything that changes a target.</p>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="sojourner.html">
-              <span class="num">04</span>
-              <div>
-                <h3>Sojourner</h3>
-                <span class="label kind">Asset and exposure scanning</span>
-              </div>
-              <p>Discovers what an organization exposes to the internet, then safely confirms which of those exposures are actually reachable.</p>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="approach">
-      <div class="wrap split">
-        <span class="label">Approach</span>
-        <div>
-          <div class="section-head">
-            <h2 class="title">Three rules every tool follows.</h2>
-          </div>
-          <div class="grid three">
-            <div class="item">
-              <span class="label"><b>01</b></span>
-              <h3>Local by default</h3>
-              <p>Models run on your own machine through Ollama or llama.cpp. Captures, scan results, and findings stay there. Anything that leaves, such as an IP lookup or a cloud model, is opt-in.</p>
-            </div>
-            <div class="item">
-              <span class="label"><b>02</b></span>
-              <h3>The model proposes, code decides</h3>
-              <p>Scope checks, risk tiers, and authorization gates are plain code that runs the same way every time. The model never gets to grade its own permission slip.</p>
-            </div>
-            <div class="item">
-              <span class="label"><b>03</b></span>
-              <h3>Grounded, not guessing</h3>
-              <p>The AI explains evidence that a parser, scanner, or rules engine already produced, and cites it. It does not invent findings, and it says when it cannot tell.</p>
-            </div>
+        <div class="hero-copy">
+          <span class="overline rise"><span class="dot" aria-hidden="true"></span>AI-assisted security tooling</span>
+          <h1 class="hero-title rise d1" id="hero-title">See the whole terrain. <em>Decide</em> every move.</h1>
+          <p class="hero-sub rise d2">Cobalu builds security tools for testing defenses, mapping exposure, prioritizing vulnerabilities and reading network traffic. Where a model is involved, it runs on your own hardware and advises. Rules written in code, and the people running the work, decide.</p>
+          <div class="actions rise d3">
+            <a class="btn light" href="#products">Explore products <span aria-hidden="true">→</span></a>
+            <a class="btn glass" href="mailto:hello@cobalu.com">hello@cobalu.com</a>
           </div>
         </div>
+        <nav class="hero-strip rise d4" aria-label="Products">
+          <a href="renegade.html"><b>01</b> Renegade</a>
+          <a href="sojourner.html"><b>02</b> Sojourner</a>
+          <a href="api.html"><b>03</b> CyberData API</a>
+          <a href="network-analyst.html"><b>04</b> Network Analyst</a>
+        </nav>
       </div>
     </section>
 
-    <section class="section contact" id="contact">
-      <div class="wrap split">
-        <span class="label">Contact</span>
-        <div>
-          <h2 class="title">Working on something similar, or want a closer look? <a href="mailto:hello@cobalu.com">hello@cobalu.com</a></h2>
-          <p class="lede" style="margin-top:24px">These tools are under active development. Demos and early access are available on request.</p>
+    <section class="section" id="products" style="border-top:0">
+      <div class="wrap">
+        <div class="products-head">
+          <div>
+            <span class="label">Products <b>/</b> In development</span>
+            <h2 class="title" style="margin-top:14px">Four tools, one rule: the model proposes, code decides.</h2>
+          </div>
+          <p class="lede">Each tool is built for authorized, accountable security work. Demos and early access are available on request.</p>
+        </div>
+
+        <div class="bento">
+          <!-- Renegade -->
+          <a class="card wide" href="renegade.html">
+            <div class="card-art" style="--hx:85%;--hy:10%">
+              <div class="mock" aria-hidden="true">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Gate · proposed commands</span></div>
+                <div class="mock-body">
+                  <div class="row"><span class="t">T0</span><span>passive recon</span><span class="chip ok">auto-run</span></div>
+                  <div class="row"><span class="t">T1</span><span>nmap_scan · in scope</span><span class="chip ok">auto-run</span></div>
+                  <div class="row"><span class="t">T2</span><span>http auth attempt</span><span class="chip wait">operator</span></div>
+                  <div class="row"><span class="t">T3</span><span>destructive action</span><span class="chip block">blocked</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="label"><b>01</b> / AI-assisted penetration testing</span><span class="status dev">In development</span></div>
+              <h3>Renegade</h3>
+              <p>A local model proposes the next command and explains why. A deterministic gate checks scope and risk tier, an operator approves anything that changes a target, and every decision lands in a hash-chained audit log.</p>
+              <span class="more">Explore Renegade <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <!-- Sojourner -->
+          <a class="card narrow" href="sojourner.html">
+            <div class="card-art" style="--hx:15%;--hy:15%">
+              <div class="mock" aria-hidden="true">
+                <div class="mock-bar"><i></i><i></i><i></i><span>Exposure pipeline</span></div>
+                <div class="mock-body">
+                  <div class="pipe"><span class="node">Discovery</span><span class="arr">→</span><span class="node">Scope gate</span><span class="arr">→</span><span class="node">Validation</span></div>
+                  <div class="row" style="margin-top:10px"><span class="t">◆</span><span>in scope + authorized</span><span class="chip ok">probe</span></div>
+                  <div class="row"><span class="t">◇</span><span>either check fails</span><span class="chip wait">dry run</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="label"><b>02</b> / Exposure scanning</span><span class="status dev">In development</span></div>
+              <h3>Sojourner</h3>
+              <p>Maps what an organization exposes to the internet across seven views, then safely confirms which exposures are actually reachable, with read-only probes inside an authorized scope.</p>
+              <span class="more">Explore Sojourner <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <!-- CyberData API -->
+          <a class="card narrow" href="api.html">
+            <div class="card-art" style="--hx:80%;--hy:85%">
+              <div class="mock" aria-hidden="true">
+                <div class="mock-bar"><i></i><i></i><i></i><span>GET /v1/vulns/CVE-2021-44228</span></div>
+                <div class="mock-body">
+<pre>{
+  <span class="k">"score"</span>: <span class="n">100</span>,
+  <span class="k">"tier"</span>: <span class="s">"P0"</span>,
+  <span class="k">"reasons"</span>: [
+    { <span class="k">"signal"</span>: <span class="s">"kev"</span>,  <span class="k">"points"</span>: <span class="n">50</span> },
+    { <span class="k">"signal"</span>: <span class="s">"epss"</span>, <span class="k">"points"</span>: <span class="n">25</span> },
+    <span class="c">…</span>
+  ]
+}</pre>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="label"><b>03</b> / Vulnerability intelligence</span><span class="status dev">In development</span></div>
+              <h3>CyberData API</h3>
+              <p>Which vulnerabilities actually matter: CISA KEV, EPSS, OSV advisories and public exploit signals joined into one explainable priority score, with every reason and source in the response.</p>
+              <span class="more">Explore the API <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <!-- Network Analyst -->
+          <a class="card wide" href="network-analyst.html">
+            <div class="card-art" style="--hx:20%;--hy:90%">
+              <div class="mock" aria-hidden="true">
+                <div class="mock-bar"><i></i><i></i><i></i><span>capture.pcapng · analyst brief</span></div>
+                <div class="mock-body">
+                  <div class="row"><span class="t">01</span><span>Transport and protocol profile</span><span class="chip">cited</span></div>
+                  <div class="row"><span class="t">02</span><span>Flow signatures</span><span class="chip">cited</span></div>
+                  <div class="row"><span class="t">03</span><span>Temporal structure</span><span class="chip">cited</span></div>
+                  <div class="row"><span class="t">04</span><span>Dependency map</span><span class="chip">cited</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-top"><span class="label"><b>04</b> / Packet capture analysis</span><span class="status proto">Working prototype</span></div>
+              <h3>Network Analyst</h3>
+              <p>Upload a packet capture and a local model explains how the traffic works: protocol stack, flow shapes, timing and dependencies. Every observation points back to the evidence and the RFCs behind it.</p>
+              <span class="more">Explore Network Analyst <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+
+        <p class="lab-note">Also in the lab: <a href="pinecone.html">PineCone</a>, AI network monitoring for households.</p>
+      </div>
+    </section>
+
+    <section class="band" id="approach">
+      <div class="wrap">
+        <span class="label">Approach <b>/</b> Three rules</span>
+        <h2 class="title">Every tool follows the same three rules.</h2>
+        <div class="principles">
+          <div class="principle">
+            <span class="num">01</span>
+            <h3>Local by default</h3>
+            <p>Models run on your own machine through Ollama or llama.cpp. Captures, scan results and findings stay there. Anything that leaves, such as an IP lookup or a cloud model, is opt-in.</p>
+          </div>
+          <div class="principle">
+            <span class="num">02</span>
+            <h3>The model proposes, code decides</h3>
+            <p>Scope checks, risk tiers and authorization gates are plain code that runs the same way every time. The model never gets to grade its own permission slip.</p>
+          </div>
+          <div class="principle">
+            <span class="num">03</span>
+            <h3>Grounded, not guessing</h3>
+            <p>The AI explains evidence that a parser, scanner or rules engine already produced, and cites it. It does not invent findings, and it says when it cannot tell.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" style="border-top:0">
+      <div class="wrap">
+        <div class="cta-card">
+          <div>
+            <span class="label">Contact</span>
+            <h2 class="title" style="margin-top:14px">Want a closer look, or working on something similar? <a href="mailto:hello@cobalu.com">hello@cobalu.com</a></h2>
+          </div>
+          <div>
+            <p>These tools are under active development. Demos and early access are available on request.</p>
+            <div class="actions" style="margin-top:20px">
+              <a class="btn primary" href="mailto:hello@cobalu.com?subject=Cobalu%20demo%20request">Request a demo <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -139,11 +218,12 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 Cobalu</span>
-      <nav aria-label="Tools">
-        <a href="network-analyst.html">Network Analyst</a>
-        <a href="pinecone.html">PineCone</a>
+      <nav aria-label="Products">
         <a href="renegade.html">Renegade</a>
         <a href="sojourner.html">Sojourner</a>
+        <a href="api.html">CyberData API</a>
+        <a href="network-analyst.html">Network Analyst</a>
+        <a href="pinecone.html">PineCone</a>
       </nav>
     </div>
   </footer>
