@@ -3,23 +3,28 @@
 Static site for Cobalu, served by GitHub Pages straight from `main` (no build step).
 
 ```
-index.html             home page: plain static HTML (content is in the markup, so it reads
-                       with JavaScript off and can be indexed)
-assets/home.css        home page styles (Broadsheet tokens, hover states, phone layout)
-assets/hero.js         the hero: a canvas sea of serif 0s and 1s, a shoreline, a headland and
-                       a lighthouse. Vanilla JS, no dependencies. Pixel ratio capped at 2,
-                       ~30 fps, pauses when hidden or off screen, one still frame when the
-                       visitor prefers reduced motion
-_ds/broadsheet-*/      the Broadsheet design system (styles.css and its readme)
+index.html             home page (Cobalu Home v3 design): static HTML, so the content reads
+                       with JavaScript off and can be indexed
 renegade.html          01 Renegade
 sojourner.html         02 Sojourner
 api.html               03 CyberData API
 network-analyst.html   04 Network Analyst
-pinecone.html          Lab: PineCone
-assets/styles.css      product-page styling, themed from the Broadsheet tokens
+pinecone.html          Lab: PineCone (older page, not part of the v3 design)
+assets/hero.js         home hero: the coastline canvas (the design's own scene code, run as
+                       plain JavaScript). ~30 fps, pixel ratio capped at 2, pauses off
+                       screen, one still frame under reduced motion
+assets/coast-scene.js  <cobalu-scene> custom element: the small canvas scenes on the cards
+                       and product pages (vanilla JS)
+assets/site.css        shared rules: smooth scroll, phone fixes for the fixed-column rows
+assets/styles.css      styles for pinecone.html only
+_ds/broadsheet-*/      the Broadsheet design system (styles.css and its readme)
 assets/favicon.svg
 .nojekyll              serve files as-is (needed for the _ds folder)
 ```
+
+The pages were exported from Claude Code as Design Components (`*.dc.html`, which need a
+React-based runtime). They are committed here as the rendered static HTML, with hover
+rules as plain CSS, so nothing needs React or a build step at load.
 
 All links are relative, so the site works at https://bluesgamer777.github.io/cobalu-site/
 and at the root of cobalu.com.

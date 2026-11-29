@@ -1,144 +1,161 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Renegade — Cobalu</title>
-  <meta name="description" content="Renegade is a platform for authorized penetration testing. A local model proposes commands, a deterministic gate enforces scope and risk tier, and an operator stays in charge.">
-  <meta name="theme-color" content="#f3f2f2">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="_ds/broadsheet-ce719670-88b1-4a0a-88fa-15f27c372095/styles.css">
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renegade — Cobalu</title>
+<meta name="description" content="A platform for authorized penetration tests. A local model proposes the next command, a deterministic gate checks scope and risk, and an operator approves anything that would change a target.">
+<meta property="og:title" content="Renegade — Cobalu">
+<meta property="og:description" content="A platform for authorized penetration tests. A local model proposes the next command, a deterministic gate checks scope and risk, and an operator approves anything that would change a target.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3f2f2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="_ds/broadsheet-ce719670-88b1-4a0a-88fa-15f27c372095/styles.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+html,body{margin:0;padding:0;background:var(--color-bg)}
+a{color:var(--color-accent-700);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--color-accent-600)}
+.scp0:hover { color: var(--color-accent-700) !important; }
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Cobalu home"><i></i>Cobalu</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="index.html#products" aria-current="page">Products</a>
-        <a href="index.html#approach">Approach</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="product-hero">
-      <div class="wrap">
-        <a class="label back rise" href="index.html#products">← All products</a>
-        <span class="label kind rise"><b>01</b> / AI-assisted penetration testing</span>
-        <h1 class="display rise d1">Rene<em>gade</em></h1>
-        <p class="lede rise d2">A platform for authorized penetration tests. A local model proposes the next command and explains why. A deterministic gate checks scope and risk before anything can run. An operator approves whatever would change a target, and every decision lands in a tamper-evident log.</p>
-        <dl class="facts rise d3">
-          <div><dt>Status</dt><dd>In development, 780 tests</dd></div>
-          <div><dt>Use</dt><dd>Authorized engagements only</dd></div>
-          <div><dt>Model</dt><dd>Local, via Ollama or llama.cpp</dd></div>
-          <div><dt>Stack</dt><dd>Python, FastAPI, Postgres, Docker</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
-        <span class="label">What it does</span>
-        <div class="grid">
-          <div class="item">
-            <h3>Proposes, never executes</h3>
-            <p>The model emits proposals with its reasoning and confidence. The orchestrator is the only component allowed to act.</p>
-          </div>
-          <div class="item">
-            <h3>Enforces scope in code</h3>
-            <p>Every IP, range, and hostname a command references must be positively confirmed in the engagement's scope. What the model says its target is does not count.</p>
-          </div>
-          <div class="item">
-            <h3>Maps the engagement</h3>
-            <p>The operator console lays out a decision path across the phases of a test, from recon to reporting, with candidate moves to inspect, choose, or rewrite.</p>
-          </div>
-          <div class="item">
-            <h3>Budgets autonomy</h3>
-            <p>A pre-authorized risk budget lets low-risk steps run on their own. It can never widen scope, and destructive or privileged actions always wait for a person.</p>
-          </div>
-          <div class="item">
-            <h3>Records everything</h3>
-            <p>An append-only, hash-chained audit log captures each proposal and decision, and can verify its own integrity.</p>
-          </div>
-          <div class="item">
-            <h3>Writes the report</h3>
-            <p>Findings, evidence, and remediation are assembled into a report labelled with MITRE ATT&amp;CK techniques and tied back to audit entries.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
-        <span class="label">Tiers and gates</span>
-        <div>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>Tier</th><th>Meaning</th><th>Gate</th></tr></thead>
-              <tbody>
-                <tr><td>0 Passive</td><td>Recon that does not touch the target</td><td><strong>Runs automatically</strong></td></tr>
-                <tr><td>1 Active</td><td>Scanning that does not change state</td><td><strong>Runs automatically</strong></td></tr>
-                <tr><td>2 State-changing</td><td>Authentication, exploitation, writes</td><td><strong>Operator approval</strong></td></tr>
-                <tr><td>3 Destructive</td><td>Risk to availability or integrity</td><td><strong>Blocked</strong> unless authorized in writing</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="specimen-note">The effective tier is the higher of what the model declares and what the classifier derives, so a model cannot claim a low tier to slip past a gate.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
-        <span class="label">How it works</span>
-        <ol class="steps">
-          <li><div><h3>Define the engagement</h3><p>Client, authorization reference, allowed networks and hosts, and an optional time window.</p></div></li>
-          <li><div><h3>Propose</h3><p>The model fills a typed schema for a known tool, such as an nmap scan or an HTTP probe. No free-form shell.</p></div></li>
-          <li><div><h3>Validate</h3><p>The command is linted, checked against scope, classified into a tier, and assigned a gate. Anything unparseable fails closed.</p></div></li>
-          <li><div><h3>Decide</h3><p>The operator approves, edits, or rejects. Edited commands go through the same gate from scratch.</p></div></li>
-          <li><div><h3>Run and record</h3><p>Dry-run is the default. Live execution is opt-in and happens in a disposable container with default-deny egress.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
-        <span class="label">Design rules</span>
-        <ul class="rules">
-          <li><strong>Authorization is deterministic.</strong> It is never left to the model's judgment.</li>
-          <li><strong>Escalate, never downgrade.</strong> Risk tiers only ever move up.</li>
-          <li><strong>Fail closed.</strong> Unknown tools, command substitution, and interpreter calls go to a human or are rejected.</li>
-          <li><strong>Operators are gated too.</strong> Not even an operator can push an out-of-scope command through.</li>
-          <li><strong>No evasion.</strong> There is deliberately no detection-evasion capability anywhere in the system.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" style="padding:0">
-      <div class="wrap">
-        <a class="next" href="sojourner.html">
-          <div><span class="label">Next <b>/</b> 02</span><h2>Sojourner</h2></div>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>© 2026 Cobalu</span>
-      <nav aria-label="Products">
-        <a href="renegade.html">Renegade</a>
-        <a href="sojourner.html">Sojourner</a>
-        <a href="api.html">CyberData API</a>
-        <a href="network-analyst.html">Network Analyst</a>
-        <a href="pinecone.html">PineCone</a>
-      </nav>
-    </div>
-  </footer>
+<div style="font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); font-variant-numeric: tabular-nums;"><header style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; padding: var(--space-6) clamp(20px,5vw,72px) 0;">
+<a href="index.html" style="font-size: 24px; font-weight: 600; color: var(--color-text); text-decoration: none; letter-spacing: -0.01em;">Cobalu</a>
+<nav style="display: flex; gap: var(--space-6); font-size: 17px;">
+<a class="scp0" href="index.html#products" style="color: var(--color-text); text-decoration: none;">Products</a>
+<a class="scp0" href="index.html#approach" style="color: var(--color-text); text-decoration: none;">Approach</a>
+<a class="scp0" href="index.html#contact" style="color: var(--color-text); text-decoration: none;">Contact</a>
+</nav></header><section data-screen-label="01 Header" style="padding: clamp(56px, 9vh, 112px) clamp(20px, 5vw, 72px) 0px;">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); font-size: 16px;">
+<a href="index.html#products" style="text-decoration: none;">← All products</a>
+<span style="color: var(--color-neutral-700);"><span style="font-weight: 600; color: var(--color-accent-700);">01</span> / AI-assisted penetration testing</span>
+<span class="tag tag-neutral">In development</span>
+</div>
+<h1 style="margin: var(--space-4) 0 0; font-size: clamp(64px, 10vw, 152px); line-height: 0.9; letter-spacing: -0.03em; font-weight: 600;">Rene<em style="font-weight: 400; color: var(--color-accent-700);">gade</em></h1>
+<p style="margin: var(--space-6) 0 0; max-width: 30em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; text-wrap: pretty;">A platform for authorized penetration tests. A local model proposes the next command, a deterministic gate checks scope and risk, and an operator approves anything that would change a target.</p></section><div style="margin-top: clamp(40px, 6vh, 72px);">
+<div class="scene-box" style="width: 100%; height: clamp(280px, 32vw, 440px);"><cobalu-scene scene="renegade" style="display: block; position: relative; height: 100%;"></cobalu-scene></div></div><p style="margin: var(--space-3) clamp(20px,5vw,72px) 0; font-size: 14px; color: var(--color-neutral-700);">Proposals approach the gate. Tiers 0 and 1 pass, tier 2 waits for an operator, tier 3 is turned away.</p><dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-6) clamp(24px,4vw,56px); margin: clamp(56px, 8vh, 96px) 0px 0px; padding: 0px clamp(20px, 5vw, 72px); max-width: 1320px;">
+<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Status</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">In development · 780 tests</dd></div>
+<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Use</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Authorized engagements only</dd></div>
+<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Model</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Local, via Ollama or llama.cpp</dd></div>
+<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Stack</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Python, FastAPI, Postgres, Docker</dd></div>
+</dl><section data-screen-label="02 What it does" style="padding: clamp(104px, 14vh, 160px) clamp(20px, 5vw, 72px) 0px;">
+<p style="margin: 0 0 var(--space-4); font-size: 16px; color: var(--color-neutral-700);">What it does</p>
+<h2 style="margin: 0px; max-width: 16em; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;">The model suggests. Only the orchestrator acts.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(40px, 5vw, 64px) clamp(32px, 4vw, 64px); margin-top: clamp(48px, 7vh, 80px); max-width: 1320px;">
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span style="font-size: 15px; font-weight: 600; color: var(--color-accent-700);">01</span>
+<h3 style="margin: 0px; font-size: 24px; line-height: 1.2;">Proposes, never executes</h3>
+<p style="margin: 0px; font-size: 17px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">The model suggests each command with its reasoning and confidence. Only the orchestrator can act.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span style="font-size: 15px; font-weight: 600; color: var(--color-accent-700);">02</span>
+<h3 style="margin: 0px; font-size: 24px; line-height: 1.2;">Enforces scope in code</h3>
+<p style="margin: 0px; font-size: 17px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">Every IP, range and hostname must be confirmed in scope. What the model claims its target is does not count.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span style="font-size: 15px; font-weight: 600; color: var(--color-accent-700);">03</span>
+<h3 style="margin: 0px; font-size: 24px; line-height: 1.2;">Maps the engagement</h3>
+<p style="margin: 0px; font-size: 17px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">A decision path from recon to reporting, with candidate moves to inspect, choose or rewrite.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span style="font-size: 15px; font-weight: 600; color: var(--color-accent-700);">04</span>
+<h3 style="margin: 0px; font-size: 24px; line-height: 1.2;">Budgets autonomy</h3>
+<p style="margin: 0px; font-size: 17px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">Low-risk steps can run within a pre-authorized budget. Destructive or privileged actions always wait for a person.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span style="font-size: 15px; font-weight: 600; color: var(--color-accent-700);">05</span>
+<h3 style="margin: 0px; font-size: 24px; line-height: 1.2;">Records everything</h3>
+<p style="margin: 0px; font-size: 17px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">An append-only, hash-chained audit log captures every proposal and decision, and can verify itself.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2);">
+<span style="font-size: 15px; font-weight: 600; color: var(--color-accent-700);">06</span>
+<h3 style="margin: 0px; font-size: 24px; line-height: 1.2;">Writes the report</h3>
+<p style="margin: 0px; font-size: 17px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">Findings, evidence and remediation, labelled with MITRE ATT&amp;CK techniques and tied to audit entries.</p>
+</div>
+</div></section><section data-screen-label="03 Tiers" style="padding: clamp(104px, 14vh, 160px) clamp(20px, 5vw, 72px) 0px;">
+<p style="margin: 0 0 var(--space-4); font-size: 16px; color: var(--color-neutral-700);">Tiers and gates</p>
+<h2 style="margin: 0px; max-width: 16em; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;">Every command meets a gate.</h2>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); margin-top: clamp(48px, 7vh, 80px); max-width: 1180px;">
+<div class="tier-row" style="display: grid; grid-template-columns: 4.2em minmax(0px, 1.4fr) minmax(80px, 1fr) 11em; gap: var(--space-4) clamp(16px,3vw,40px); align-items: center; padding: var(--space-4) var(--space-4); background: var(--color-surface); border-radius: var(--radius-md);">
+<span style="font-size: clamp(32px, 3.4vw, 48px); line-height: 1; font-weight: 600; color: var(--color-accent-700);">T0</span>
+<div><div style="font-size: 20px; font-weight: 600;">Passive</div><div style="font-size: 16px; color: var(--color-neutral-800); margin-top: 2px;">Recon that does not touch the target</div></div>
+<span style="display: flex; align-items: center;"><span style="flex: 1 1 0%; height: 2px; background: var(--color-neutral-400);"></span><span style="width: 4px; height: 30px; background: var(--color-text);"></span><span style="flex: 1 1 0%; height: 0px; border-top: 2px solid var(--color-accent);"></span></span>
+<span class="tag tag-accent" style="justify-self: start;">Runs automatically</span>
+</div>
+<div class="tier-row" style="display: grid; grid-template-columns: 4.2em minmax(0px, 1.4fr) minmax(80px, 1fr) 11em; gap: var(--space-4) clamp(16px,3vw,40px); align-items: center; padding: var(--space-4) var(--space-4); background: var(--color-surface); border-radius: var(--radius-md);">
+<span style="font-size: clamp(32px, 3.4vw, 48px); line-height: 1; font-weight: 600; color: var(--color-accent-700);">T1</span>
+<div><div style="font-size: 20px; font-weight: 600;">Active</div><div style="font-size: 16px; color: var(--color-neutral-800); margin-top: 2px;">Scanning that does not change state</div></div>
+<span style="display: flex; align-items: center;"><span style="flex: 1 1 0%; height: 2px; background: var(--color-neutral-400);"></span><span style="width: 4px; height: 30px; background: var(--color-text);"></span><span style="flex: 1 1 0%; height: 0px; border-top: 2px solid var(--color-accent);"></span></span>
+<span class="tag tag-accent" style="justify-self: start;">Runs automatically</span>
+</div>
+<div class="tier-row" style="display: grid; grid-template-columns: 4.2em minmax(0px, 1.4fr) minmax(80px, 1fr) 11em; gap: var(--space-4) clamp(16px,3vw,40px); align-items: center; padding: var(--space-4) var(--space-4); background: var(--color-surface); border-radius: var(--radius-md);">
+<span style="font-size: clamp(32px, 3.4vw, 48px); line-height: 1; font-weight: 600; color: var(--color-accent-700);">T2</span>
+<div><div style="font-size: 20px; font-weight: 600;">State-changing</div><div style="font-size: 16px; color: var(--color-neutral-800); margin-top: 2px;">Authentication, exploitation, writes</div></div>
+<span style="display: flex; align-items: center;"><span style="flex: 1 1 0%; height: 2px; background: var(--color-neutral-400);"></span><span style="width: 4px; height: 30px; background: var(--color-text);"></span><span style="flex: 1 1 0%; height: 0px; border-top: 2px dotted var(--color-neutral-600);"></span></span>
+<span class="tag tag-neutral" style="justify-self: start;">Operator approval</span>
+</div>
+<div class="tier-row" style="display: grid; grid-template-columns: 4.2em minmax(0px, 1.4fr) minmax(80px, 1fr) 11em; gap: var(--space-4) clamp(16px,3vw,40px); align-items: center; padding: var(--space-4) var(--space-4); background: var(--color-surface); border-radius: var(--radius-md);">
+<span style="font-size: clamp(32px, 3.4vw, 48px); line-height: 1; font-weight: 600; color: var(--color-accent-700);">T3</span>
+<div><div style="font-size: 20px; font-weight: 600;">Destructive</div><div style="font-size: 16px; color: var(--color-neutral-800); margin-top: 2px;">Risk to availability or integrity</div></div>
+<span style="display: flex; align-items: center;"><span style="flex: 1 1 0%; height: 2px; background: var(--color-neutral-400);"></span><span style="width: 4px; height: 30px; background: var(--color-accent-2);"></span><span style="flex: 1 1 0%; height: 0px; border-top: 2px solid transparent;"></span></span>
+<span class="tag tag-accent-2" style="justify-self: start;">Blocked without written authorization</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: clamp(40px, 6vh, 64px); font-size: 18px;">
+<span style="padding: var(--space-2) var(--space-3); background: var(--color-surface); border-radius: var(--radius-md);">Model declares <strong>T1</strong></span>
+<span style="color: var(--color-neutral-700);">and</span>
+<span style="padding: var(--space-2) var(--space-3); background: var(--color-surface); border-radius: var(--radius-md);">Classifier derives <strong>T2</strong></span>
+<span style="color: var(--color-accent-700); font-size: 22px;">→</span>
+<span style="padding: var(--space-2) var(--space-3); background: var(--color-accent-100); color: var(--color-accent-800); border-radius: var(--radius-md);">Effective tier <strong>T2</strong></span>
+</div>
+<p style="margin: var(--space-4) 0 0; max-width: 36em; font-size: 17px; line-height: 1.55; color: var(--color-neutral-800);">The higher tier always wins, so a model cannot claim a low tier to slip past a gate.</p></section><section data-screen-label="04 How it works" style="padding: clamp(104px, 14vh, 160px) clamp(20px, 5vw, 72px) 0px;">
+<p style="margin: 0 0 var(--space-4); font-size: 16px; color: var(--color-neutral-700);">How it works</p>
+<h2 style="margin: 0px; max-width: 16em; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;">Five steps, every time.</h2>
+<ol style="list-style: none; margin: clamp(48px, 7vh, 80px) 0px 0px; padding: 0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-8) clamp(24px,3vw,40px); max-width: 1320px;">
+<li style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="display: flex; align-items: center; gap: var(--space-2);"><span style="font-size: 40px; line-height: 1; font-weight: 600; color: var(--color-accent);">1</span><span style="flex: 1 1 0%; height: 2px; background: var(--color-accent-200);"></span></div>
+<h3 style="margin: 0px; font-size: 22px;">Define</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">Client, authorization reference, allowed hosts and an optional time window.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="display: flex; align-items: center; gap: var(--space-2);"><span style="font-size: 40px; line-height: 1; font-weight: 600; color: var(--color-accent);">2</span><span style="flex: 1 1 0%; height: 2px; background: var(--color-accent-200);"></span></div>
+<h3 style="margin: 0px; font-size: 22px;">Propose</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">The model fills a typed schema for a known tool. No free-form shell.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="display: flex; align-items: center; gap: var(--space-2);"><span style="font-size: 40px; line-height: 1; font-weight: 600; color: var(--color-accent);">3</span><span style="flex: 1 1 0%; height: 2px; background: var(--color-accent-200);"></span></div>
+<h3 style="margin: 0px; font-size: 22px;">Validate</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">Linted, scope-checked, tiered and gated. Anything unparseable fails closed.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="display: flex; align-items: center; gap: var(--space-2);"><span style="font-size: 40px; line-height: 1; font-weight: 600; color: var(--color-accent);">4</span><span style="flex: 1 1 0%; height: 2px; background: var(--color-accent-200);"></span></div>
+<h3 style="margin: 0px; font-size: 22px;">Decide</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">The operator approves, edits or rejects. Edited commands are gated again.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: var(--space-3);">
+<div style="display: flex; align-items: center; gap: var(--space-2);"><span style="font-size: 40px; line-height: 1; font-weight: 600; color: var(--color-accent);">5</span><span style="flex: 1 1 0%; height: 2px; background: var(--color-accent-200);"></span></div>
+<h3 style="margin: 0px; font-size: 22px;">Run and record</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.55; color: var(--color-neutral-800); text-wrap: pretty;">Dry-run by default. Live runs happen in a disposable container with default-deny egress.</p>
+</li>
+</ol></section><section data-screen-label="05 Design rules" style="padding: clamp(104px, 14vh, 160px) clamp(20px, 5vw, 72px) 0px;">
+<p style="margin: 0 0 var(--space-4); font-size: 16px; color: var(--color-neutral-700);">Design rules</p>
+<div style="display: flex; flex-direction: column; gap: var(--space-6); max-width: 1000px;">
+<p style="margin: 0px; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty;"><strong>Authorization is deterministic.</strong> <span style="color: var(--color-neutral-700);">It is never left to the model.</span></p>
+<p style="margin: 0px; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty;"><strong>Escalate, never downgrade.</strong> <span style="color: var(--color-neutral-700);">Risk tiers only move up.</span></p>
+<p style="margin: 0px; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty;"><strong>Fail closed.</strong> <span style="color: var(--color-neutral-700);">Unknown tools and interpreter calls go to a person or are rejected.</span></p>
+<p style="margin: 0px; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty;"><strong>Operators are gated too.</strong> <span style="color: var(--color-neutral-700);">No one can push an out-of-scope command through.</span></p>
+<p style="margin: 0px; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty;"><strong>No evasion.</strong> <span style="color: var(--color-neutral-700);">There is no detection-evasion capability anywhere in the system.</span></p>
+</div></section><a class="scp0" href="sojourner.html" style="display: flex; flex-direction: column; gap: var(--space-2); margin: clamp(120px, 16vh, 184px) clamp(20px, 5vw, 72px) 0px; padding-bottom: var(--space-8); color: var(--color-text); text-decoration: none;">
+<span style="font-size: 16px; color: var(--color-neutral-700);">Next <span style="color: var(--color-accent);">/</span> 02</span>
+<span style="font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -0.025em; font-weight: 600;">Sojourner →</span></a><footer style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-8) clamp(20px,5vw,72px); font-size: 15px; color: var(--color-neutral-700);">
+<span>© 2026 Cobalu</span>
+<nav style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
+<a href="renegade.html" style="color: var(--color-neutral-800); text-decoration: none;">Renegade</a>
+<a href="sojourner.html" style="color: var(--color-neutral-800); text-decoration: none;">Sojourner</a>
+<a href="api.html" style="color: var(--color-neutral-800); text-decoration: none;">CyberData API</a>
+<a href="network-analyst.html" style="color: var(--color-neutral-800); text-decoration: none;">Network Analyst</a>
+</nav></footer></div>
+<script src="assets/coast-scene.js" defer></script>
 </body>
 </html>

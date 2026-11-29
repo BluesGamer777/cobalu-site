@@ -1,0 +1,13 @@
+/* Cobalu — shared page rules (on top of the Broadsheet tokens in _ds/…/styles.css) */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+cobalu-scene{background:#0b1b2b}
+
+/* Phone fixes for rows the design lays out with fixed columns */
+@media (max-width:700px){
+  .tag{white-space:normal}
+  .rule-row{grid-template-columns:minmax(0,1fr) !important}
+  .tier-row{grid-template-columns:3em minmax(0,1fr) !important;gap:10px 16px !important}
+  .tier-row>:nth-child(n+3){grid-column:2}
+  .split-row{grid-template-columns:minmax(0,1fr) !important}
+}

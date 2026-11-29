@@ -1,417 +1,402 @@
-/* Cobalu — home hero: a sea of serif 0s and 1s, a shoreline, a headland and a
-   lighthouse, drawn on a 2D canvas. No dependencies.
-   - devicePixelRatio capped at 2, ~30 fps
-   - delta-time animation; pauses when the tab is hidden or the hero is off screen
-   - prefers-reduced-motion: a single static frame
-   Colours come from the Broadsheet CSS variables so the scene follows the page. */
+/* Cobalu home hero — the coastline canvas from the Cobalu Home v3 design, as plain JavaScript.
+   The scene code below is the design's own `Component` class; the few lines at the end
+   mount it on the page (no React, no runtime). It already pauses when off screen,
+   caps the pixel ratio at 2 and draws a single frame under prefers-reduced-motion. */
 (function () {
   "use strict";
-  var cv = document.getElementById("scene");
-  if (!cv) return;
-  var host = cv.parentElement;
-  var textEl = document.getElementById("hero-text");
-  var ctx = cv.getContext && cv.getContext("2d");
-  if (!ctx) { host.classList.add("no-canvas"); return; }
+  var React = { createRef: function () { return { current: null }; } };
+  function DCLogic() { this.props = {}; }
 
-  var FAMILY = '"Source Serif 4", Georgia, serif';
-  var CELL = 18, SPEED = 1;
-  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var cs = getComputedStyle(document.documentElement);
-  function v(n, f) { return cs.getPropertyValue(n).trim() || f; }
-  var col = {
-    bg: v("--color-bg", "#f3f2f2"), ink: v("--color-text", "#201e1d"), cyan: v("--color-accent", "#0088b0"),
-    deep: v("--color-accent-700", "#006786"), mid: v("--color-accent-500", "#38a6cf"),
-    mag: v("--color-accent-2", "#d6006c"), sand: v("--color-neutral-500", "#9b9797"),
-    wet: v("--color-neutral-700", "#605d5d"), land: v("--color-neutral-800", "#444141")
-  };
+class Hero extends DCLogic {
+  canvasRef = React.createRef();
+  textRef = React.createRef();
+  sim = 4; lastT = 0; findings = new Map(); nextFinding = 2; ripples = []; lastRip = null; cstrs = new Map(); visible = true;
+  C = { skyTop: [16, 34, 52], skyMid: [34, 82, 100], skyLow: [92, 128, 128], cloud: [120, 176, 184], cloudHi: [176, 214, 206], rose: [226, 92, 128], amber: [255, 178, 76], cream: [255, 238, 196], seaFar: [80, 92, 100], seaNear: [18, 46, 74], seaMid: [36, 88, 126], foam: [200, 228, 238], rockGlyph: [44, 50, 60], rim: [255, 150, 64], rimCool: [60, 92, 104], mag: [236, 40, 140], tower: [228, 224, 212] };
 
-  function hash(a, b, c) { var s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); }
-  function vn(x, y) {
-    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-    var sx = xf * xf * (3 - 2 * xf), sy = yf * yf * (3 - 2 * yf);
-    var a = hash(xi, yi, 1), b = hash(xi + 1, yi, 1), c = hash(xi, yi + 1, 1), d = hash(xi + 1, yi + 1, 1);
+  componentDidMount() {
+    const cv = this.canvasRef.current; if (!cv) return;
+    const host = cv.parentElement;
+    this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(host);
+    this.io = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; this.lastT = 0; }); this.io.observe(host);
+    this.onMove = (e) => {
+      const r = host.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (y < this.hY + 6) return;
+      const l = this.lastRip;
+      if (e.type === 'pointermove' && l && Math.hypot(x - l.x, y - l.y) < 46) return;
+      this.lastRip = { x, y };
+      this.ripples.push({ x, y, t: this.sim }); if (this.ripples.length > 9) this.ripples.shift();
+    };
+    host.addEventListener('pointerdown', this.onMove);
+    this.resize();
+    this.reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loop = (now) => {
+      this.raf = requestAnimationFrame(loop);
+      if (!this.visible) return;
+      const t = now / 1000;
+      const dt = this.lastT ? Math.min(0.1, t - this.lastT) : 0;
+      if (dt && dt < (this.slow ? 1 / 20 : 1 / 30) - 0.003) return;
+      this.lastT = t;
+      const sdt = dt * (this.props.speed ?? 1);
+      this.sim += sdt;
+      const t0 = performance.now(); this.draw(this.sim, sdt);
+      const el = performance.now() - t0; this.avg = (this.avg || el) * 0.9 + el * 0.1; this.slow = this.avg > 26;
+    };
+    this.draw(this.sim, 0);
+    if (!this.reduce) this.raf = requestAnimationFrame(loop);
+    if (document.fonts) document.fonts.ready.then(() => this.resize());
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); this.io && this.io.disconnect();
+    const host = this.canvasRef.current && this.canvasRef.current.parentElement;
+    if (host) host.removeEventListener('pointerdown', this.onMove);
+  }
+  componentDidUpdate(pp) { if (pp.cell !== this.props.cell || pp.lighthouse !== this.props.lighthouse) this.resize(); }
+
+  hash(a, b, c) {
+    let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1440662683)) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  vn(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const sx = xf * xf * (3 - 2 * xf), sy = yf * yf * (3 - 2 * yf);
+    const a = this.hash(xi, yi, 1), b = this.hash(xi + 1, yi, 1), c = this.hash(xi, yi + 1, 1), d = this.hash(xi + 1, yi + 1, 1);
     return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
   }
+  fbm(x, y) { return 0.5 * this.vn(x, y) + 0.3 * this.vn(x * 2.1 + 5.2, y * 2.1 + 1.3) + 0.2 * this.vn(x * 4.3 + 9.7, y * 4.3 + 3.1); }
 
-  var S = { sim: 3.1, lastT: 0, findings: new Map(), nextFinding: 2, ripples: [], lastRip: null, walkU: null };
-  var running = false, raf = 0, visible = true, onscreen = true;
-
-  function resize() {
-    var hr = host.getBoundingClientRect();
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var W = hr.width, H = hr.height;
-    if (W < 2 || H < 2) return;
+  resize() {
+    const cv = this.canvasRef.current; if (!cv) return;
+    const hostEl = cv.parentElement, host = hostEl.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.max(1, host.width), H = Math.max(1, host.height);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var tb = textEl ? textEl.getBoundingClientRect() : null;
-    var narrow = W < 700;
-    var Hm = Math.max(28, Math.min(80, H * 0.075)) * (narrow ? 0.8 : 1);
-    var wide = W >= 1100;   // on wide screens the headland sits beside the copy, so the horizon only has to clear the text
-    var s0 = CELL * (narrow ? 0.8 : 1);
-    // seaTop: where the farthest row of water meets the land. Solve for the horizon that puts it just below the copy.
-    var seaTop = tb ? tb.bottom - hr.top + (wide ? 40 : Hm * 1.7 + 24) : H * 0.55;
-    seaTop = Math.max(H * 0.42, Math.min(H * 0.78, seaTop));
-    var kk0 = 4.2 / s0, hY = (seaTop - H * kk0) / (1 - kk0);
-    var span = H - hY;
-    var rows = [], d = 1;
-    for (;;) {
-      var fs = s0 / d; if (fs < 4.2) break;
-      var y = hY + span / d, colW = fs * 0.8, n = Math.ceil(W / colW) + 2, cols = [];
-      for (var i = 0; i < n; i++) { var x = W / 2 + (i - n / 2) * colW; cols.push({ x: x, u: (x - W / 2) * d / s0 }); }
-      rows.push({ d: d, y: y, fs: fs, cols: cols, wet: new Float32Array(n), lace: new Float32Array(n),
-        font: fs.toFixed(2) + "px " + FAMILY, fontB: "600 " + fs.toFixed(2) + "px " + FAMILY });
-      d += (s0 * d / span) * 1.08;
-    }
-    seaTop = rows.length ? rows[rows.length - 1].y : hY;
-    var baseAt = function (u) { return 1.8 + 0.28 * Math.sin(u * 0.021 + 0.6) + 0.14 * Math.sin(u * 0.057 + 2.1); };
-    var toU = function (x, dd) { return (x - W / 2) * dd / s0; };
-    var rocks = [];
-    var r1u = toU(W * (narrow ? 0.1 : 0.14), 1.7); rocks.push({ uc: r1u, dc: baseAt(r1u) - 0.05, ru: (W * 0.055) * 1.7 / s0, rd: 0.32 });
-    var r2u = toU(W * 0.84, 2.9); rocks.push({ uc: r2u, dc: baseAt(r2u) + 1.0, ru: (W * 0.022) * 2.9 / s0, rd: 0.38 });
-    var wu = toU(W * (narrow ? 0.42 : 0.36), 1.22); rocks.push({ uc: wu, dc: 1.22, ru: (W * 0.07) * 1.22 / s0, rd: 0.045, slope: 0.004, wood: true });
-    var r0 = rocks[0];
-    var pools = [{ uc: r0.uc + r0.ru * 1.5, dc: r0.dc - 0.3, ru: r0.ru * 0.45, rd: 0.07 }, { uc: r0.uc + r0.ru * 0.5, dc: r0.dc - 0.45, ru: r0.ru * 0.3, rd: 0.05 }];
-    var nRocks = narrow ? 6 : 12;
-    for (var k = 0; k < nRocks; k++) {
-      var fx = 0.04 + 0.92 * ((k + hash(k, 1, 51)) / nRocks);
-      var dc = baseAt(toU(W * fx, 1.75)) - 0.08 + (hash(k, 2, 52) - 0.5) * 0.35;
-      rocks.push({ uc: toU(W * fx, dc), dc: dc, ru: W * (0.005 + 0.009 * hash(k, 3, 53)) * dc / s0, rd: 0.04 + 0.05 * hash(k, 4, 54), small: true });
-    }
-    var stacks = [{ fx: narrow ? 0.72 : 0.6, d: 2.55, h: 3.2, w: 3 }, { fx: narrow ? 0.45 : 0.5, d: 3.25, h: 2.4, w: 2 }, { fx: narrow ? 0.9 : 0.71, d: 3.6, h: 1.6, w: 2 }]
-      .map(function (s) { var u = toU(W * s.fx, s.d); rocks.push({ uc: u, dc: s.d, ru: s.w * 0.5, rd: 0.1 }); s.u = u; return s; });
-    var spit = { xMax: W * (narrow ? 0.3 : 0.24), dc: 3.0, rd: 0.45 };
-    var tuftX = narrow ? [0.95] : [0.47, 0.53, 0.94, 0.99];
-    var tufts = tuftX.map(function (fx2, i) {
-      var blades = []; for (var q = 0; q < 6; q++) blades.push({ dx: (q - 2.5) * s0 * 0.45, hb: s0 * (3 + 4 * hash(i, q, 31)), lean: (hash(i, q, 33) - 0.5) * 0.9, ph: q * 0.7 });
-      return { x: W * fx2, blades: blades };
-    });
-    // distant land: a headland, a low island, and the lighthouse
-    var x0 = W * (narrow ? 0.54 : 0.66);
-    var landH = function (x) {
-      var h = 0;
-      if (x > x0) {
-        var t = Math.min(1, (x - x0) / (W * 0.05)), rise = t * t * (3 - 2 * t);
-        h = Hm * rise * (0.8 + 0.12 * Math.sin(x * 0.019) + 0.06 * Math.sin(x * 0.071) - 0.18 * Math.max(0, (x - W * 0.9) / (W * 0.1)));
-      }
-      var ic = W * (narrow ? 0.26 : 0.42), iw = W * 0.06, q = 1 - Math.pow((x - ic) / iw, 2);
-      if (q > 0) h = Math.max(h, Hm * 0.26 * Math.pow(q, 0.6));
-      return h;
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const te = this.textRef.current;
+    const dims = [];
+    const addRects = (el, pad) => {
+      if (!el) return; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+      while ((n = tw.nextNode())) { if (!n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const r of rg.getClientRects()) { if (r.width < 2) continue; dims.push(r.left - host.left - pad, r.top - host.top - pad * 0.4, r.right - host.left + pad, r.bottom - host.top + pad * 0.4); } }
     };
-    var fsL = Math.max(5, s0 * 0.36), cwL = fsL * 0.8, rhL = fsL * 0.92;
-    var land = [];
-    for (var li = 0; li * cwL < W; li++) {
-      var lx = li * cwL + cwL / 2, lh = landH(lx), island = lx < x0;
-      for (var j = 0; j * rhL < lh; j++) {
-        var top = (j + 1) * rhL >= lh, hh = hash(li, j, 5);
-        if (!top && hh < 0.18) continue;
-        land.push({ x: lx, y: seaTop - j * rhL, ch: hh > 0.5 ? "1" : "0", a: (island ? 0.32 : 0.5) + (top ? 0.3 : 0.12 * (j * rhL / lh)), s: hh * 100 });
+    addRects(te, 4); addRects(hostEl.querySelector('header'), 4);
+    const pn = hostEl.querySelector('nav[aria-label="Products"]');
+    if (pn) for (const a of pn.children) { const r = a.getBoundingClientRect(); dims.push(r.left - host.left - 6, r.top - host.top - 6, r.right - host.left + 6, r.bottom - host.top + 6); }
+    const tbot = te ? te.getBoundingClientRect().bottom - host.top : H * 0.5;
+    const narrow = W < 760;
+    let hY = tbot + (narrow ? 80 : 64); hY = Math.max(H * 0.5, Math.min(H * 0.74, hY));
+    const span = H - hY;
+    const cs = (this.props.cell ?? 13) * (narrow ? 0.85 : 1);
+    const sunX = W * (narrow ? 0.36 : 0.45);
+    const hx0 = W * (narrow ? 0.62 : 0.66);
+    const peakY = Math.max(64, H * 0.1);
+
+    const ridgeRaw = (x) => {
+      const p = (x - hx0) / (W - hx0); if (p <= 0) return hY;
+      let prof = Math.pow(p, 0.78) + 0.05 * Math.sin(p * 8.5) * p;
+      prof += (this.vn(x * 0.025, 4) - 0.5) * 0.08 * Math.min(1, p * 4) + (this.vn(x * 0.13, 8) - 0.5) * 0.025;
+      return hY - (hY - peakY) * Math.max(0, Math.min(1.04, prof));
+    };
+    const Wi = Math.ceil(W) + 2;
+    const top = new Float32Array(Wi).fill(1e9);
+    const Lx = hx0 + (W - hx0) * 0.28, pw = cs * 1.4;
+    const plateau = ridgeRaw(Lx);
+    for (let xi = 0; xi < Wi; xi++) if (xi >= hx0) top[xi] = Math.abs(xi - Lx) < pw ? plateau : ridgeRaw(xi);
+    const stackShape = (cx, w, h, sharp, skew, seed) => {
+      for (let xi = Math.floor(cx - w / 2 / (1 + skew)); xi <= cx + w / 2 / (1 - skew); xi++) {
+        if (xi < 0 || xi >= Wi) continue;
+        let q = (xi - cx) / (w / 2); q = q < 0 ? q * (1 + skew) : q * (1 - skew);
+        if (Math.abs(q) > 1) continue;
+        let prof = Math.min(1, (1 - Math.pow(Math.abs(q), sharp)) * 1.18);
+        const edge = Math.min(1, (1 - Math.abs(q)) * 6);
+        prof += ((this.vn(xi * 0.035, seed) - 0.5) * 0.16 + (this.vn(xi * 0.13, seed + 40) - 0.5) * 0.09 + (this.vn(xi * 0.42, seed + 80) - 0.5) * 0.04) * edge;
+        const y = hY + 2 - h * Math.max(0, prof);
+        if (y < top[xi]) top[xi] = y;
       }
+    };
+    const sw = Math.max(110, Math.min(300, W * 0.15)), sh = Math.max(40, Math.min(92, H * 0.085));
+    const stackX = sunX + sw * 0.08;
+    stackShape(stackX, sw, sh, 2.4, 0.18, 11);
+    stackShape(stackX + sw * 0.58, sw * 0.42, sh * 0.42, 1.5, 0.1, 16);
+    stackShape(hx0 - W * 0.045, Math.max(22, W * 0.022), sh * 0.8, 1.2, 0, 12);
+    stackShape(hx0 - W * 0.018, Math.max(18, W * 0.03), sh * 0.2, 2, 0, 13);
+    stackShape(stackX - sw * 0.85, 16, 6, 2, 0, 14);
+    stackShape(stackX + sw * 0.8, 12, 4, 2, 0, 15);
+    const yEndBase = hY + span * 0.22;
+    const footX = (y) => { const q = Math.max(0, Math.min(1, (y - hY) / (yEndBase - hY))); return hx0 - W * 0.09 * Math.sin(q * 1.5) + (this.vn(y * 0.06, 21) - 0.5) * W * 0.025; };
+    const yEnd = new Float32Array(Wi);
+    for (let xi = 0; xi < Wi; xi++) yEnd[xi] = yEndBase + (this.vn(xi * 0.02, 22) - 0.5) * span * 0.06 + Math.max(0, (xi - hx0) / W) * span * 0.25;
+    const lows = [
+      { x: W * (narrow ? 0.6 : 0.6), y: hY + span * 0.38, rx: W * 0.075, ry: Math.max(5, span * 0.022) },
+      { x: W * (narrow ? 0.82 : 0.71), y: hY + span * 0.41, rx: W * 0.032, ry: Math.max(4, span * 0.016) },
+      { x: W * 0.2, y: hY + span * 0.13, rx: Math.max(10, W * 0.018), ry: 3 }
+    ];
+    const s0 = cs * 1.55; const rows = []; let d = 1;
+    while (true) {
+      const y = hY + span / d; if (y - hY < 1.5) break;
+      const fsN = s0 / d, fs = Math.max(4.6, fsN);
+      const colW = fs * (fsN < 4.6 ? 0.74 : 0.66), n = Math.ceil(W / colW) + 2, cols = [];
+      for (let i = 0; i < n; i++) { const x = W / 2 + (i - n / 2) * colW; cols.push({ x, u: (x - W / 2) * d / s0 }); }
+      rows.push({ d, y, fs, cols, fx: footX(y), font: fs.toFixed(2) + 'px "Source Serif 4", Georgia, serif', fontB: '600 ' + fs.toFixed(2) + 'px "Source Serif 4", Georgia, serif' });
+      d += fsN >= 4.6 ? s0 * d / span : 4.3 * d * d / span;
     }
-    // lighthouse: tapering tower with painted bands, gallery, lamp room and cap
-    var Lx = Math.min(W - 28, x0 + W * (narrow ? 0.2 : 0.1));
-    var Lbase = seaTop - landH(Lx) + fsL * 0.3;
-    var fsT = Math.max(6, s0 * (narrow ? 0.52 : wide ? 0.6 : 0.5)), cwT = fsT * 0.78, rhT = fsT * 0.88;
-    var tH = narrow ? Math.max(36, Hm * 1.0) : Hm * (wide ? 1.2 : 0.85), tRows = Math.max(7, Math.ceil(tH / rhT));
-    var tower = [];
-    for (var tj = 0; tj < tRows; tj++) {
-      var kind = "body", wc = tj < tRows * 0.34 ? 3 : 2;
-      if (tj === tRows - 1) { kind = "cap"; wc = 1; }
-      else if (tj === tRows - 2) { kind = "lamp"; wc = 2; }
-      else if (tj === tRows - 3) { kind = "gallery"; wc = 4; }
-      for (var kk = 0; kk < wc; kk++) tower.push({ x: Lx + (kk - (wc - 1) / 2) * cwT, y: Lbase - tj * rhT, kind: kind, band: Math.floor(tj / 2) % 2 === 1,
-        ch: kind === "gallery" ? "1" : ((tj + kk) % 3 === 2 ? "0" : "1") });
+    const skyA = []; const cw = cs * 0.66, rh = cs * 0.96;
+    for (let y = rh; y < hY - 1; y += rh) for (let x = cw / 2; x < W; x += cw) skyA.push(x, y);
+    const showLH = this.props.lighthouse ?? true;
+    const fsT = Math.max(9, cs * 0.95), th = Math.max(38, Math.min(84, H * 0.08));
+    const Lbase = plateau + 2, Ly = Lbase - th - fsT * 0.5;
+    const tower = []; const tRows = Math.ceil(th / (fsT * 0.85));
+    for (let j = 0; j < tRows; j++) { const wc = j >= tRows - 2 ? 1 : 2; for (let k = 0; k < wc; k++) tower.push({ x: Lx + (k - (wc - 1) / 2) * fsT * 0.6, y: Lbase - j * fsT * 0.85, ch: j % 2 ? '0' : '1', band: Math.floor(j / 2) % 3 === 1 }); }
+    const tbox = showLH ? { x0: Lx - fsT * 0.9, x1: Lx + fsT * 0.9, y0: Ly - fsT, y1: Lbase + 2 } : { x0: 0, x1: 0, y0: 0, y1: 0 };
+    const pHead = new Path2D(); pHead.moveTo(hx0 - 1, hY + 1);
+    for (let xi = Math.ceil(hx0); xi < Wi; xi += 2) pHead.lineTo(xi, top[xi]);
+    pHead.lineTo(W + 2, top[Wi - 1]); pHead.lineTo(W + 2, yEnd[Wi - 1]);
+    const fxEnd = footX(yEndBase);
+    for (let xi = Wi - 1; xi > fxEnd; xi -= 3) pHead.lineTo(xi, yEnd[xi]);
+    for (let y = yEndBase; y > hY; y -= 3) pHead.lineTo(footX(y), y);
+    pHead.closePath();
+    const pStacks = new Path2D(), pRim = new Path2D(); let inS = false;
+    for (let xi = 0; xi < Math.ceil(hx0); xi++) {
+      const tt = top[xi];
+      if (tt < hY + 1.5) { if (!inS) { pStacks.moveTo(xi, hY + 5); pRim.moveTo(xi, tt); inS = true; } pStacks.lineTo(xi, tt); pRim.lineTo(xi, tt); }
+      else if (inS) { pStacks.lineTo(xi, hY + 5); pStacks.closePath(); inS = false; }
     }
-    var Ly = Lbase - (tRows - 2) * rhT - fsT * 0.2;     // lamp room centre
-    S.walkU = null;
-    S.f = { W: W, H: H, hY: hY, seaTop: seaTop, span: span, s0: s0, rows: rows, rocks: rocks, baseAt: baseAt, pools: pools, tufts: tufts, narrow: narrow,
-      stacks: stacks, spit: spit, land: land, tower: tower, Lx: Lx, Ly: Ly, x0: x0, landH: landH, Hm: Hm, fsL: fsL, fsT: fsT, rhT: rhT,
-      landFont: fsL.toFixed(2) + "px " + FAMILY, landFontB: "600 " + fsL.toFixed(2) + "px " + FAMILY, towerFontB: "600 " + fsT.toFixed(2) + "px " + FAMILY };
-    S.findings.clear();
-    draw(S.sim, 0);
+    if (inS) { pStacks.lineTo(hx0, hY + 5); pStacks.closePath(); }
+    const wl = hY + 5, rDepth = Math.max(20, Math.min(70, span * 0.2));
+    const rc = document.createElement('canvas'); rc.width = Math.round(W * dpr); rc.height = Math.round((rDepth + 4) * dpr);
+    const rx2 = rc.getContext('2d'); rx2.scale(dpr, dpr);
+    rx2.save(); rx2.filter = 'blur(1.5px)'; rx2.translate(0, wl * 1.45 - (wl - 3)); rx2.scale(1, -0.45); rx2.fillStyle = 'rgb(6,9,13)'; rx2.fill(pStacks); rx2.restore();
+    rx2.globalCompositeOperation = 'destination-in';
+    const fg = rx2.createLinearGradient(0, 0, 0, rDepth); fg.addColorStop(0, 'rgba(0,0,0,0.85)'); fg.addColorStop(0.5, 'rgba(0,0,0,0.35)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
+    rx2.fillStyle = fg; rx2.fillRect(0, 0, W, rDepth + 4);
+    this.reflC = rc; this.rDepth = rDepth; this.dpr = dpr;
+    Object.assign(this, { ctx, W, H, hY, span, cs, sunX, hx0, Lx, Ly, top, yEnd, Wi, lows, rows, sky: Float32Array.from(skyA), dims, tower, tbox, fsT, pHead, pStacks, pRim,
+      skyFont: cs.toFixed(2) + 'px "Source Serif 4", Georgia, serif',
+      towerFont: fsT.toFixed(2) + 'px "Source Serif 4", Georgia, serif', towerFontB: '600 ' + (fsT * 1.15).toFixed(2) + 'px "Source Serif 4", Georgia, serif' });
+    this.findings.clear();
+    this.draw(this.sim, 0);
   }
 
-  function draw(t, dt) {
-    var f = S.f; if (!f) return;
-    var W = f.W, H = f.H, hY = f.hY, seaTop = f.seaTop, span = f.span, rows = f.rows, rocks = f.rocks, baseAt = f.baseAt;
-    var bg = col.bg;
-    ctx.clearRect(0, 0, W, H);
-    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
-    var lastFill = "";
-    function fill(c) { if (c !== lastFill) { ctx.fillStyle = c; lastFill = c; } }
-
-    // lighthouse rotation
-    var rot = t * 0.5, facing = Math.max(0, Math.sin(rot));
-    var beamTarget = Math.PI / 2 - Math.cos(rot) * 1.25;
-    var lamp = 0.35 + 0.65 * Math.pow(facing, 3);
-
-    // distant land
-    ctx.font = f.landFont;
-    for (var i = 0; i < f.land.length; i++) {
-      var c = f.land[i], flip = hash(c.s, 3, Math.floor(t * 0.4)) < 0.035;
-      fill(col.land); ctx.globalAlpha = c.a;
-      ctx.fillText(flip ? (c.ch === "1" ? "0" : "1") : c.ch, c.x, c.y);
-    }
-
-    // lighthouse: soft lamp glow, tower, beam
-    var glowR = f.fsT * 7;
-    var g = ctx.createRadialGradient(f.Lx, f.Ly, 0, f.Lx, f.Ly, glowR);
-    g.addColorStop(0, "rgba(0,136,176," + (0.16 * lamp).toFixed(3) + ")"); g.addColorStop(1, "rgba(0,136,176,0)");
-    ctx.globalAlpha = 1; ctx.fillStyle = g; lastFill = ""; ctx.fillRect(f.Lx - glowR, f.Ly - glowR, glowR * 2, glowR * 2);
-    ctx.font = f.towerFontB;
-    for (i = 0; i < f.tower.length; i++) {
-      var tc = f.tower[i];
-      if (tc.kind === "lamp") { fill(col.cyan); ctx.globalAlpha = 0.45 + 0.55 * lamp; }
-      else if (tc.kind === "gallery" || tc.kind === "cap") { fill(col.ink); ctx.globalAlpha = 0.95; }
-      else { fill(tc.band ? col.deep : col.ink); ctx.globalAlpha = 0.9; }
-      ctx.fillText(tc.kind === "lamp" ? "1" : tc.ch, tc.x, tc.y);
-    }
-    var dir = Math.cos(rot) >= 0 ? 1 : -1, reach = Math.abs(Math.cos(rot)) * Math.min(W * 0.2, 260);
-    ctx.font = f.landFont;
-    var step = f.fsL * 0.9;
-    for (var s = step; s < reach; s += step) {
-      var fall = 1 - s / Math.max(reach, 1), spread = s * 0.06;
-      for (var k = -1; k <= 1; k++) {
-        if (k !== 0 && spread < f.fsL * 0.6) continue;
-        var yy = f.Ly + f.fsL * 0.4 + k * spread;
-        if (hash(Math.floor(s), k, Math.floor(t * 4)) < 0.25) continue;
-        fill(col.cyan); ctx.globalAlpha = 0.6 * fall * (k === 0 ? 1 : 0.5);
-        ctx.fillText(hash(Math.floor(s), k, 2) > 0.5 ? "1" : "0", f.Lx + dir * s, yy);
+  draw(t, dt) {
+    const S = this; const { ctx, W, H, hY, span, rows, C } = S; if (!ctx || !rows) return;
+    const showLH = this.props.lighthouse ?? true, showFind = this.props.findings ?? true;
+    const hash = (a, b, c) => this.hash(a, b, c), vn = (a, b) => this.vn(a, b), fbm = (a, b) => this.fbm(a, b);
+    const sstep = (a, b, x) => { let k = (x - a) / (b - a); k = k < 0 ? 0 : k > 1 ? 1 : k; return k * k * (3 - 2 * k); };
+    const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+    const cl = (v) => (v < 0 ? 0 : v > 255 ? 255 : v) >> 3;
+    const cstr = (c) => { const r = cl(c[0]), g = cl(c[1]), b = cl(c[2]); const k = (r << 10) | (g << 5) | b; let s = this.cstrs.get(k); if (!s) { s = 'rgb(' + ((r << 3) | 4) + ',' + ((g << 3) | 4) + ',' + ((b << 3) | 4) + ')'; this.cstrs.set(k, s); } return s; };
+    const sx = S.sunX, Lx = S.Lx, Ly = S.Ly, top = S.top;
+    const FE = 36, dimsA = S.dims;
+    const dimAt = (x, y) => {
+      let m = FE * FE;
+      for (let q = 0; q < dimsA.length; q += 4) {
+        const ddx = Math.max(dimsA[q] - x, 0, x - dimsA[q + 2]); if (ddx >= FE) continue;
+        const ddy = Math.max(dimsA[q + 1] - y, 0, y - dimsA[q + 3]); if (ddy >= FE) continue;
+        const dd = ddx * ddx + ddy * ddy; if (dd < m) m = dd;
       }
-    }
-
-    // findings: now and then a magenta "1" surfaces and fades
-    if (t > S.nextFinding && rows.length > 8) {
-      S.nextFinding = t + 3.2 + Math.random() * 3;
-      var ri0 = 4 + Math.floor(Math.random() * Math.max(1, rows.length * 0.55));
-      var r = rows[Math.min(rows.length - 1, ri0)];
-      var ci0 = Math.floor(r.cols.length * (0.12 + Math.random() * 0.76));
-      if (r.cols[ci0] && r.d > baseAt(r.cols[ci0].u) + 0.6) S.findings.set(ri0 + ":" + ci0, t);
-    }
-    S.findings.forEach(function (born, key) { if (t - born > 3.2) S.findings.delete(key); });
-    S.ripples = S.ripples.filter(function (rp) { return t - rp.t < 2.6; });
-
-    var Rn = function (ph) { return ph < 0.32 ? Math.sin(Math.PI / 2 * ph / 0.32) : 0.5 + 0.5 * Math.cos(Math.PI * (ph - 0.32) / 0.68); };
-    var wetDecay = Math.exp(-dt * 0.33), laceDecay = Math.exp(-dt * 1.5);
-    var bold = [];
-    var spit = f.spit;
-
-    for (var ri = 0; ri < rows.length; ri++) {
-      var row = rows[ri], d = row.d, y = row.y, cols = row.cols, wet = row.wet, lace = row.lace;
-      ctx.font = row.font; bold.length = 0;
-      var depthY = y - seaTop, fade = 0.1 + 0.9 * Math.min(1, Math.max(0, depthY / ((H - seaTop) * 0.2))), atten = 0.5 + 0.5 / d, nearF = 1 / d;
-      for (var ci = 0; ci < cols.length; ci++) {
-        var x = cols[ci].x, u = cols[ci].u, base = baseAt(u);
-        var c1 = t / 7.3 + u * 0.0045, k1 = Math.floor(c1), p1 = c1 - k1;
-        var c2 = t / 11.7 - u * 0.0028 + 0.37, k2 = Math.floor(c2), p2 = c2 - k2;
-        var a1 = 0.6 * (0.7 + 0.3 * Math.sin(k1 * 2.1 + u * 0.031)) * Rn(p1);
-        var a2 = 0.5 * (0.6 + 0.4 * Math.sin(k2 * 1.3 - u * 0.02)) * Rn(p2);
-        var run = Math.max(a1, a2), advancing = a1 >= a2 ? p1 < 0.32 : p2 < 0.32, vs = base - run;
-        var rockV = 9, wood = false;
-        for (var q = 0; q < rocks.length; q++) {
-          var rk = rocks[q], du = u - rk.uc; if (Math.abs(du) > rk.ru * 1.6) continue;
-          var dd = d - rk.dc - du * (rk.slope || 0); if (Math.abs(dd) > rk.rd * 1.6) continue;
-          var nz = rk.small ? vn(u * 1.5 + 9, d * 20) - 0.5 : vn(u * 0.25 + 3, d * 4) - 0.5;
-          var qq = Math.pow(du / rk.ru, 2) + Math.pow(dd / rk.rd, 2) + (rk.wood ? 0.15 : 0.5) * nz;
-          if (qq < rockV) { rockV = qq; wood = !!rk.wood; }
-        }
-        var spitV = 9, spitQ = (d - spit.dc) / spit.rd;
-        if (Math.abs(spitQ) < 1) { var xe = spit.xMax * Math.sqrt(1 - spitQ * spitQ) * (0.9 + 0.1 * vn(d * 6, 7)); spitV = x / Math.max(1, xe); }
-        var ch, cc, a, b = false;
-        if (spitV < 1) {
-          var ridge = Math.abs(spitQ) < 0.3 && spitV < 0.8;
-          if (spitV > 0.86) { ch = hash(ci, ri, 71) > 0.5 ? "1" : "0"; cc = col.wet; a = 0.45 * fade; }
-          else if (ridge || hash(ci, ri, 72) < 0.45) { ch = hash(ci, ri, 73) > 0.5 ? "1" : "0"; cc = col.land; b = ridge && hash(ci, ri, 74) > 0.6; a = (ridge ? 0.6 : 0.38) * fade; }
-          else { ch = "·"; cc = col.sand; a = 0.5 * fade; }
-        } else if (rockV < 1) {
-          if (wood) { ch = Math.floor(d * 40) % 2 ? "1" : "0"; cc = col.land; b = true; a = 0.78 * fade; }
-          else {
-            var sh = vn(u * 0.4, d * 6);
-            ch = hash(ci, ri, 11) > 0.45 ? "1" : "0"; cc = col.ink; b = sh > 0.45; a = (0.45 + 0.45 * sh) * fade;
-          }
-          if (d > vs) wet[ci] = 1;
-        } else if (d > vs) {
-          var w = d - vs; wet[ci] = 1;
-          var s1 = Math.sin(d * 5.2 + t * 2.1 + 0.9 * Math.sin(u * 0.045 + t * 0.12));
-          var s2 = Math.sin(u * 0.33 + d * 3.1 - t * 1.3) * Math.sin(u * 0.19 - d * 2.3 + t * 0.9);
-          var near = w < 1.2;
-          var crest = near ? Math.pow((s1 + 1) / 2, 1 + 3.5 * (1 - w / 1.2)) * (0.85 + 0.15 * s2) : (0.68 * s1 + 0.32 * s2 + 1) / 2;
-          var foamW = 0.07 + 0.05 * Math.sin(u * 0.35 + t * 2.0) + (advancing ? 0.08 : 0);
-          var fk = ri + ":" + ci;
-          if (S.findings.has(fk)) {
-            var age = t - S.findings.get(fk);
-            ch = "1"; cc = col.mag; b = true; a = Math.min(1, age * 3) * Math.max(0, 1 - Math.max(0, age - 2.2)) * fade;
-          } else if (spitV < 1.16) {
-            ch = hash(ci, ri, Math.floor(t * 2.5)) > 0.5 ? "1" : "0"; cc = col.cyan; b = spitV < 1.06; a = (0.45 + 0.4 * Math.sin(t * 1.8 + d * 12)) * fade;
-          } else if (w < foamW) {
-            ch = hash(ci, ri, Math.floor(t * 3)) > 0.5 ? "1" : "0"; cc = col.cyan; b = true; a = 0.95 * fade; lace[ci] = 1;
-          } else if (rockV < 1.55 && advancing) {
-            ch = hash(ci, ri, Math.floor(t * 2.5)) > 0.5 ? "1" : "0"; cc = col.cyan; b = rockV < 1.25; a = (1.55 - rockV) / 0.55 * fade;
-          } else if (w < foamW + 0.35 && vn(u * 0.22 + t * 0.3, d * 6 - t * 0.4) > 0.55) {
-            ch = hash(ci, ri, Math.floor(t * 1.5)) > 0.5 ? "1" : "0"; cc = col.mid; a = 0.65 * fade; lace[ci] = 0;
-          } else {
-            lace[ci] = 0;
-            var bar = 1.35 + 0.2 * Math.sin(u * 0.028 + 1.3);
-            if (Math.abs(d - base - bar) < 0.07 + 0.04 * s2 && s1 > -0.1) {
-              ch = hash(ci, ri, Math.floor(t * 2)) > 0.5 ? "1" : "0"; cc = s1 > 0.6 ? col.cyan : col.mid; b = s1 > 0.6; a = (0.45 + 0.4 * (s1 + 1) / 2) * fade;
-            } else if (!near && crest > 0.6 && vn(u * 0.06 + t * 0.12, d * 1.3 - t * 0.2) > 0.7) {
-              ch = "1"; cc = col.cyan; b = true; a = 0.85 * atten * fade;
-            } else if (crest > 0.72) {
-              ch = "1"; cc = near ? col.cyan : col.deep; b = near && crest > 0.88; a = (0.5 + 0.45 * crest) * (near ? 1 : atten) * fade;
-            } else if (crest > 0.38) {
-              ch = "0"; cc = col.ink; a = (0.18 + 0.36 * crest) * atten * fade;
-            } else {
-              if (hash(ci, ri, Math.floor(t * 0.5)) < 0.2) continue;
-              ch = "0"; cc = col.ink; a = 0.13 * atten * fade;
-            }
-          }
-          // headland reflection near the horizon
-          var lh = f.landH(x);
-          if (lh > 0 && depthY < lh * 0.9 * (0.85 + 0.15 * Math.sin(y * 0.4 + t * 1.2))) {
-            var kr = 1 - depthY / (lh * 0.9);
-            if (cc !== col.cyan && cc !== col.mag) { cc = col.land; a = Math.max(a, 0.28 * kr + 0.1); ch = hash(ci, ri, Math.floor(t * 1.2)) > 0.5 ? "1" : "0"; }
-          }
-          if (facing > 0.05) {
-            var ang = Math.atan2(y - f.Ly, x - f.Lx), diff = Math.abs(ang - beamTarget), width = 0.05 + 0.02 * nearF;
-            if (diff < width) {
-              var kb = facing * (1 - diff / width) * (0.4 + 0.6 * (1 - depthY / (H - seaTop)));
-              if (kb > 0.15) { ch = "1"; cc = col.cyan; a = Math.max(a, kb); b = kb > 0.6; }
-            }
-          }
-          for (var rpI = 0; rpI < S.ripples.length; rpI++) {
-            var rp = S.ripples[rpI], rage = t - rp.t;
-            var dist = Math.hypot(x - rp.x, (y - rp.y) * 2.4);
-            var ring = Math.exp(-Math.pow((dist - rage * 240) / 16, 2)) * Math.exp(-rage * 1.1);
-            if (ring > 0.25) { ch = "1"; cc = col.cyan; a = Math.max(a, ring * fade); b = ring > 0.6; }
-          }
-        } else {
-          wet[ci] *= wetDecay; lace[ci] *= laceDecay;
-          var pool = 9;
-          for (var pi = 0; pi < f.pools.length; pi++) { var pl = f.pools[pi]; var qp = Math.pow((u - pl.uc) / pl.ru, 2) + Math.pow((d - pl.dc) / pl.rd, 2) + 0.4 * (vn(u * 0.5, d * 8) - 0.5); if (qp < pool) pool = qp; }
-          var wrack = base - 0.66 + 0.05 * Math.sin(u * 0.2);
-          if (pool < 1) {
-            var shp = Math.sin(t * 1.6 + u * 0.6 + d * 9);
-            ch = shp > 0.6 ? "1" : "0"; cc = pool > 0.6 ? col.cyan : col.deep; a = (0.4 + 0.3 * (shp + 1) / 2) * fade;
-          } else if (rockV < 1.35 && wet[ci] > 0.4) {
-            ch = "·"; cc = col.cyan; a = 0.7 * wet[ci] * fade;
-          } else if (lace[ci] > 0.12) {
-            ch = hash(ci, ri, 13) > 0.6 ? "0" : "·"; cc = col.cyan; a = 0.85 * lace[ci] * fade;
-          } else if (wet[ci] > 0.06) {
-            ch = hash(ci, ri, 7) > 0.5 ? "1" : "0"; cc = col.wet; a = 0.5 * wet[ci] * fade;
-          } else if (Math.abs(d - wrack) < 0.06 + 0.03 * vn(u * 0.3, 2) && hash(ci, ri, 17) < 0.6) {
-            ch = hash(ci, ri, 19) > 0.5 ? "1" : "0"; cc = col.land; b = hash(ci, ri, 21) > 0.7; a = 0.6 * fade;
-          } else {
-            var rip = Math.sin(d * 16 + 0.5 * Math.sin(u * 0.07) + u * 0.02), pv = hash(ci, ri, 9);
-            if (pv < 0.006) { ch = "0"; cc = col.wet; a = 0.5 * fade; }
-            else if (hash(ci, ri, 3) < 0.13 + (rip > 0.45 ? 0.22 : 0) + (vn(u * 0.05, d * 2.5) > 0.62 ? 0.12 : 0)) { ch = "·"; cc = col.sand; a = (0.35 + 0.3 * nearF) * fade; }
-            else continue;
-          }
-        }
-        if (a < 0.02) continue;
-        if (b) { bold.push(x, y, ch, cc, a); continue; }
-        fill(cc); ctx.globalAlpha = a; ctx.fillText(ch, x, y);
-      }
-      if (bold.length) {
-        ctx.font = row.fontB;
-        for (var bi = 0; bi < bold.length; bi += 5) { fill(bold[bi + 3]); ctx.globalAlpha = bold[bi + 4]; ctx.fillText(bold[bi + 2], bold[bi], bold[bi + 1]); }
-      }
-    }
-
-    var font = function (px, wgt) { return (wgt ? "600 " : "") + px.toFixed(1) + "px " + FAMILY; };
-    var sx = function (u, dd) { return W / 2 + u * f.s0 / dd; }, sy = function (dd) { return hY + span / dd; };
-    var vsAt = function (u) {
-      var cA = t / 7.3 + u * 0.0045, kA = Math.floor(cA), cB = t / 11.7 - u * 0.0028 + 0.37, kB = Math.floor(cB);
-      return baseAt(u) - Math.max(0.6 * (0.7 + 0.3 * Math.sin(kA * 2.1 + u * 0.031)) * Rn(cA - kA), 0.5 * (0.6 + 0.4 * Math.sin(kB * 1.3 - u * 0.02)) * Rn(cB - kB));
+      if (m >= FE * FE) return 1; const k = Math.sqrt(m) / FE; return 0.58 + 0.42 * k * k * (3 - 2 * k);
     };
 
-    // sea stacks
-    for (i = 0; i < f.stacks.length; i++) {
-      var st = f.stacks[i], fs2 = f.s0 / st.d, cw = fs2 * 0.8, rh = fs2 * 0.82, sx0 = sx(st.u, st.d), sy0 = sy(st.d) - fs2 * 0.2;
-      var nn = Math.round(st.h * 2);
-      ctx.font = font(fs2, true);
-      for (var sj = 0; sj < nn; sj++) {
-        var wc2 = Math.max(1, Math.round(st.w * (1 - sj / nn * 0.7)));
-        var left = sx0 - (wc2 - 1) * cw / 2 + (hash(sj, st.w, 61) - 0.5) * cw * 0.6;
-        ctx.globalAlpha = 1; fill(bg); ctx.fillRect(left - cw / 2, sy0 - (sj + 1) * rh, wc2 * cw, rh);
-        for (var sk = 0; sk < wc2; sk++) {
-          fill(sk === 0 ? col.land : col.ink); ctx.globalAlpha = 0.55 + 0.35 * hash(sj, sk, 63);
-          ctx.fillText(hash(sj + st.w, sk, 62) > 0.5 ? "1" : "0", left + sk * cw, sy0 - sj * rh);
-        }
+    let g = ctx.createLinearGradient(0, 0, 0, hY);
+    g.addColorStop(0, 'rgb(9,20,32)'); g.addColorStop(0.6, 'rgb(18,44,58)'); g.addColorStop(1, 'rgb(46,66,72)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, hY + 1);
+    g = ctx.createLinearGradient(0, hY, 0, H);
+    g.addColorStop(0, 'rgb(44,56,64)'); g.addColorStop(0.25, 'rgb(16,36,54)'); g.addColorStop(1, 'rgb(7,18,30)');
+    ctx.fillStyle = g; ctx.fillRect(0, hY, W, span);
+    const R = Math.max(W, H) * 0.42;
+    ctx.save(); ctx.translate(sx, hY); ctx.scale(1, 0.62);
+    g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+    g.addColorStop(0, 'rgba(255,236,190,0.95)'); g.addColorStop(0.08, 'rgba(255,200,110,0.72)'); g.addColorStop(0.28, 'rgba(240,140,80,0.32)'); g.addColorStop(0.52, 'rgba(190,70,110,0.1)'); g.addColorStop(1, 'rgba(190,70,110,0)');
+    ctx.fillStyle = g; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.restore();
+    ctx.save(); ctx.translate(sx, hY + span * 0.45); ctx.scale(0.22, 1);
+    g = ctx.createRadialGradient(0, 0, 0, 0, 0, span * 0.6);
+    g.addColorStop(0, 'rgba(255,170,80,0.2)'); g.addColorStop(1, 'rgba(255,170,80,0)');
+    ctx.fillStyle = g; ctx.fillRect(-span, -span, 2 * span, 2 * span); ctx.restore();
+    const wl = hY + 5;
+    ctx.fillStyle = 'rgb(6,9,13)'; ctx.fill(S.pHead); ctx.fill(S.pStacks);
+    if (S.reflC) {
+      const rd = S.rDepth, dp = S.dpr;
+      for (let s = 0; s < rd; s += 2) {
+        const k = s / rd;
+        const jx = Math.sin(s * 0.32 + t * 1.7) * (0.4 + 3.2 * k) + Math.sin(s * 0.11 - t * 0.9) * 1.2 * k;
+        ctx.drawImage(S.reflC, 0, s * dp, S.reflC.width, 2 * dp, jx, wl - 3 + s, W, 2);
       }
     }
+    ctx.save();
+    const rimG = ctx.createRadialGradient(sx, hY, 0, sx, hY, W * 0.12);
+    rimG.addColorStop(0, 'rgba(255,190,110,0.22)'); rimG.addColorStop(1, 'rgba(255,170,90,0)');
+    ctx.strokeStyle = rimG; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.filter = 'blur(3px)';
+    ctx.stroke(S.pRim); ctx.restore();
+    for (const l of S.lows) { ctx.beginPath(); ctx.ellipse(l.x, l.y, l.rx, l.ry, 0, 0, Math.PI * 2); ctx.fill(); }
+    const tb = S.tbox;
+    if (showLH) ctx.fillRect(tb.x0 + S.fsT * 0.35, tb.y0 + S.fsT * 0.5, (tb.x1 - tb.x0) - S.fsT * 0.7, tb.y1 - tb.y0 - S.fsT * 0.5);
 
-    // footprints from someone walking the beach; the swash erases them
-    var uMax = (W / 2 + 40) * 1.6 / f.s0;
-    var stepAt = function (u, n) { return { u: u, d: baseAt(u) - 0.44 + 0.08 * Math.sin(u * 0.07) + (n % 2 ? 0.035 : -0.035), t0: t }; };
-    if (S.walkU == null) {
-      S.walkU = -uMax * 0.4; S.stepN = 0; S.prints = [];
-      for (var pk = 0; pk < 34; pk++) { var p = stepAt(S.walkU, S.stepN++); p.t0 = t - (34 - pk) * 0.55; S.prints.push(p); S.walkU += 1.4; }
-      S.nextStep = t + 0.55;
-    }
-    if (dt > 0 && t > S.nextStep) {
-      S.prints.push(stepAt(S.walkU, S.stepN++)); S.walkU += 1.4; S.nextStep = t + 0.55;
-      if (S.walkU > uMax) S.walkU = -uMax;
-    }
-    S.prints = S.prints.filter(function (p2) { return t - p2.t0 < 45 && p2.d < vsAt(p2.u) - 0.02; });
-    fill(col.wet);
-    for (i = 0; i < S.prints.length; i++) {
-      var pr = S.prints[i], fsP = f.s0 / pr.d * 0.62, px = sx(pr.u, pr.d), py = sy(pr.d);
-      ctx.font = font(fsP, true); ctx.globalAlpha = 0.6 * (1 - (t - pr.t0) / 45);
-      ctx.fillText("0", px, py); ctx.fillText("·", px + fsP * 0.7, py);
-    }
+    const rot = t * 0.5, bc = Math.cos(rot), bsn = Math.sin(rot);
+    const bdir = bc < 0 ? -1 : 1, beamLen = Math.abs(bc) * Math.min(W * 0.5, 720);
+    const beamK = showLH ? 0.5 + 0.5 * Math.max(0, bsn) : 0;
+    const flash = showLH ? Math.pow(Math.max(0, bsn), 10) : 0;
+    const beamAt = (x, y) => {
+      if (!beamK) return 0; const rel = (x - Lx) * bdir; if (rel <= 0 || rel > beamLen) return 0;
+      const half = 2 + rel * 0.055, dy = Math.abs(y - Ly - rel * 0.015); if (dy > half) return 0;
+      return beamK * Math.pow(1 - rel / beamLen, 0.6) * (1 - dy / half);
+    };
 
-    // dune grass along the bottom edge
-    var fsG = f.s0 * 0.78; ctx.font = font(fsG, true); fill(col.land);
-    for (i = 0; i < f.tufts.length; i++) {
-      var tf = f.tufts[i];
-      for (var bl2 = 0; bl2 < tf.blades.length; bl2++) {
-        var bl = tf.blades[bl2], sway = Math.sin(t * 1.0 + tf.x * 0.03 + bl.ph) * 0.16;
-        var ng = Math.max(3, Math.floor(bl.hb / (fsG * 0.7)));
-        for (var gs = 0; gs <= ng; gs++) {
-          var fg = gs / ng;
-          ctx.globalAlpha = 0.85 - 0.45 * fg;
-          ctx.fillText(fg > 0.85 ? "·" : "1", tf.x + bl.dx + (bl.lean + sway) * bl.hb * fg * fg, H - 4 - bl.hb * fg);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    const buckets = new Map();
+    const push = (c, x, y, ch) => { const s = cstr(c); let a = buckets.get(s); if (!a) buckets.set(s, a = []); a.push(x, y, ch); };
+    const sky = S.sky, dims = S.dims, ink0 = [9, 20, 32], rockInk = [6, 9, 13];
+    for (let i = 0; i < sky.length; i += 2) {
+      const x = sky[i], y = sky[i + 1], xi = x | 0, cIdx = i >> 1;
+      if (x > tb.x0 && x < tb.x1 && y > tb.y0 && y < tb.y1) continue;
+      const tp = top[xi];
+      if (y >= tp) {
+        const depth = y - tp, sunD = (x - sx) / W;
+        if (xi < S.hx0 - 1) {
+          if (depth < S.cs * 0.75) {
+            const rimK = Math.exp(-(sunD * sunD) / 0.006) * 0.55 + 0.12;
+            if (hash(cIdx, 6, 0) < 0.35) continue;
+            push(mix(rockInk, mix(C.rimCool, C.rim, Math.min(1, rimK * 1.4)), rimK * (1 - depth / (S.cs * 0.75))), x, y, hash(cIdx, 3, 1) > 0.5 ? '1' : '0');
+            continue;
+          }
+          const tx = vn(x * 0.04, y * 0.06);
+          if (tx < 0.6) continue;
+          push(mix(rockInk, C.rockGlyph, (tx - 0.6) * 1.2), x, y, hash(cIdx, 4, 1) > 0.5 ? '1' : '0');
+        } else if (depth < S.cs * 1.05) {
+          const rimK = xi < S.hx0 - 1 ? Math.exp(-(sunD * sunD) / 0.004) * 0.95 + 0.25 : 0.12 + 0.5 * Math.exp(-(sunD * sunD) / 0.05);
+          push(mix(ink0, mix(C.rimCool, C.rim, Math.min(1, rimK * 1.2)), Math.min(1, rimK + 0.15)), x, y, hash(cIdx, 3, 1) > 0.5 ? '1' : '0');
+        } else {
+          const tx = vn(x * 0.04, y * 0.06);
+          if (tx < 0.45) continue;
+          let k = (tx - 0.45) * 1.6;
+          k *= dimAt(x, y);
+          push(mix(rockInk, C.rockGlyph, k), x, y, hash(cIdx, 4, 1) > 0.5 ? '1' : '0');
         }
+        continue;
       }
+      const ny = (hY - y) / hY, dx = (x - sx) / W;
+      const glow = Math.exp(-(dx * dx / 0.045 + ny * ny / 0.07));
+      const core = Math.exp(-(dx * dx / 0.0035 + ny * ny / 0.01));
+      const nx = x / W, nyA = y / H;
+      const heightK = sstep(0.04, 0.45, ny);
+      let cloud = sstep(0.44, 0.74, fbm(nx * 4.2 + t * 0.012, nyA * 11 + Math.sin(nx * 3) * 0.4)) * (0.3 + 0.7 * heightK);
+      if (cloud > 0) cloud *= 0.65 + 0.35 * vn(nx * 16 + t * 0.03, nyA * 38);
+      const streak = sstep(0.6, 0.85, vn(nx * 2.4 + t * 0.006, nyA * 70)) * sstep(0.015, 0.05, ny) * (1 - sstep(0.1, 0.24, ny));
+      if (streak > cloud) cloud = streak * 0.9;
+      const base = ny < 0.35 ? mix(C.skyLow, C.skyMid, ny / 0.35) : mix(C.skyMid, C.skyTop, (ny - 0.35) / 0.65);
+      let col = mix(base, C.rose, sstep(0.08, 0.3, glow) * 0.4 * (1 - sstep(0.45, 0.75, glow)));
+      col = mix(col, C.amber, sstep(0.3, 0.85, glow));
+      col = mix(col, C.cream, core);
+      col = mix(col, mix(mix(C.cloud, C.cloudHi, heightK), C.amber, sstep(0.12, 0.55, glow)), cloud * 0.85);
+      let L = 0.14 + 0.12 * (1 - ny) + 0.55 * cloud + 0.6 * glow + 0.6 * core;
+      const bm = beamAt(x, y); if (bm > 0) { L += bm * 0.9; col = mix(col, C.cream, Math.min(1, bm * 1.3)); }
+      L *= dimAt(x, y);
+      if (L < 0.12) continue;
+      if (L > 1) L = 1;
+      const flip = hash(cIdx, 7, Math.floor(t * 0.8 + hash(cIdx, 9, 0) * 10)) < 0.05;
+      push(mix(ink0, col, L), x, y, ((L > 0.42) !== flip) ? '1' : '0');
+    }
+    ctx.font = S.skyFont;
+    for (const [s, a] of buckets) { ctx.fillStyle = s; for (let k = 0; k < a.length; k += 3) ctx.fillText(a[k + 2], a[k], a[k + 1]); }
+
+    if (showFind && dt > 0 && t > this.nextFinding && rows.length > 8) {
+      this.nextFinding = t + 2.6 + Math.random() * 2.6;
+      const ri = Math.min(rows.length - 1, 3 + Math.floor(Math.random() * rows.length * 0.6)), r = rows[ri];
+      const ci = Math.floor(r.cols.length * (0.06 + Math.random() * 0.5));
+      if (r.cols[ci] && r.cols[ci].x < r.fx - 20) this.findings.set(ri + ':' + ci, t);
+    }
+    for (const [k, born] of this.findings) if (t - born > 3.2) this.findings.delete(k);
+    this.ripples = this.ripples.filter(r => t - r.t < 2.6);
+
+    const dark = [7, 18, 30], lows = S.lows, bold = [];
+    for (let ri = 0; ri < rows.length; ri++) {
+      const row = rows[ri]; const { d, y, cols, fx, fs } = row;
+      const nearK = 1 / d, depthY = y - hY;
+      const fade = 0.6 + 0.4 * Math.min(1, depthY / (span * 0.05));
+      const seaBase = mix(C.seaFar, C.seaNear, Math.min(1, depthY / (span * 0.45)));
+      ctx.font = row.font; bold.length = 0; let lastS = '';
+      for (let ci = 0; ci < cols.length; ci++) {
+        const { x, u } = cols[ci]; const xi = Math.max(0, Math.min(S.Wi - 1, x | 0));
+        const yE = S.yEnd[xi];
+        const headRock = x > fx && y < yE;
+        const stackBase = false;
+        let lowQ = 9;
+        for (const l of lows) { const qx = (x - l.x) / l.rx; if (qx > 1.7 || qx < -1.7) continue; const qy = (y - l.y) / l.ry; if (qy > 2 || qy < -2) continue; const q = qx * qx + qy * qy + 0.5 * (vn(x * 0.06, y * 0.3) - 0.5); if (q < lowQ) lowQ = q; }
+        const warp = vn(u * 0.03 + 7, d * 0.5 - t * 0.05);
+        const ph = d * 3.4 + t * 1.15 + warp * 2.4;
+        const c = (Math.sin(ph) + 1) / 2;
+        let ch, col, b = false;
+        if (headRock || stackBase || lowQ < 1) {
+          const tx = vn(x * 0.05, y * 0.1);
+          if (lowQ < 1 && c > 0.8 && hash(ci, ri, Math.floor(t * 6)) > 0.4) { ch = hash(ci, ri, Math.floor(t * 6) + 1) > 0.5 ? '1' : '0'; col = mix(dark, C.foam, 0.75); b = true; }
+          else if (tx > 0.5) { ch = hash(ci, ri, 5) > 0.5 ? '1' : '0'; col = mix(rockInk, C.rockGlyph, (tx - 0.5) * 1.8); }
+          else continue;
+        } else {
+          const c4 = c * c * c * c;
+          const ft = fbm(u * 0.09 + Math.sin(d * 0.9) * 0.6, (d + t * 0.28) * 1.8);
+          const waveIdx = Math.floor((ph - Math.PI / 2) / 6.2832);
+          let foam = sstep(0.52, 0.8, ft) * (0.2 + 0.8 * c4) * (0.5 + 0.5 * nearK) + sstep(0.88, 1, c) * sstep(0.45, 0.7, vn(u * 0.05, waveIdx * 3.1)) * 0.9;
+          const ex = fx - x;
+          if (y < yE + fs * 2 && ex > -1 && ex < fs * 3) foam = Math.max(foam, (1 - ex / (fs * 3)) * (0.4 + 0.6 * c) * (0.6 + 0.4 * hash(ci, ri, Math.floor(t * 8))));
+          if (x > fx && y >= yE && y < yE + fs * 2.5) foam = Math.max(foam, (0.35 + 0.65 * c) * (1 - (y - yE) / (fs * 2.5)));
+          if (lowQ < 1.7) foam = Math.max(foam, (1.7 - lowQ) / 0.7 * (0.3 + 0.7 * c) * (0.6 + 0.4 * hash(ci, ri, Math.floor(t * 7))));
+          if (top[xi] < hY && depthY < 8 && hash(ci, ri, Math.floor(t * 3)) > 0.7) foam = Math.max(foam, 0.35 * c);
+          const sn = Math.sin(u * 0.8 + d * 22 - t * 2.6 + 4 * vn(u * 0.07, d * 2.5 - t * 0.4));
+          const sparkle = sstep(0.7, 1, sn);
+          const rx = (x - sx) / W, w = 0.03 + 0.1 * nearK;
+          const reflI = Math.exp(-(rx * rx) / (w * w)) * (0.2 + 0.8 * sparkle) * (1 - 0.5 * nearK);
+          const hg = Math.exp(-depthY / (span * 0.07)) * Math.exp(-(rx * rx) / 0.05);
+          col = mix(seaBase, C.seaMid, c * 0.6);
+          col = mix(col, C.foam, Math.min(1, foam * 1.1));
+          col = mix(col, C.amber, Math.min(1, reflI * 1.3 + hg * 0.7));
+          if (reflI > 0.55) col = mix(col, C.cream, 0.5);
+          let L = 0.15 + 0.12 * (1 - nearK) + 0.2 * c * (0.5 + 0.5 * nearK) + 0.85 * foam + 0.9 * reflI + 0.5 * hg;
+          b = foam > 0.75 || reflI > 0.7;
+          const fk = ri + ':' + ci;
+          if (this.findings.has(fk)) {
+            const age = t - this.findings.get(fk);
+            const a = Math.min(1, age * 3) * Math.max(0, 1 - Math.max(0, age - 2.2));
+            if (a > 0.05) { col = mix(col, C.mag, a); L = Math.max(L, a); b = true; }
+          }
+          for (const rp of this.ripples) {
+            const age = t - rp.t;
+            const dist = Math.hypot(x - rp.x, (y - rp.y) * 2.4);
+            const ring = Math.exp(-(((dist - age * 240) / 16) ** 2)) * Math.exp(-age * 1.1);
+            if (ring > 0.25) { col = mix(col, C.foam, ring); L = Math.max(L, ring); b = b || ring > 0.6; }
+          }
+          const dm = dimAt(x, y); if (dm < 1) { L *= dm; if (dm < 0.6) b = false; }
+          if (L > 1) L = 1; if (L < 0.1) continue;
+          const flip = hash(ci, ri, Math.floor(t * 1.2)) < 0.05;
+          ch = ((L > 0.45) !== flip) ? '1' : '0';
+          col = mix(dark, col, L * fade);
+        }
+        if (b) { bold.push(x, y, ch, col); continue; }
+        const s = cstr(col); if (s !== lastS) { ctx.fillStyle = s; lastS = s; }
+        ctx.fillText(ch, x, y);
+      }
+      if (bold.length) { ctx.font = row.fontB; for (let i = 0; i < bold.length; i += 4) { ctx.fillStyle = cstr(bold[i + 3]); ctx.fillText(bold[i + 2], bold[i], bold[i + 1]); } }
+    }
+
+    if (showLH) {
+      const br = 10 + 60 * flash + 8 * beamK;
+      const gl = ctx.createRadialGradient(Lx, Ly, 0, Lx, Ly, br);
+      gl.addColorStop(0, 'rgba(255,236,190,' + (0.5 + 0.5 * flash).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,236,190,0)');
+      ctx.fillStyle = gl; ctx.fillRect(Lx - br, Ly - br, br * 2, br * 2);
+      ctx.font = S.towerFont;
+      for (const tc of S.tower) { ctx.fillStyle = tc.band ? cstr(C.mag) : cstr(C.tower); ctx.fillText(tc.ch, tc.x, tc.y); }
+      ctx.font = S.towerFontB; ctx.fillStyle = cstr(C.cream); ctx.fillText('1', Lx, Ly + S.fsT * 0.55);
     }
     ctx.globalAlpha = 1;
+    const bf = ctx.createLinearGradient(0, H * 0.86, 0, H);
+    bf.addColorStop(0, 'rgba(7,18,30,0)'); bf.addColorStop(1, 'rgba(7,18,30,1)');
+    ctx.fillStyle = bf; ctx.fillRect(0, H * 0.86, W, H * 0.14 + 1);
   }
+}
 
-  // ---- loop, visibility, input ----
-  function loop(now) {
-    if (!running) return;
-    raf = requestAnimationFrame(loop);
-    var t = now / 1000;
-    var dt = S.lastT ? Math.min(0.1, t - S.lastT) : 0;
-    if (dt && dt < 1 / 40) return;           // ~30 fps is plenty for a slow sea
-    S.lastT = t;
-    var sdt = dt * SPEED;
-    S.sim += sdt;
-    draw(S.sim, sdt);
+  function boot() {
+    var cv = document.getElementById("scene"), tx = document.getElementById("hero-text");
+    if (!cv || !cv.getContext) return;
+    var h = new Hero();
+    h.canvasRef.current = cv; h.textRef.current = tx;
+    h.componentDidMount();
   }
-  function start() { if (running || reduceMQ.matches || !visible || !onscreen) return; running = true; S.lastT = 0; raf = requestAnimationFrame(loop); }
-  function stop() { running = false; cancelAnimationFrame(raf); }
-  function update() { if (reduceMQ.matches) { stop(); draw(S.sim, 0); } else if (!visible || !onscreen) stop(); else start(); }
-
-  function onMove(e) {
-    var f = S.f; if (!f || reduceMQ.matches) return;
-    var r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    if (y < f.seaTop + 6) return;
-    var l = S.lastRip;
-    if (e.type === "pointermove" && l && Math.hypot(x - l.x, y - l.y) < 46) return;
-    S.lastRip = { x: x, y: y };
-    S.ripples.push({ x: x, y: y, t: S.sim }); if (S.ripples.length > 9) S.ripples.shift();
-  }
-  host.addEventListener("pointermove", onMove);
-  host.addEventListener("pointerdown", onMove);
-  document.addEventListener("visibilitychange", function () { visible = !document.hidden; update(); });
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; update(); }).observe(host);
-  if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", update);
-  var rt = 0;
-  function onResize() { clearTimeout(rt); rt = setTimeout(function () { resize(); update(); }, 80); }
-  if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(host); else window.addEventListener("resize", onResize);
-  resize(); update();
-  requestAnimationFrame(function () { cv.classList.add("on"); });
-  if (document.fonts && document.fonts.load) {
-    Promise.all([document.fonts.load("16px " + FAMILY), document.fonts.load("600 16px " + FAMILY)]).then(function () { resize(); update(); }).catch(function () {});
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

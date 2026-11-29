@@ -1,89 +1,112 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sojourner — Cobalu</title>
-  <meta name="description" content="Sojourner is a continuous threat exposure management tool: it discovers what an organization exposes, then safely validates which exposures are reachable.">
-  <meta name="theme-color" content="#f3f2f2">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="_ds/broadsheet-ce719670-88b1-4a0a-88fa-15f27c372095/styles.css">
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sojourner — Cobalu</title>
+<meta name="description" content="Continuous threat exposure management in one tool. Discovery maps what an organization exposes to the internet. Validation confirms what an attacker could actually reach.">
+<meta property="og:title" content="Sojourner — Cobalu">
+<meta property="og:description" content="Continuous threat exposure management in one tool. Discovery maps what an organization exposes to the internet. Validation confirms what an attacker could actually reach.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3f2f2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="_ds/broadsheet-ce719670-88b1-4a0a-88fa-15f27c372095/styles.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+html,body{margin:0;padding:0;background:var(--color-bg)}
+a{color:var(--color-accent-700);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--color-accent-600)}
+.scp0:hover { color: var(--color-accent-700) !important; }
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Cobalu home"><i></i>Cobalu</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="index.html#products" aria-current="page">Products</a>
-        <a href="index.html#approach">Approach</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="product-hero">
-      <div class="wrap">
-        <a class="label back rise" href="index.html#products">← All products</a>
-        <span class="label kind rise"><b>02</b> / Asset and exposure scanning</span>
-        <h1 class="display rise d1">Sojour<em>ner</em></h1>
-        <p class="lede rise d2">Continuous threat exposure management in one tool. Discovery maps what an organization exposes to the internet. Validation confirms which of those exposures an attacker could actually reach, using read-only probes inside an authorized scope.</p>
-        <dl class="facts rise d3">
-          <div><dt>Status</dt><dd>In development, 96 tests</dd></div>
-          <div><dt>Interface</dt><dd>Web dashboard and REST API</dd></div>
-          <div><dt>Model</dt><dd>Local via Ollama, for finding enrichment</dd></div>
-          <div><dt>Stack</dt><dd>Python, FastAPI</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
-        <span class="label">Discovery</span>
-        <div>
-          <div class="section-head">
-            <h2 class="title">Seven views of one attack surface.</h2>
-          </div>
-          <div class="grid three">
-            <div class="item"><h3>Domain</h3><p>DNS records, subdomains, and email configuration.</p></div>
-            <div class="item"><h3>Code</h3><p>Public repositories and secrets left in them.</p></div>
-            <div class="item"><h3>Employees</h3><p>Staff footprint and breach exposure.</p></div>
-            <div class="item"><h3>Ports</h3><p>Exposed ports and the services behind them.</p></div>
-            <div class="item"><h3>Cloud</h3><p>Publicly reachable cloud storage.</p></div>
-            <div class="item"><h3>Social</h3><p>The organization's social media footprint.</p></div>
-            <div class="item"><h3>Documents</h3><p>Metadata leaked in published files.</p></div>
-            <div class="item"><h3>Correlation</h3><p>Findings from every scan and both stages are linked into one picture of each asset.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
-        <span class="label">Validation</span>
-        <div>
-          <div class="section-head">
-            <h2 class="title">A probe is sent only when two things are true.</h2>
-          </div>
-          <ol class="steps">
-            <li><div><h3>The host is in scope</h3><p>Scope is an allow-list: the target itself, or an asset that discovery attributed to it. Lookalike domains and coincidentally named third-party buckets are excluded.</p></div></li>
-            <li><div><h3>The scan is authorized</h3><p>Each scan must be individually authorized, and a platform-wide kill switch must be on. Both default to off.</p></div></li>
-          </ol>
-          <p class="specimen-note">If either check fails, the engine runs dry: it reports what it would have validated and sends nothing. Checks are limited to non-destructive confirmations, such as a safe Heartbleed probe or detecting an unauthenticated database. The answer is confirmed or not confirmed, with no exploitation.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
-        <span class="label">Sample</span>
-        <div>
-          <div class="specimen">
-            <header><span>A full, authorized scan</span><span>REST API</span></header>
-<pre><code><span class="k">$</span> curl -X POST http://127.0.0.1:8000/api/v1/scans \
+<div style="font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); font-variant-numeric: tabular-nums;"><header style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; padding: var(--space-6) clamp(20px,5vw,72px) 0;">
+<a href="index.html" style="font-size: 24px; font-weight: 600; color: var(--color-text); text-decoration: none; letter-spacing: -0.01em;">Cobalu</a>
+<nav style="display: flex; gap: var(--space-6); font-size: 17px;">
+<a class="scp0" href="index.html#products" style="color: var(--color-text); text-decoration: none;">Products</a>
+<a class="scp0" href="index.html#approach" style="color: var(--color-text); text-decoration: none;">Approach</a>
+<a class="scp0" href="index.html#contact" style="color: var(--color-text); text-decoration: none;">Contact</a>
+</nav></header><section data-screen-label="01 Header" style="padding: clamp(56px, 9vh, 112px) clamp(20px, 5vw, 72px) 0px;">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); font-size: 16px;">
+<a href="index.html#products" style="text-decoration: none;">← All products</a>
+<span style="color: var(--color-neutral-700);"><span style="font-weight: 600; color: var(--color-accent-700);">02</span> / Asset and exposure scanning</span>
+<span class="tag tag-neutral">In development</span>
+</div>
+<h1 style="margin: var(--space-4) 0 0; font-size: clamp(64px, 10vw, 152px); line-height: 0.9; letter-spacing: -0.03em; font-weight: 600;">Sojour<em style="font-weight: 400; color: var(--color-accent-700);">ner</em></h1>
+<p style="margin: var(--space-6) 0 0; max-width: 30em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; text-wrap: pretty;">Continuous threat exposure management in one tool. Discovery maps what an organization exposes to the internet. Validation confirms what an attacker could actually reach.</p></section><div style="margin-top: clamp(40px, 6vh, 72px);">
+<div class="scene-box" style="width: 100%; height: clamp(280px, 32vw, 440px);"><cobalu-scene scene="sojourner" style="display: block; position: relative; height: 100%;"></cobalu-scene></div></div><p style="margin: var(--space-3) clamp(20px,5vw,72px) 0; font-size: 14px; color: var(--color-neutral-700);">Discovery charts the coastline and marks every exposure. Validation confirms the few that are actually reachable.</p><dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-6) clamp(24px,4vw,56px); margin: clamp(56px, 8vh, 96px) 0px 0px; padding: 0px clamp(20px, 5vw, 72px); max-width: 1320px;">
+<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Status</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">In development · 96 tests</dd></div>
+<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Interface</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Web dashboard and REST API</dd></div>
+<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Model</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Local via Ollama, for enrichment</dd></div>
+<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Stack</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Python, FastAPI</dd></div>
+</dl><section data-screen-label="02 Discovery" style="padding: clamp(104px, 14vh, 160px) clamp(20px, 5vw, 72px) 0px;">
+<p style="margin: 0 0 var(--space-4); font-size: 16px; color: var(--color-neutral-700);">Discovery</p>
+<h2 style="margin: 0px; max-width: 16em; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;">Seven views of one attack surface.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-2); margin-top: clamp(48px, 7vh, 80px); max-width: 1320px;">
+<div style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 150px; padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-sizing: border-box;">
+<span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">01</span>
+<h3 style="margin: auto 0px 0px; font-size: 24px;">Domain</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800);">DNS records, subdomains, email configuration.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 150px; padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-sizing: border-box;">
+<span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">02</span>
+<h3 style="margin: auto 0px 0px; font-size: 24px;">Code</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800);">Public repositories and secrets left in them.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 150px; padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-sizing: border-box;">
+<span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">03</span>
+<h3 style="margin: auto 0px 0px; font-size: 24px;">Employees</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800);">Staff footprint and breach exposure.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 150px; padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-sizing: border-box;">
+<span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">04</span>
+<h3 style="margin: auto 0px 0px; font-size: 24px;">Ports</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800);">Exposed ports and the services behind them.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 150px; padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-sizing: border-box;">
+<span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">05</span>
+<h3 style="margin: auto 0px 0px; font-size: 24px;">Cloud</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800);">Publicly reachable cloud storage.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 150px; padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-sizing: border-box;">
+<span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">06</span>
+<h3 style="margin: auto 0px 0px; font-size: 24px;">Social</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800);">The organization’s social media footprint.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 150px; padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-sizing: border-box;">
+<span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">07</span>
+<h3 style="margin: auto 0px 0px; font-size: 24px;">Documents</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800);">Metadata leaked in published files.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 150px; padding: var(--space-4); background: var(--color-accent-100); border-radius: var(--radius-md); box-sizing: border-box;">
+<span style="font-size: 14px; font-weight: 600; color: var(--color-accent-800);">01–07 →</span>
+<h3 style="margin: auto 0px 0px; font-size: 24px; color: var(--color-accent-900);">Correlation</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-accent-900);">Every finding linked into one picture of each asset.</p>
+</div>
+</div></section><section data-screen-label="03 Validation" style="padding: clamp(104px, 14vh, 160px) clamp(20px, 5vw, 72px) 0px;">
+<p style="margin: 0 0 var(--space-4); font-size: 16px; color: var(--color-neutral-700);">Validation</p>
+<h2 style="margin: 0px; max-width: 16em; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;">A probe is sent only when two things are true.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-4) clamp(24px,3vw,48px); margin-top: clamp(48px, 7vh, 80px); max-width: 1180px; align-items: stretch;">
+<div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6); background: var(--color-surface); border-radius: var(--radius-md);">
+<span style="font-size: 36px; line-height: 1; font-weight: 600; color: var(--color-accent-700);">1</span>
+<h3 style="margin: var(--space-2) 0 0; font-size: 24px;">The host is in scope</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.5; color: var(--color-neutral-800);">An allow-list: the target, or an asset discovery attributed to it. Lookalike domains and coincidental buckets are excluded.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6); background: var(--color-surface); border-radius: var(--radius-md);">
+<span style="font-size: 36px; line-height: 1; font-weight: 600; color: var(--color-accent-700);">2</span>
+<h3 style="margin: var(--space-2) 0 0; font-size: 24px;">The scan is authorized</h3>
+<p style="margin: 0px; font-size: 16px; line-height: 1.5; color: var(--color-neutral-800);">Each scan is authorized individually, and a platform-wide kill switch must be on. Both default to off.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-3); justify-content: center;">
+<div style="display: flex; align-items: center; gap: var(--space-3); font-size: 18px;"><span style="color: var(--color-accent-700); font-size: 22px;">◆</span><span>Both true</span><span style="flex: 1 1 0%; height: 2px; background: var(--color-accent);"></span><span class="tag tag-accent">Probe sent</span></div>
+<div style="display: flex; align-items: center; gap: var(--space-3); font-size: 18px;"><span style="color: var(--color-neutral-700); font-size: 22px;">◇</span><span>Either fails</span><span style="flex: 1 1 0%; height: 0px; border-top: 2px dotted var(--color-neutral-600);"></span><span class="tag tag-neutral">Dry run</span></div>
+<p style="margin: var(--space-2) 0 0; font-size: 16px; line-height: 1.5; color: var(--color-neutral-800);">A dry run reports what it would have validated and sends nothing.</p>
+</div>
+</div>
+<p style="margin: clamp(40px, 6vh, 64px) 0px 0px; max-width: 36em; font-size: 18px; line-height: 1.55;">Checks are non-destructive confirmations, such as a safe Heartbleed probe or spotting an unauthenticated database. The answer is <strong>confirmed</strong> or <strong>not confirmed</strong>, with no exploitation.</p></section><section data-screen-label="04 Sample" style="padding: clamp(104px, 14vh, 160px) clamp(20px, 5vw, 72px) 0px;">
+<p style="margin: 0 0 var(--space-4); font-size: 16px; color: var(--color-neutral-700);">Sample <span style="color: var(--color-accent);">/</span> REST API</p>
+<h2 style="margin: 0px; max-width: 16em; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;">One call, the whole pass.</h2>
+<pre style="margin: clamp(40px, 6vh, 64px) 0px 0px; max-width: 820px; padding: var(--space-6); background: var(--color-surface); border-radius: var(--radius-md); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; line-height: 1.6; overflow-x: auto; color: var(--color-neutral-900);">$ curl -X POST http://127.0.0.1:8000/api/v1/scans \
     -H 'Content-Type: application/json' \
     -d '{
       "scan_type":  "sojourner",
@@ -91,34 +114,17 @@
       "authorized": true
     }'
 
-<span class="c"># discovery  →  scope gate  →  validation, in one pass</span></code></pre>
-          </div>
-          <p class="specimen-note">Validation reuses the ports discovery already found instead of scanning again. Proven exposures are tagged so they stand apart from everything that is merely visible.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding:0">
-      <div class="wrap">
-        <a class="next" href="api.html">
-          <div><span class="label">Next <b>/</b> 03</span><h2>CyberData API</h2></div>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>© 2026 Cobalu</span>
-      <nav aria-label="Products">
-        <a href="renegade.html">Renegade</a>
-        <a href="sojourner.html">Sojourner</a>
-        <a href="api.html">CyberData API</a>
-        <a href="network-analyst.html">Network Analyst</a>
-        <a href="pinecone.html">PineCone</a>
-      </nav>
-    </div>
-  </footer>
+<span style="color: var(--color-accent-700);"># discovery  →  scope gate  →  validation, in one pass</span></pre>
+<p style="margin: var(--space-4) 0 0; max-width: 36em; font-size: 17px; line-height: 1.55; color: var(--color-neutral-800);">Validation reuses the ports discovery already found. Proven exposures are tagged so they stand apart from everything merely visible.</p></section><a class="scp0" href="api.html" style="display: flex; flex-direction: column; gap: var(--space-2); margin: clamp(120px, 16vh, 184px) clamp(20px, 5vw, 72px) 0px; padding-bottom: var(--space-8); color: var(--color-text); text-decoration: none;">
+<span style="font-size: 16px; color: var(--color-neutral-700);">Next <span style="color: var(--color-accent);">/</span> 03</span>
+<span style="font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -0.025em; font-weight: 600;">CyberData API →</span></a><footer style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-8) clamp(20px,5vw,72px); font-size: 15px; color: var(--color-neutral-700);">
+<span>© 2026 Cobalu</span>
+<nav style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
+<a href="renegade.html" style="color: var(--color-neutral-800); text-decoration: none;">Renegade</a>
+<a href="sojourner.html" style="color: var(--color-neutral-800); text-decoration: none;">Sojourner</a>
+<a href="api.html" style="color: var(--color-neutral-800); text-decoration: none;">CyberData API</a>
+<a href="network-analyst.html" style="color: var(--color-neutral-800); text-decoration: none;">Network Analyst</a>
+</nav></footer></div>
+<script src="assets/coast-scene.js" defer></script>
 </body>
 </html>
