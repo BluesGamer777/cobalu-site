@@ -3,11 +3,14 @@
 Static site for Cobalu, served by GitHub Pages straight from `main` (no build step).
 
 ```
-index.html             home page: the Claude Code design ("Cobalu Home v2"), a Design
-                       Component page rendered in the browser by support.js + React
-support.js             the design runtime (from the design export, unchanged)
-_ds/broadsheet-*/      the Broadsheet design system (styles.css, print-plates bundle)
-assets/vendor/         React 18.3.1 UMD, served locally instead of from unpkg.com
+index.html             home page: plain static HTML (content is in the markup, so it reads
+                       with JavaScript off and can be indexed)
+assets/home.css        home page styles (Broadsheet tokens, hover states, phone layout)
+assets/hero.js         the hero: a canvas sea of serif 0s and 1s, a shoreline, a headland and
+                       a lighthouse. Vanilla JS, no dependencies. Pixel ratio capped at 2,
+                       ~30 fps, pauses when hidden or off screen, one still frame when the
+                       visitor prefers reduced motion
+_ds/broadsheet-*/      the Broadsheet design system (styles.css and its readme)
 renegade.html          01 Renegade
 sojourner.html         02 Sojourner
 api.html               03 CyberData API
