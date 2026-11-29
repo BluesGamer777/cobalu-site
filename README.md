@@ -9,14 +9,12 @@ renegade.html          01 Renegade
 sojourner.html         02 Sojourner
 api.html               03 CyberData API
 network-analyst.html   04 Network Analyst
-pinecone.html          Lab: PineCone (older page, not part of the v3 design)
 assets/hero.js         home hero: the coastline canvas (the design's own scene code, run as
                        plain JavaScript). ~30 fps, pixel ratio capped at 2, pauses off
                        screen, one still frame under reduced motion
 assets/coast-scene.js  <cobalu-scene> custom element: the small canvas scenes on the cards
                        and product pages (vanilla JS)
 assets/site.css        shared rules: smooth scroll, phone fixes for the fixed-column rows
-assets/styles.css      styles for pinecone.html only
 _ds/broadsheet-*/      the Broadsheet design system (styles.css and its readme)
 assets/favicon.svg
 .nojekyll              serve files as-is (needed for the _ds folder)
@@ -44,3 +42,18 @@ python3 -m http.server 8000    # then open http://localhost:8000
 3. Tick "Enforce HTTPS" once the certificate is issued.
 
 Changing DNS takes the WordPress site offline, so do it last.
+
+## Cloudflare Pages headers
+
+`_headers` holds the security headers (CSP, HSTS, X-Frame-Options and so on) for Cloudflare
+Pages; GitHub Pages ignores it. The CSP allows each page's one inline `<style>` block by
+hash. After editing any inline `<style>` block, recompute and update the hashes:
+
+```bash
+python3 - <<'PY'
+import re,hashlib,base64,glob
+for f in sorted(glob.glob('*.html')):
+    for m in re.finditer(r'<style[^>]*>(.*?)</style>',open(f).read(),re.S):
+        print(f,'sha256-'+base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode())
+PY
+```
