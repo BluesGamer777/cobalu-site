@@ -59,3 +59,12 @@ for f in sorted(glob.glob('*.html')):
         print(f,'sha256-'+base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode())
 PY
 ```
+
+## Sub-page design (v5)
+
+`renegade`, `sojourner`, `api`, `network-analyst` and `privacy` share the home page's look: a dusk hero, the same gradient into paper sections, centred section titles, and cards on `--color-surface`.
+
+- `assets/subpage.css` holds the layout, the sticky header and the motion. Inline styles from the design are overridden there with `!important`, so the `<style>` blocks (and their `_headers` hashes) did not change.
+- `assets/boot.js` (in `<head>`) adds the `js` class before first paint. `assets/nav.js` runs the mobile menu, header state, back-to-top and scroll reveals. Without JS everything is visible and the nav wraps.
+- Motion respects `prefers-reduced-motion`. The scenes in `assets/coast-scene.js` still pause when offscreen.
+- The generator for these pages is not in the repo; edit the HTML and `subpage.css` directly.
