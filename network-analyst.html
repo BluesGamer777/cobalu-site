@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network Analyst — Cobalu</title>
-<meta name="description" content="Upload a packet capture. A local model explains how the traffic works: the protocol stack, the shape of each flow, the timing and its dependencies, with every observation tied to evidence.">
+<meta name="description" content="Upload a packet capture. A model explains how the traffic works: the protocol stack, the shape of each flow, the timing and its dependencies, with every observation tied to evidence.">
 <meta property="og:title" content="Network Analyst — Cobalu">
-<meta property="og:description" content="Upload a packet capture. A local model explains how the traffic works: the protocol stack, the shape of each flow, the timing and its dependencies, with every observation tied to evidence.">
+<meta property="og:description" content="Upload a packet capture. A model explains how the traffic works: the protocol stack, the shape of each flow, the timing and its dependencies, with every observation tied to evidence.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f3f2f2">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -33,11 +33,11 @@ a:hover{color:var(--color-accent-600)}
 <span class="tag tag-accent">Working prototype</span>
 </div>
 <h1 style="margin: var(--space-4) 0 0; font-size: clamp(64px, 10vw, 152px); line-height: 0.9; letter-spacing: -0.03em; font-weight: 600;">Network <em style="font-weight: 400; color: var(--color-accent-700);">Analyst</em></h1>
-<p style="margin: var(--space-6) 0 0; max-width: 30em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; text-wrap: pretty;">Upload a packet capture. A local model explains how the traffic works: the protocol stack, the shape of each flow, the timing and its dependencies, with every observation tied to evidence.</p></section><div style="margin-top: clamp(40px, 6vh, 72px);">
+<p style="margin: var(--space-6) 0 0; max-width: 30em; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; text-wrap: pretty;">Upload a packet capture. A model explains how the traffic works: the protocol stack, the shape of each flow, the timing and its dependencies, with every observation tied to evidence.</p></section><div style="margin-top: clamp(40px, 6vh, 72px);">
 <div class="scene-box" style="width: 100%; height: clamp(280px, 32vw, 440px);"><cobalu-scene scene="analyst" style="display: block; position: relative; height: 100%;"></cobalu-scene></div></div><p style="margin: var(--space-3) clamp(20px,5vw,72px) 0; font-size: 14px; color: var(--color-neutral-700);">Traffic rolls in like a tide. Network Analyst finds the rhythm: the bursts, the heartbeats, the hosts it keeps calling.</p><dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-6) clamp(24px,4vw,56px); margin: clamp(56px, 8vh, 96px) 0px 0px; padding: 0px clamp(20px, 5vw, 72px); max-width: 1320px;">
 <div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Status</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Working prototype</dd></div>
 <div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Input</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">pcap and pcapng captures</dd></div>
-<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Model</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Gemma, served locally by Ollama</dd></div>
+<div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Model</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Gemma</dd></div>
 <div><dt style="font-size: 14px; color: var(--color-neutral-700); margin-bottom: var(--space-1);">Stack</dt><dd style="margin: 0px; font-size: 18px; line-height: 1.4;">Python, FastAPI, tshark, ChromaDB</dd></div>
 </dl><section data-screen-label="02 Pipeline" style="padding: clamp(104px, 14vh, 160px) clamp(20px, 5vw, 72px) 0px;">
 <p style="margin: 0 0 var(--space-4); font-size: 16px; color: var(--color-neutral-700);">How it works</p>
@@ -61,7 +61,7 @@ a:hover{color:var(--color-accent-600)}
 <li style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6) var(--space-4); background: var(--color-surface); border-radius: var(--radius-md);">
 <div style="display: flex; align-items: baseline; justify-content: space-between;"><span style="font-size: 15px; font-weight: 600; color: var(--color-accent-700);">04</span><span style="color: var(--color-accent); font-size: 20px;"></span></div>
 <h3 style="margin: var(--space-4) 0 0; font-size: 28px;">Explain</h3>
-<p style="margin: 0px; font-size: 16px; line-height: 1.5; color: var(--color-neutral-800); text-wrap: pretty;">The local model streams its analysis, reasoning and answer shown separately, with citations.</p>
+<p style="margin: 0px; font-size: 16px; line-height: 1.5; color: var(--color-neutral-800); text-wrap: pretty;">The model streams its analysis, with reasoning and answer shown separately, and with citations.</p>
 </li>
 </ol></section><section data-screen-label="03 The brief" style="padding: clamp(104px, 14vh, 160px) clamp(20px, 5vw, 72px) 0px;">
 <p style="margin: 0 0 var(--space-4); font-size: 16px; color: var(--color-neutral-700);">The analyst’s brief</p>
@@ -131,7 +131,9 @@ a:hover{color:var(--color-accent-600)}
 <a href="sojourner.html" style="color: var(--color-neutral-800); text-decoration: none;">Sojourner</a>
 <a href="api.html" style="color: var(--color-neutral-800); text-decoration: none;">CyberData API</a>
 <a href="network-analyst.html" style="color: var(--color-neutral-800); text-decoration: none;">Network Analyst</a>
+<a href="privacy.html" style="color: var(--color-neutral-800); text-decoration: none;">Privacy</a>
 </nav></footer></div>
 <script src="assets/coast-scene.js" defer></script>
+<script src="assets/notice.js" defer></script>
 </body>
 </html>

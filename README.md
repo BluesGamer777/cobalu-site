@@ -9,12 +9,14 @@ renegade.html          01 Renegade
 sojourner.html         02 Sojourner
 api.html               03 CyberData API
 network-analyst.html   04 Network Analyst
+privacy.html           privacy statement
 assets/hero.js         home hero: the coastline canvas (the design's own scene code, run as
                        plain JavaScript). ~30 fps, pixel ratio capped at 2, pauses off
                        screen, one still frame under reduced motion
 assets/coast-scene.js  <cobalu-scene> custom element: the small canvas scenes on the cards
                        and product pages (vanilla JS)
-assets/site.css        shared rules: smooth scroll, phone fixes for the fixed-column rows
+assets/site.css        shared rules: smooth scroll, phone fixes, cookie notice, privacy page
+assets/notice.js       cookie notice (no tracking cookies; dismissal stored in localStorage)
 _ds/broadsheet-*/      the Broadsheet design system (styles.css and its readme)
 assets/favicon.svg
 .nojekyll              serve files as-is (needed for the _ds folder)
