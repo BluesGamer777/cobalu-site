@@ -1,0 +1,18 @@
+// Cloudflare Workers config for cobalu.com: a static-assets-only Worker serving the repo root.
+// Mirrors the production Worker's settings (compatibility date, observability). Custom domains
+// cobalu.com and www.cobalu.com are managed in the dashboard, so no routes here.
+// "previews": {} is required by `npx wrangler preview`, which Workers Builds runs for non-production branches.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cobalu-site",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "."
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "persist": true, "invocation_logs": true }
+  },
+  "previews": {}
+}
