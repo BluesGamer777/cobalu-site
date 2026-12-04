@@ -6,7 +6,7 @@
   const bit = (a, b, c) => (hash(a, b, c) > 0.5 ? '1' : '0');
 
   class CobaluScene extends HTMLElement {
-    static get observedAttributes() { return ['scene']; }
+    static get observedAttributes() { return ['scene', 'accent', 'accent-deep', 'hero']; }
     attributeChangedCallback() { if (this.ctx) this.resize(); }
     connectedCallback() {
       if (this._cv) return;
@@ -17,6 +17,8 @@
       cv.setAttribute('aria-hidden', 'true');
       this.appendChild(cv); this._cv = cv;
       this.col = { ink: css('--color-text', '#201e1d'), cyan: css('--color-accent', '#0088b0'), deep: css('--color-accent-700', '#006786'), mag: css('--color-accent-2', '#d6006c'), sand: css('--color-neutral-500', '#9b9797'), mid: css('--color-neutral-700', '#605d5d') };
+      if (this.getAttribute('tone') === 'dark') Object.assign(this.col, { ink: css('--color-neutral-200', '#e0dede'), deep: css('--color-accent-300', '#7cc4e2'), cyan: css('--color-accent-400', '#4cb0d8'), mid: css('--color-neutral-400', '#b5b1b1'), sand: css('--color-neutral-600', '#7d7979') });
+      this.col0 = Object.assign({}, this.col);
       this.t = 3; this.last = 0; this.vis = true;
       this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this);
       this.io = new IntersectionObserver(([e]) => { this.vis = e.isIntersecting; this.last = 0; }); this.io.observe(this);
@@ -40,8 +42,14 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const kind = this.getAttribute('scene') || 'renegade';
+      if (this.col0) {
+        this.col = Object.assign({}, this.col0);
+        const ac = this.getAttribute('accent'), ad = this.getAttribute('accent-deep'), dark = this.getAttribute('tone') === 'dark';
+        if (ac) { this.col.cyan = ac; this.col.deep = dark ? ac : (ad || ac); }
+      }
+      this.hero = this.hasAttribute('hero') && this.getAttribute('hero') !== 'false';
       const hY = H * (kind === 'api' ? 0.7 : kind === 'sojourner' ? 0.56 : 0.5);
-      const s0 = Math.max(10, Math.min(18, H * 0.05)), rows = []; let d = 1;
+      const s0 = Math.max(10, Math.min(this.hero ? 22 : 18, H * 0.05)), rows = []; let d = 1;
       while (true) {
         const fs = s0 / d; if (fs < 5) break;
         const y = hY + (H - hY) / d, cw = fs * 0.72, n = Math.ceil(W / cw) + 2, cols = [];
@@ -56,8 +64,24 @@
     draw(dt) {
       const { ctx, W, H } = this; if (!ctx) return;
       ctx.clearRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      if (this.hero) this.sky(this.t);
       if (this[this.kind]) this[this.kind](this.t, dt);
       ctx.globalAlpha = 1;
+    }
+    sky(t) {
+      const { ctx, W, H, hY, col } = this;
+      const rgba = (hx, a) => { if (!hx || hx[0] !== '#') return 'rgba(0,136,176,' + a + ')'; const n = parseInt(hx.slice(1, 7), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
+      const g = ctx.createLinearGradient(0, hY - H * 0.32, 0, hY + H * 0.1);
+      g.addColorStop(0, rgba(col.cyan, 0)); g.addColorStop(0.72, rgba(col.cyan, 0.13)); g.addColorStop(1, rgba(col.cyan, 0));
+      ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, hY - H * 0.32, W, H * 0.42);
+      ctx.font = F(11);
+      const n = Math.round(W * hY / 9000);
+      for (let i = 0; i < n; i++) {
+        const x = hash(i, 1, 77) * W, y = 14 + Math.pow(hash(i, 2, 77), 1.4) * (hY - 40);
+        const tw = 0.5 + 0.5 * Math.sin(t * (0.4 + hash(i, 3, 77)) + i);
+        const acc = hash(i, 5, 77) > 0.86;
+        this.g(bit(i, 4, Math.floor(t * 0.3 + hash(i, 6, 77) * 9)), x, y, acc ? col.cyan : col.ink, (acc ? 0.35 : 0.1) + 0.3 * tw * (1 - y / hY));
+      }
     }
     sea(t, skip) {
       const { ctx, rows, col, hY, H } = this, span = H - hY;
@@ -180,7 +204,7 @@
         const m = Math.floor(v * H * 0.34 / rh);
         for (let j = 0; j <= m; j++) this.g(bit(k, j, 11), x, hY - j * rh, beat ? col.cyan : col.ink, beat ? (j === m ? 1 : 0.65) : (j === m ? 0.75 : 0.18 + 0.2 * hash(k, j, 12)));
       }
-      const bx = W * 0.22, byy = hY + span * 0.5 + Math.sin(t * 1.6) * 3;
+      const bx = W * (this.hero ? 0.74 : 0.22), byy = hY + span * 0.5 + Math.sin(t * 1.6) * 3;
       for (let p = 0; p < 3; p++) {
         const age = (t + p * 1.2) % 3.6, rx = age * W * 0.09, a = Math.max(0, 1 - age / 3.6);
         ctx.font = F(fs * 0.8);

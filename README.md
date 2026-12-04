@@ -13,8 +13,14 @@ privacy.html           privacy statement
 assets/hero.js         home hero: the coastline canvas (the design's own scene code, run as
                        plain JavaScript). ~30 fps, pixel ratio capped at 2, pauses off
                        screen, one still frame under reduced motion
-assets/coast-scene.js  <cobalu-scene> custom element: the small canvas scenes on the cards
-                       and product pages (vanilla JS)
+assets/coast-scene.js  <cobalu-scene> custom element: the small canvas scenes on the home cards
+                       and the "next product" cards (vanilla JS; accent colour per product)
+assets/instrument-hero.js  <cobalu-instrument> custom element: the full-screen animated hero on
+                       each product page (one instrument per product; vanilla JS, pauses off
+                       screen, one still frame under reduced motion)
+assets/product.css     layout for the four product pages (no inline <style> block, so no CSP hash)
+assets/product.js      scroll reveals on the product pages
+assets/menu.js         Products dropdown (home and product pages)
 assets/site.css        shared rules: smooth scroll, phone fixes, cookie notice, privacy page
 assets/notice.js       cookie notice (no tracking cookies; dismissal stored in localStorage)
 _ds/broadsheet-*/      the Broadsheet design system (styles.css and its readme)
@@ -60,11 +66,14 @@ for f in sorted(glob.glob('*.html')):
 PY
 ```
 
-## Sub-page design (v5)
+## Product pages (ProductPage design, Dec 2026)
 
-`renegade`, `sojourner`, `api`, `network-analyst` and `privacy` share the home page's look: a dusk hero, the same gradient into paper sections, centred section titles, and cards on `--color-surface`.
+`renegade`, `sojourner`, `api` and `network-analyst` follow the ProductPage design: a full-screen
+hero with a per-product animated instrument (`assets/instrument-hero.js`) and the product name, then
+overview, "What it does", one product-specific section (tiers, discovery views, score, analyst's
+brief), "How it works", a demo call to action and a "next product" card. Each page sets its accent
+colours (`--c`, `--cl`, `--cd`, `--ct`) on `<body>`. Icons are inline SVG (Phosphor duotone, MIT), so
+the CSP needs nothing beyond Google Fonts (Geist for the product name).
 
-- `assets/subpage.css` holds the layout, the sticky header and the motion. Inline styles from the design are overridden there with `!important`, so the `<style>` blocks (and their `_headers` hashes) did not change.
-- `assets/boot.js` (in `<head>`) adds the `js` class before first paint. `assets/nav.js` runs the mobile menu, header state, back-to-top and scroll reveals. Without JS everything is visible and the nav wraps.
-- Motion respects `prefers-reduced-motion`. The scenes in `assets/coast-scene.js` still pause when offscreen.
-- The generator for these pages is not in the repo; edit the HTML and `subpage.css` directly.
+`privacy.html` still uses the sticky-header layout in `assets/subpage.css`, `assets/nav.js` and `assets/boot.js`.
+Edit the HTML and CSS directly; there is no generator in the repo.
