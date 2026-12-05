@@ -3,14 +3,14 @@
 Static site for Cobalu, served by GitHub Pages straight from `main` (no build step).
 
 ```
-index.html             home page (Cobalu Home v3 design): static HTML, so the content reads
+index.html             home page (Cobalu Home design, Nocturne): static HTML, so the content reads
                        with JavaScript off and can be indexed
 renegade.html          01 Renegade
 sojourner.html         02 Sojourner
 api.html               03 CyberData API
 savant.html            04 Savant (replaces Network Analyst)
 network-analyst.html   redirect to savant.html
-privacy.html           privacy statement
+privacy.html           privacy statement (restyled to Nocturne to match; the design did not include it)
 assets/hero.js         home hero: the coastline canvas (the design's own scene code, run as
                        plain JavaScript). ~30 fps, pixel ratio capped at 2, pauses off
                        screen, one still frame under reduced motion
@@ -20,12 +20,13 @@ assets/instrument-hero.js  <cobalu-instrument> custom element: product heroes an
                        cards (vanilla JS, pauses off screen, one still frame under reduced motion).
                        Heroes: Renegade = ring, Sojourner = sonar scope, CyberData API = brain,
                        Savant = sand
-assets/product.css     layout for the four product pages (no inline <style> block, so no CSP hash)
-assets/product.js      scroll reveals on the product pages
+assets/product.css     layout for the four product pages and the privacy page (no inline <style> block, so no CSP hash)
+assets/home.css        home page rules (no inline <style> block)
+assets/product.js      scroll reveals; holds the how-it-works diagrams still under reduced motion
 assets/menu.js         Products dropdown (home and product pages)
-assets/site.css        shared rules: smooth scroll, phone fixes, cookie notice, privacy page
+assets/site.css        shared rules: smooth scroll, phone fixes, cookie notice, privacy page, Products dropdown
 assets/notice.js       cookie notice (no tracking cookies; dismissal stored in localStorage)
-_ds/broadsheet-*/      the Broadsheet design system (styles.css and its readme)
+_ds/nocturne-*/        the Nocturne design system (styles.css and its readme)
 assets/favicon.svg
 .nojekyll              serve files as-is (needed for the _ds folder)
 ```
@@ -53,29 +54,20 @@ python3 -m http.server 8000    # then open http://localhost:8000
 
 Changing DNS takes the WordPress site offline, so do it last.
 
-## Cloudflare Pages headers
+## Headers and CSP
 
-`_headers` holds the security headers (CSP, HSTS, X-Frame-Options and so on) for Cloudflare
-Pages; GitHub Pages ignores it. The CSP allows each page's one inline `<style>` block by
-hash. After editing any inline `<style>` block, recompute and update the hashes:
+`_headers` holds the security headers (CSP, HSTS, X-Frame-Options and so on); it is served by
+Cloudflare Workers static assets. No page has an inline `<style>` block or inline script, so the CSP
+needs no style hashes: styles are same-origin files, Google Fonts, and `style=""` attributes
+(`style-src-attr 'unsafe-inline'`). If you add an inline `<style>` block, add its sha256 to
+`style-src-elem` (hash the block's text with sha256 and base64 it).
 
-```bash
-python3 - <<'PY'
-import re,hashlib,base64,glob
-for f in sorted(glob.glob('*.html')):
-    for m in re.finditer(r'<style[^>]*>(.*?)</style>',open(f).read(),re.S):
-        print(f,'sha256-'+base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode())
-PY
-```
+## Product pages (ProductPage design, Nocturne)
 
-## Product pages (ProductPage design, Dec 2026)
+`renegade`, `sojourner`, `api` and `savant` follow the ProductPage design: a full-screen hero with a
+per-product animated instrument (`assets/instrument-hero.js`), the product name and a one-line pitch,
+then a "how it works" section with a per-product animated SVG diagram (SMIL, no script) and three
+features, a demo call to action and a "next product" card. Icons are inline SVG (Phosphor duotone,
+MIT), so the CSP needs nothing beyond Google Fonts (Inter, JetBrains Mono, Source Serif 4).
 
-`renegade`, `sojourner`, `api` and `savant` follow the ProductPage design: a full-screen
-hero with a per-product animated instrument (`assets/instrument-hero.js`) and the product name, then
-overview, "What it does", one product-specific section (tiers, discovery views, score, analyst's
-brief), "How it works", a demo call to action and a "next product" card. Each page sets its accent
-colours (`--c`, `--cl`, `--cd`, `--ct`) on `<body>`. Icons are inline SVG (Phosphor duotone, MIT), so
-the CSP needs nothing beyond Google Fonts (Geist for the product name).
-
-`privacy.html` still uses the sticky-header layout in `assets/subpage.css`, `assets/nav.js` and `assets/boot.js`.
 Edit the HTML and CSS directly; there is no generator in the repo.
