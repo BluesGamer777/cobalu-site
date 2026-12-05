@@ -18,8 +18,8 @@ assets/coast-scene.js  <cobalu-scene> custom element (kept from earlier designs;
                        use instrument-hero.js for product art)
 assets/instrument-hero.js  <cobalu-instrument> custom element: product heroes and the home product
                        cards (vanilla JS, pauses off screen, one still frame under reduced motion).
-                       Heroes: Renegade = cracker, Sojourner = sonar scope, CyberData API = echo
-                       sounder, Savant = aurora
+                       Heroes: Renegade = ring, Sojourner = sonar scope, CyberData API = brain,
+                       Savant = sand
 assets/product.css     layout for the four product pages (no inline <style> block, so no CSP hash)
 assets/product.js      scroll reveals on the product pages
 assets/menu.js         Products dropdown (home and product pages)
