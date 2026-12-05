@@ -1,0 +1,15 @@
+/* Cobalu home page (Nocturne). Everything the design put in the page's inline <style> or style-hover lives here,
+   so the page itself carries no inline <style> block. */
+:where(.home) a{color:var(--color-accent-300);text-decoration-thickness:1px;text-underline-offset:3px}
+:where(.home) a:hover{color:var(--color-accent-200)}
+.home .hl{color:var(--color-neutral-200);text-decoration:none}
+.home .hl:hover{color:var(--color-accent-300)}
+.home .hero-brand{font-size:24px;font-weight:600;color:var(--color-neutral-100);text-decoration:none;letter-spacing:-.01em}
+.home .explore{position:absolute;z-index:2;right:clamp(20px,5vw,72px);bottom:var(--space-6);display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border-radius:999px;border:1px solid rgba(220,232,236,.28);background:rgba(7,16,27,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--color-neutral-200);text-decoration:none;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.home .explore:hover{background:rgba(7,16,27,.6);border-color:var(--color-accent-300);color:var(--color-neutral-100)}
+.home .home-foot a{color:var(--color-neutral-400);text-decoration:none}
+.home .home-foot a:hover{color:var(--color-accent-300)}
+.home .nav-dd-link{color:var(--color-neutral-200);text-decoration:none}
+.home .nav-dd-link:hover{color:var(--color-accent-300)}
+.home .inst-card{color:var(--color-neutral-100);text-decoration:none}
+.home .inst-card:hover{color:var(--color-neutral-100)}

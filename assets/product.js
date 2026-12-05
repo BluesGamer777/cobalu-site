@@ -1,9 +1,12 @@
-/* Cobalu product pages: scroll reveals for the sections below the hero. Same-origin, no dependencies.
+/* Cobalu home and product pages: scroll reveals for the sections below the hero. Same-origin, no dependencies.
    Without JavaScript, or with reduced motion, everything is simply visible. */
 (function () {
   "use strict";
   var d = document;
-  if (!("IntersectionObserver" in window) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // reduced motion: hold the how-it-works diagrams on their first frame
+  if (calm) d.querySelectorAll(".pp-diagram svg").forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+  if (!("IntersectionObserver" in window) || calm) return;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
