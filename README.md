@@ -8,16 +8,18 @@ index.html             home page (Cobalu Home v3 design): static HTML, so the co
 renegade.html          01 Renegade
 sojourner.html         02 Sojourner
 api.html               03 CyberData API
-network-analyst.html   04 Network Analyst
+savant.html            04 Savant (replaces Network Analyst)
+network-analyst.html   redirect to savant.html
 privacy.html           privacy statement
 assets/hero.js         home hero: the coastline canvas (the design's own scene code, run as
                        plain JavaScript). ~30 fps, pixel ratio capped at 2, pauses off
                        screen, one still frame under reduced motion
-assets/coast-scene.js  <cobalu-scene> custom element: the small canvas scenes on the home cards
-                       and the "next product" cards (vanilla JS; accent colour per product)
-assets/instrument-hero.js  <cobalu-instrument> custom element: the full-screen animated hero on
-                       each product page (one instrument per product; vanilla JS, pauses off
-                       screen, one still frame under reduced motion)
+assets/coast-scene.js  <cobalu-scene> custom element (kept from earlier designs; the current pages
+                       use instrument-hero.js for product art)
+assets/instrument-hero.js  <cobalu-instrument> custom element: product heroes and the home product
+                       cards (vanilla JS, pauses off screen, one still frame under reduced motion).
+                       Heroes: Renegade = cracker, Sojourner = sonar scope, CyberData API = echo
+                       sounder, Savant = aurora
 assets/product.css     layout for the four product pages (no inline <style> block, so no CSP hash)
 assets/product.js      scroll reveals on the product pages
 assets/menu.js         Products dropdown (home and product pages)
@@ -68,7 +70,7 @@ PY
 
 ## Product pages (ProductPage design, Dec 2026)
 
-`renegade`, `sojourner`, `api` and `network-analyst` follow the ProductPage design: a full-screen
+`renegade`, `sojourner`, `api` and `savant` follow the ProductPage design: a full-screen
 hero with a per-product animated instrument (`assets/instrument-hero.js`) and the product name, then
 overview, "What it does", one product-specific section (tiers, discovery views, score, analyst's
 brief), "How it works", a demo call to action and a "next product" card. Each page sets its accent

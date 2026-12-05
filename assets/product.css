@@ -1,4 +1,4 @@
-/* Cobalu product pages (renegade, sojourner, api, network-analyst): full-screen instrument hero,
+/* Cobalu product pages (renegade, sojourner, api, savant): full-screen instrument hero,
    then paper sections. Layout and sizes follow the ProductPage design; the Products dropdown rules are in site.css.
    Each page sets --c / --cl / --cd / --ct (product accent, light, deep, tint) on <body>. */
 :root{--ease:cubic-bezier(.2,.7,.2,1)}
@@ -111,7 +111,7 @@ body.pp{margin:0;padding:0;background:var(--color-bg);color:var(--color-text)}
 .pp .pp-demo .btn{margin-top:var(--space-6);text-decoration:none;white-space:nowrap}
 .pp .pp-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:var(--space-4) var(--space-8);max-width:1240px;margin:clamp(96px,13vh,144px) auto 0;padding:0;background:var(--color-surface);border-radius:var(--radius-md);overflow:hidden;color:var(--color-text);text-decoration:none;transition:background .2s,box-shadow .2s}
 .pp .pp-next:hover{background:var(--color-neutral-200);box-shadow:var(--shadow-md);color:var(--color-text)}
-.pp-next-scene{display:block;min-width:0}
+.pp-next-scene{display:block;position:relative;min-width:0;height:260px;overflow:hidden;background:#0b1b2b}
 .pp-next-body{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-6)}
 .pp-next-label{font-size:15px;color:var(--color-neutral-700)}
 .pp-next-name{font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.02em;font-weight:600}

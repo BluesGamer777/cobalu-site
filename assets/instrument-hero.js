@@ -258,26 +258,232 @@
 
     // ANALYST A: oscilloscope. Traffic as a trace with heartbeat spikes; cursor sets gain and timebase.
     analyst_a(t, dt) {
-      const { W, H, st, acc, ink } = this, w = W * 0.8, h = H * 0.56, ax = (W - w) / 2, ay = (H - h) / 2 + H * 0.03;
-      if (!st.tr) { st.tr = []; st.g = 0.8; st.f = 2.2; }
-      const tg = this.m.on ? 0.3 + clamp(1 - (this.sm.y - ay) / h, 0, 1) * 1.1 : 0.75 + 0.2 * Math.sin(t * 0.4);
-      const tf = this.m.on ? 1 + clamp((this.sm.x - ax) / w, 0, 1) * 4 : 2.2 + 0.6 * Math.sin(t * 0.15);
-      const k = dt ? Math.min(1, dt * 3) : 1; st.g += (tg - st.g) * k; st.f += (tf - st.f) * k;
-      for (let i = 0; i <= 10; i++) for (let j = 0; j <= 8; j++) this.g('·', ax + i * w / 10, ay + j * h / 8, ink, i === 5 || j === 4 ? 0.4 : 0.2, 14, false);
-      for (let i = 0; i <= 50; i++) { this.g('·', ax + i * w / 50, ay + h / 2, ink, 0.18, 11, false); }
-      for (let j = 0; j <= 40; j++) { this.g('·', ax + w / 2, ay + j * h / 40, ink, 0.18, 11, false); }
-      const pts = [], step = 7;
-      for (let x = 0; x <= w; x += step) {
-        const u = x / w, f = st.f;
-        let s = 0.5 * Math.sin(TAU * f * u * 2 - t * 3) + 0.22 * Math.sin(TAU * f * 3.1 * u - t * 5.3);
-        const per = 1 / (f * 1.2), ph = wrap((u + t * 0.22) / per * TAU) / TAU;
-        s += 1.5 * Math.exp(-(((ph - 0.5) / 0.018) ** 2)) - 0.6 * Math.exp(-(((ph - 0.535) / 0.018) ** 2));
-        pts.push(ay + h / 2 - s * st.g * h * 0.28);
+      const { W, H, st, acc, ink, ctx } = this, mid = H * 0.5, amp = H * 0.17, step = 6, n = Math.ceil(W / step) + 1, pad = clamp(W * 0.05, 20, 72);
+      if (!st.buf || st.buf.length !== n) { st.buf = new Float32Array(n); st.age = new Float32Array(n).fill(99); st.bx = 0; st.ht = 0; }
+      const period = 1.9, sweep = 7;
+      const sig = (tt) => {
+        const ph = (tt % period) / period;
+        return 0.16 * Math.sin(tt * 1.1) + 0.05 * Math.sin(tt * 2.7 + 1)
+          + 1.0 * Math.exp(-(((ph - 0.42) / 0.014) ** 2)) - 0.34 * Math.exp(-(((ph - 0.445) / 0.018) ** 2))
+          + 0.22 * Math.exp(-(((ph - 0.58) / 0.05) ** 2)) + 0.08 * Math.exp(-(((ph - 0.3) / 0.03) ** 2));
+      };
+      const prev = st.bx; st.bx = (st.bx + (dt || 0) * W / sweep) % W;
+      const i0 = Math.floor(prev / step), i1 = Math.floor(st.bx / step);
+      const write = (i) => { st.buf[i] = sig(t - (st.bx - i * step) / W * sweep * 0); st.age[i] = 0; };
+      if (dt) { if (i1 >= i0) for (let i = i0; i <= i1; i++) write(i); else { for (let i = i0; i < n; i++) write(i); for (let i = 0; i <= i1; i++) write(i); } }
+      else for (let i = 0; i < n; i++) { st.buf[i] = sig(t - (st.bx - i * step + (i * step > st.bx ? W : 0)) / W * sweep); st.age[i] = ((st.bx - i * step + W) % W) / W * sweep; }
+      for (let i = 0; i < n; i++) st.age[i] += dt || 0;
+      for (let x = pad; x <= W - pad; x += 14) this.g('·', x, mid, ink, 0.16, 11, false);
+      for (const f of [-1, 1]) for (let x = pad; x <= W - pad; x += 28) this.g('·', x, mid + f * amp * 1.35, ink, 0.07, 10, false);
+      const lens = this.m.on ? this.sm.x : -1e4;
+      for (let i = 0; i < n; i++) {
+        const x = i * step, y = mid - st.buf[i] * amp, fade = Math.exp(-st.age[i] / (sweep * 0.55));
+        if (fade < 0.04) continue;
+        const L = Math.exp(-(((x - lens) / 90) ** 2));
+        const spike = Math.abs(st.buf[i]) > 0.35;
+        this.g(spike ? '1' : '0', x, y, spike || L > 0.3 ? acc : ink, (spike ? 0.95 : 0.5) * fade + 0.4 * L * fade, (spike ? 14 : 12) + 4 * L, spike);
       }
-      if (dt) { st.tr.unshift(pts); st.tr.length = Math.min(st.tr.length, 6); } else st.tr = [pts];
-      st.tr.forEach((tr, ti) => tr.forEach((y, i) => { if (y < ay - 10 || y > ay + h + 10) return; this.g(ti ? '1' : bit(i, 0, Math.floor(t * 4)), ax + i * step, y, acc, ti ? 0.22 * (1 - ti / 6) : 0.95, 13, ti === 0); }));
-      this.label('CH1   ' + (0.5 / st.g).toFixed(2) + ' V/div   ' + (10 / st.f).toFixed(1) + ' ms/div', ax, ay + h + 26, ink, 0.6, 13, 'left');
-      this.label('TRIG ▸ heartbeat', ax + w, ay + h + 26, acc, 0.85, 13, 'right');
+      const by = mid - sig(t) * amp;
+      ctx.shadowColor = acc; ctx.shadowBlur = 18; this.g('●', st.bx, by, acc, 1, 10, false); ctx.shadowBlur = 0;
+      for (let y = mid - amp * 1.35; y <= mid + amp * 1.35; y += 12) this.g('·', st.bx, y, acc, 0.12, 11, false);
+      const bpm = Math.round(60 / period);
+      this.label(bpm + ' heartbeats / min', W - pad, mid + amp * 1.35 + 30, acc, 0.75, 13, 'right');
+    }
+
+    // ANALYST C: map rebuild. Packets traverse unseen links and the topology assembles itself; anomalous links pulse.
+    analyst_c(t, dt) {
+      const { W, H, st, acc, ink, ctx } = this, cx = W / 2, cy = H / 2, S = Math.min(W, H);
+      if (!st.n || st.W !== W) {
+        st.W = W; st.n = [{ x: cx, y: cy, gw: 2, k: 1, seen: 0, ip: '10.0.0.1' }]; st.e = [];
+        const subs = 5;
+        for (let s = 0; s < subs; s++) {
+          const a = s / subs * TAU + 0.4, r = S * 0.3 * (W > H ? 1.35 : 1);
+          const gx = cx + Math.cos(a) * r * (W / H > 1.4 ? 1.25 : 1), gy = cy + Math.sin(a) * r * 0.62;
+          const gi = st.n.length; st.n.push({ x: gx, y: gy, gw: 1, k: 0, seen: -99, ip: '10.0.' + (s + 1) + '.1' }); st.e.push({ a: 0, b: gi, k: 0, seen: -99 });
+          const m = 4 + Math.floor(hash(s, 1, 3) * 4);
+          for (let j = 0; j < m; j++) { const aa = a + (j - (m - 1) / 2) * 0.42 + (hash(s, j, 4) - 0.5) * 0.2, rr = S * (0.1 + 0.07 * hash(s, j, 5)); const hi = st.n.length; st.n.push({ x: gx + Math.cos(aa) * rr * 1.3, y: gy + Math.sin(aa) * rr, gw: 0, k: 0, seen: -99, ip: '10.0.' + (s + 1) + '.' + (10 + j * 7) }); st.e.push({ a: gi, b: hi, k: 0, seen: -99 }); }
+        }
+        for (let q = 0; q < 4; q++) { const a = 1 + Math.floor(hash(q, 1, 9) * (st.n.length - 1)), b = 1 + Math.floor(hash(q, 2, 9) * (st.n.length - 1)); if (a !== b) st.e.push({ a, b, k: 0, seen: -99, x: 1 }); }
+        st.n[0].seen = t; st.p = []; st.next = 0; st.an = -1; st.anT = -99; st.done = -1; st.raw = [];
+      }
+      const pos = (n, i) => [n.x + Math.sin(t * 0.3 + i) * 3, n.y + Math.cos(t * 0.27 + i * 1.3) * 3];
+      // raw log stream drifting in toward the core
+      if (Math.random() < dt * 14) { const side = Math.random() < 0.5 ? -10 : W + 10; st.raw.push({ x: side, y: Math.random() * H, d: side < 0 ? 1 : -1, id: Math.random() * 1e6 | 0 }); }
+      for (const r of st.raw) { r.x += r.d * 40 * dt; r.y += (cy - r.y) * dt * 0.08; }
+      st.raw = st.raw.filter(r => r.x > -20 && r.x < W + 20 && Math.abs(r.x - cx) > S * 0.05);
+      for (const r of st.raw) this.g(bit(r.id, 1, 1), r.x, r.y, ink, 0.12, 11, false);
+      if (t > st.next) {
+        st.next = t + 0.55;
+        const cand = st.e.filter(e => (st.n[e.a].k || st.n[e.b].k) && !(e.k && Math.random() < 0.6));
+        const e = cand.length ? cand[Math.floor(Math.random() * cand.length)] : st.e[Math.floor(Math.random() * st.e.length)];
+        const fwd = st.n[e.a].k ? true : false; st.p.push({ e, f: fwd, u: 0 });
+      }
+      if (st.an < 0 && t - st.anT > 6) { const known = st.e.map((e, i) => i).filter(i => st.e[i].k); if (known.length > 5) { st.an = known[Math.floor(Math.random() * known.length)]; st.anT = t; } }
+      if (st.an >= 0 && t - st.anT > 3.5) { st.an = -1; st.anT = t; }
+      for (const p of st.p) { p.u += dt * 0.7; if (p.u >= 1 && !p.done) { p.done = 1; const tgt = st.n[p.f ? p.e.b : p.e.a]; if (!tgt.k) { tgt.k = 1; tgt.seen = t; } if (!p.e.k) { p.e.k = 1; p.e.seen = t; } } }
+      st.p = st.p.filter(p => p.u < 1.05);
+      if (st.done < 0 && st.n.every(n => n.k)) st.done = t;
+      const fadeAll = st.done > 0 ? clamp(1 - (t - st.done - 8) / 2, 0, 1) : 1;
+      if (st.done > 0 && t - st.done > 10) { st.n = null; return; }
+      let hov = -1; if (this.m.on) { let bd = 60; st.n.forEach((n, i) => { if (!n.k) return; const [x, y] = pos(n, i), d = Math.hypot(x - this.sm.x, y - this.sm.y); if (d < bd) { bd = d; hov = i; } }); }
+      st.e.forEach((e, ei) => {
+        if (!e.k) return;
+        const [x1, y1] = pos(st.n[e.a], e.a), [x2, y2] = pos(st.n[e.b], e.b), L = Math.hypot(x2 - x1, y2 - y1), m = Math.floor(L / 12);
+        const grow = clamp((t - e.seen) / 0.6, 0, 1), an = ei === st.an, hl = hov >= 0 && (e.a === hov || e.b === hov);
+        const pulse = an ? 0.55 + 0.45 * Math.sin((t - st.anT) * 5) : 0;
+        for (let q = 1; q < m * grow; q++) this.g('·', x1 + (x2 - x1) * q / m, y1 + (y2 - y1) * q / m, an || hl ? acc : ink, (an ? 0.4 + 0.5 * pulse : hl ? 0.7 : e.x ? 0.12 : 0.22) * fadeAll, 12, false);
+      });
+      for (const p of st.p) {
+        const e = p.e, A = st.n[p.f ? e.a : e.b], B = st.n[p.f ? e.b : e.a], [x1, y1] = pos(A, 0), [x2, y2] = pos(B, 0), u = Math.min(1, p.u);
+        const an = st.e.indexOf(e) === st.an;
+        for (let k = 0; k < 3; k++) { const uu = u - k * 0.04; if (uu < 0) break; this.g(k ? '0' : '1', x1 + (x2 - x1) * uu, y1 + (y2 - y1) * uu, an ? acc : (e.k ? ink : acc), (k ? 0.3 : 0.85) * fadeAll * (an ? 1 : 0.85), 12, !k); }
+      }
+      st.n.forEach((n, i) => {
+        if (!n.k) return;
+        const [x, y] = pos(n, i), age = t - n.seen, f = clamp(age / 0.5, 0, 1), ring = Math.exp(-age * 1.6);
+        const an = st.an >= 0 && (st.e[st.an].a === i || st.e[st.an].b === i), hl = i === hov;
+        if (ring > 0.05) for (let q = 0; q < 14; q++) { const a = q / 14 * TAU, r = 8 + (1 - ring) * 22; this.g('·', x + Math.cos(a) * r, y + Math.sin(a) * r, acc, ring * 0.6, 10, false); }
+        if (an) for (let q = 0; q < 16; q++) { const a = q / 16 * TAU + t, r = 18 + 3 * Math.sin(t * 4); this.g('·', x + Math.cos(a) * r, y + Math.sin(a) * r, acc, 0.8, 11, false); }
+        this.g(n.gw ? '1' : '0', x, y, an || hl || ring > 0.3 ? acc : ink, (n.gw ? 0.95 : 0.7) * f * fadeAll, n.gw === 2 ? 24 : n.gw ? 19 : 14, n.gw > 0);
+        if (hl) this.label(n.ip, x + 16, y - 14, acc, 0.95, 13, 'left');
+      });
+      if (st.an >= 0) { const e = st.e[st.an], [x1, y1] = pos(st.n[e.a], e.a), [x2, y2] = pos(st.n[e.b], e.b); this.label('anomaly · beaconing', (x1 + x2) / 2 + 14, (y1 + y2) / 2 - 16, acc, Math.min(1, (t - st.anT) * 2) * fadeAll, 13, 'left'); }
+      const kn = st.n.filter(n => n.k).length;
+      this.label(kn + ' / ' + st.n.length + ' hosts mapped', W - clamp(W * 0.05, 20, 72), H - 28, acc, 0.75, 13, 'right');
+    }
+
+    // ANALYST D: flow river. Each lane is a traffic flow drifting past; anomalous bursts are lifted out and labelled. Hover magnifies a flow.
+    analyst_d(t, dt) {
+      const { W, H, st, acc, ink, ctx } = this, lanes = 11, top = H * 0.2, bot = H * 0.8, lh = (bot - top) / (lanes - 1), sp = 15;
+      if (!st.L) { st.L = Array.from({ length: lanes }, (_, i) => ({ v: 18 + 34 * hash(i, 1, 5), dens: 0.35 + 0.5 * hash(i, 2, 5), ph: hash(i, 3, 5) * 9, port: [443, 53, 123, 8443, 22, 80, 3478, 5228, 993, 1900, 4070][i] })); st.an = -1; st.anT = -99; st.anX = 0; }
+      if (st.an < 0 && t - st.anT > 5) { st.an = 1 + Math.floor(Math.random() * (lanes - 2)); st.anT = t; st.anX = W * (0.35 + Math.random() * 0.3); }
+      if (st.an >= 0 && t - st.anT > 5) { st.an = -1; st.anT = t; }
+      const hovL = this.m.on ? Math.round((this.sm.y - top) / lh) : -9;
+      for (let i = 0; i < lanes; i++) {
+        const L = st.L[i], yb = top + i * lh, off = t * L.v, an = i === st.an, hl = Math.abs(i - hovL) <= 0;
+        const k0 = Math.floor(-off / sp) - 1, k1 = k0 + Math.ceil(W / sp) + 2;
+        for (let k = k0; k <= k1; k++) {
+          const x = k * sp + off; if (x < -sp || x > W + sp) continue;
+          const on = hash(k, i, 11) < L.dens; if (!on) continue;
+          const y = yb + Math.sin(x * 0.006 + t * 0.4 + L.ph) * lh * 0.22;
+          const edge = Math.min(1, x / (W * 0.12), (W - x) / (W * 0.12));
+          let col = ink, a = 0.2 + 0.25 * L.dens, px = 12, b = false, yy = y;
+          if (an) { const d = (x - st.anX) / (W * 0.08), g = Math.exp(-d * d), life = Math.min(1, (t - st.anT) * 1.2) * Math.min(1, (5 - (t - st.anT)) * 1.2); if (g > 0.05) { col = acc; a = 0.4 + 0.6 * g * life; px = 12 + 4 * g * life; b = g > 0.5; yy = y - g * life * lh * 0.9; } }
+          if (hl && this.m.on) { const lx = Math.exp(-(((x - this.sm.x) / 110) ** 2)); px += 6 * lx; a = Math.min(1, a + 0.5 * lx); if (lx > 0.3 && col === ink) col = acc; }
+          this.g(bit(k, i, 2), x, yy, col, a * Math.max(0, edge), px, b);
+        }
+        if (hl && this.m.on) this.label('flow ' + String(i + 1).padStart(2, '0') + '  ·  :' + L.port + '  ·  ' + Math.round(L.v * L.dens * 3) + ' pkt/s', clamp(this.sm.x + 18, 16, W - 260), yb - lh * 0.55, acc, 0.95, 13, 'left');
+      }
+      if (st.an >= 0) {
+        const life = Math.min(1, (t - st.anT) * 1.2) * Math.min(1, (5 - (t - st.anT)) * 1.2), yb = top + st.an * lh - lh * 1.3;
+        this.label('anomaly · ' + (8 + (st.an * 7) % 40) + '× baseline on :' + st.L[st.an].port, st.anX, yb - 10, acc, life, 13, 'center');
+      }
+    }
+
+    // ANALYST E: waterfall. Traffic per port scrolls down like a spectrogram; anomalies stand out as bright streaks. Hover reads a column.
+    analyst_e(t, dt) {
+      const { W, H, st, acc, ink } = this, cw = clamp(W / 72, 14, 20), cols = Math.floor(W / cw), rh = cw * 0.95, rows = Math.ceil(H / rh) + 1;
+      if (!st.rows || st.cols !== cols) { st.cols = cols; st.rows = []; st.acc = 0; st.base = Array.from({ length: cols }, (_, i) => 0.08 + 0.55 * Math.pow(hash(i, 1, 13), 3)); st.an = []; for (let r = 0; r < rows; r++) st.rows.push(this._wfRow(st, cols, t - r * 0.3)); st.off = 0; }
+      st.off += (dt || 0) / 0.3 * rh;
+      while (st.off >= rh) { st.off -= rh; st.rows.unshift(this._wfRow(st, cols, t)); if (st.rows.length > rows) st.rows.pop(); }
+      if (Math.random() < (dt || 0) * 0.35) st.an.push({ c: Math.floor(Math.random() * cols), t, dur: 2 + Math.random() * 2 });
+      st.an = st.an.filter(a => t - a.t < a.dur);
+      const hc = this.m.on ? Math.floor(this.sm.x / cw) : -9;
+      st.rows.forEach((row, r) => {
+        const y = r * rh + st.off, fade = Math.max(0, 1 - y / H) ** 1.3;
+        if (fade < 0.03) return;
+        for (let i = 0; i < cols; i++) {
+          const v = row.v[i], an = row.a[i], x = (i + 0.5) * cw, hl = i === hc;
+          if (an) this.g('1', x, y, acc, (0.55 + 0.45 * v) * Math.max(fade, 0.25), cw * 0.8, true);
+          else if (v > 0.06) this.g(v > 0.45 ? '1' : '0', x, y, hl ? acc : ink, (0.05 + 0.5 * v) * fade + (hl ? 0.25 * fade : 0), cw * 0.68, false);
+        }
+      });
+      if (hc >= 0 && hc < cols) {
+        const port = 1000 + ((hc * 7919) % 64000), anom = st.an.some(a => a.c === hc);
+        this.label(':' + port + (anom ? '  ·  anomaly' : '  ·  normal'), clamp(this.sm.x + 16, 16, W - 200), clamp(this.sm.y - 16, 20, H - 20), anom ? acc : ink, 0.95, 13, 'left');
+      }
+    }
+    _wfRow(st, cols, t) {
+      const v = new Float32Array(cols), a = new Uint8Array(cols);
+      for (let i = 0; i < cols; i++) { const b = st.base[i]; v[i] = clamp(b * (0.6 + 0.8 * Math.random()) + 0.12 * Math.sin(t * 0.4 + i * 0.3), 0, 1); }
+      for (const an of (st.an || [])) { a[an.c] = 1; v[an.c] = 0.9; if (an.c + 1 < cols && Math.random() < 0.5) { a[an.c + 1] = 1; v[an.c + 1] = 0.6; } }
+      return { v, a };
+    }
+
+    // ANALYST F: murmuration. Thousands of digits flock along a slow current; a few move against it and glow. The cursor parts the flock.
+    analyst_f(t, dt) {
+      const { W, H, st, acc, ink, ctx } = this, N = Math.round(clamp(W * H / 900, 400, 1100));
+      if (!st.p || st.p.length !== N) { st.p = Array.from({ length: N }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, px: 0, py: 0, an: hash(i, 1, 17) > 0.986, id: i })); }
+      const field = (x, y) => Math.sin(x * 0.0026 + t * 0.07) * 1.6 + Math.cos(y * 0.0034 - t * 0.05) * 1.6 + Math.sin((x - y) * 0.0012 + t * 0.03) * 1.2;
+      for (const p of st.p) {
+        p.px = p.x; p.py = p.y;
+        let a = field(p.x, p.y) + (p.an ? Math.PI : 0), v = p.an ? 34 : 26 + 10 * hash(p.id, 2, 17);
+        let vx = Math.cos(a) * v, vy = Math.sin(a) * v * 0.7;
+        if (this.m.on) { const dx = p.x - this.sm.x, dy = p.y - this.sm.y, d2 = dx * dx + dy * dy, R = 140; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 160; vx += dx / d * f; vy += dy / d * f; } }
+        p.x += vx * dt; p.y += vy * dt;
+        if (p.x < -10) p.x += W + 20; if (p.x > W + 10) p.x -= W + 20; if (p.y < -10) p.y += H + 20; if (p.y > H + 10) p.y -= H + 20;
+      }
+      for (const p of st.p) {
+        if (p.an) continue;
+        const dens = 0.5 + 0.5 * Math.sin(field(p.x, p.y) * 1.7 + t * 0.2);
+        this.g(bit(p.id, 3, 3), p.x, p.y, ink, 0.08 + 0.3 * dens, 10 + 3 * dens, false);
+      }
+      ctx.shadowColor = acc; ctx.shadowBlur = 12;
+      for (const p of st.p) if (p.an) { const tw = 0.7 + 0.3 * Math.sin(t * 2 + p.id); this.g('1', p.x, p.y, acc, tw, 15, true); }
+      ctx.shadowBlur = 0;
+    }
+
+    // ANALYST G: aurora. Curtains of digits ripple across the sky; a bright fold travels through where traffic breaks pattern. The cursor sways the curtains.
+    analyst_g(t, dt) {
+      const { W, H, st, acc, ink } = this, step = clamp(W / 120, 9, 13), curtains = 4;
+      if (st.foldX == null) { st.foldX = -200; st.foldV = 0; st.next = 2; }
+      if (t > st.next && st.foldX < -100) { st.foldX = -100; st.foldV = W / 9; st.fc = Math.floor(Math.random() * curtains); }
+      if (st.foldX >= -100) { st.foldX += st.foldV * dt; if (st.foldX > W + 150) { st.foldX = -200; st.next = t + 4 + Math.random() * 3; } }
+      for (let ci = 0; ci < curtains; ci++) {
+        const base = H * (0.22 + ci * 0.13), ph = ci * 1.7;
+        for (let x = 0; x <= W; x += step) {
+          let sway = Math.sin(x * 0.004 + t * 0.25 + ph) * 40 + Math.sin(x * 0.011 - t * 0.4 + ph) * 14;
+          if (this.m.on) { const d = (x - this.sm.x) / 220; sway += (this.sm.y - base) * 0.25 * Math.exp(-d * d); }
+          const y0 = base + sway, len = H * (0.1 + 0.12 * (0.5 + 0.5 * Math.sin(x * 0.007 + t * 0.3 + ph * 2)));
+          const fold = st.foldX >= -100 && ci === st.fc ? Math.exp(-(((x - st.foldX) / 70) ** 2)) : 0;
+          const n = Math.floor(len / (step * 1.05));
+          for (let j = 0; j < n; j++) {
+            const u = j / n, y = y0 + j * step * 1.05, a = (1 - u) * (1 - u) * (0.1 + 0.18 * (1 - ci / curtains)) + fold * (1 - u) * 0.85;
+            if (a < 0.03) continue;
+            this.g(j === 0 ? '1' : bit(Math.round(x), j + ci * 31, Math.floor(t * 0.6)), x, y, fold > 0.25 ? acc : ink, a, step * (j === 0 ? 1 : 0.85), j === 0 && fold > 0.4);
+          }
+        }
+      }
+    }
+
+    // ANALYST H: woven threads. Fine threads of digits connect hidden hosts and drift like silk; packets run along them, and one thread glows when it misbehaves. The cursor draws threads toward it.
+    analyst_h(t, dt) {
+      const { W, H, st, acc, ink, ctx } = this;
+      if (!st.n || st.W !== W) {
+        st.W = W; st.n = Array.from({ length: 9 }, (_, i) => ({ bx: (0.1 + 0.8 * hash(i, 1, 23)) * W, by: (0.15 + 0.7 * hash(i, 2, 23)) * H, ph: i * 1.3 }));
+        st.e = []; for (let i = 0; i < st.n.length; i++) for (let j = i + 1; j < st.n.length; j++) if (hash(i, j, 24) > 0.55) st.e.push({ a: i, b: j, s: (hash(i, j, 25) - 0.5) * 0.9, sp: 0.08 + 0.1 * hash(i, j, 26), off: hash(i, j, 27) });
+        st.an = -1; st.anT = -99;
+      }
+      if (st.an < 0 && t - st.anT > 4) { st.an = Math.floor(Math.random() * st.e.length); st.anT = t; }
+      if (st.an >= 0 && t - st.anT > 4.5) { st.an = -1; st.anT = t; }
+      const P = st.n.map(n => [n.bx + Math.sin(t * 0.12 + n.ph) * 30, n.by + Math.cos(t * 0.1 + n.ph * 1.4) * 22]);
+      st.e.forEach((e, ei) => {
+        const [x1, y1] = P[e.a], [x2, y2] = P[e.b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+        let qx = mx - dy * (e.s + 0.12 * Math.sin(t * 0.2 + ei)), qy = my + dx * (e.s + 0.12 * Math.sin(t * 0.2 + ei));
+        if (this.m.on) { const d = Math.hypot(qx - this.sm.x, qy - this.sm.y), f = Math.exp(-((d / 260) ** 2)) * 0.6; qx += (this.sm.x - qx) * f; qy += (this.sm.y - qy) * f; }
+        const L = Math.hypot(dx, dy) * 1.15, n = Math.floor(L / 11), an = ei === st.an, life = an ? Math.min(1, (t - st.anT) * 1.5) * Math.min(1, (4.5 - (t - st.anT)) * 1.5) : 0;
+        const head = (t * e.sp + e.off) % 1;
+        for (let k = 1; k < n; k++) {
+          const u = k / n, w = 1 - u, x = w * w * x1 + 2 * w * u * qx + u * u * x2, y = w * w * y1 + 2 * w * u * qy + u * u * y2;
+          const hd = Math.abs(u - head), pk = hd < 0.03 ? 1 - hd / 0.03 : 0;
+          if (an && life > 0.05) this.g(bit(k, ei, Math.floor(t * 4)), x, y, acc, 0.35 + 0.55 * life, 12, false);
+          else this.g(pk > 0 ? '1' : '·', x, y, pk > 0.5 ? acc : ink, pk > 0 ? 0.3 + 0.6 * pk : 0.14, pk > 0 ? 13 : 11, false);
+        }
+        if (an && life > 0.2) { const u = 0.5, w = 0.5, x = w * w * x1 + 2 * w * u * qx + u * u * x2, y = w * w * y1 + 2 * w * u * qy + u * u * y2; this.label('irregular cadence', x + 14, y - 14, acc, life, 13, 'left'); }
+      });
+      ctx.shadowColor = acc; ctx.shadowBlur = 10;
+      P.forEach(([x, y], i) => this.g('0', x, y, '#f6efe4', 0.9, 18, true));
+      ctx.shadowBlur = 0;
     }
 
     // ANALYST B: Lissajous. Two flows plotted against each other; cursor tunes the ratio and phase.
