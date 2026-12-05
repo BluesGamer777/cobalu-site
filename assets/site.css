@@ -57,3 +57,14 @@ body.has-cookie-notice{padding-bottom:5.5rem}
 .nav-dd-panel a[aria-current="page"]{color:var(--color-accent-200)}
 .nav-dd-panel .n{font-size:13px;font-weight:600}
 @media (max-width:520px){.nav-dd-menu{right:auto;left:-12px}}
+
+
+/* Home product cards (instrument heroes). Hover kept out of the inline <style> block so the CSP hash is unchanged. */
+.inst-card{transition:box-shadow .3s,transform .3s}
+.inst-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+.js .inst-card.rv,.js [data-reveal].rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease calc(var(--d,0) * 80ms),transform .7s ease calc(var(--d,0) * 80ms),box-shadow .3s}
+.js .inst-card.rv.in,.js [data-reveal].rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .inst-card{transition:none}
+  .js .inst-card.rv,.js [data-reveal].rv{opacity:1;transform:none;transition:none}
+}
