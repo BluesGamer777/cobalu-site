@@ -1,0 +1,11 @@
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+README*
+.git
+.git*
+.gitignore
+.nojekyll
+.wrangler
+node_modules
+_ds/**/readme.md

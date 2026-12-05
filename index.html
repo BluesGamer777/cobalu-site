@@ -29,7 +29,7 @@ a:hover{color:var(--color-accent-600)}
 <header style="position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; padding: var(--space-6) clamp(20px,5vw,72px) 0;">
 <a href="#" style="font-size: 24px; font-weight: 600; color: var(--color-neutral-100); text-decoration: none; letter-spacing: -0.01em;">Cobalu</a>
 <nav style="display: flex; gap: var(--space-6); font-size: 17px;">
-<a class="scp0" href="#products" style="color: var(--color-neutral-200); text-decoration: none;">Products</a>
+<div class="nav-dd"><a aria-expanded="false" aria-haspopup="true" class="scp0 nav-dd-link" href="#products" style="color: var(--color-neutral-200); text-decoration: none;">Products<svg aria-hidden="true" height="12" viewbox="0 0 256 256" width="12"><polyline fill="none" points="208 96 128 176 48 96" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="renegade.html"><span class="n" style="color:#ff8a70">01</span>Renegade</a><a href="sojourner.html"><span class="n" style="color:#86dcc6">02</span>Sojourner</a><a href="api.html"><span class="n" style="color:#ecc57a">03</span>CyberData API</a><a href="network-analyst.html"><span class="n" style="color:#aed474">04</span>Network Analyst</a></div></div></div>
 <a class="scp0" href="#approach" style="color: var(--color-neutral-200); text-decoration: none;">Approach</a>
 <a class="scp0" href="#contact" style="color: var(--color-neutral-200); text-decoration: none;">Contact</a>
 </nav>
@@ -40,46 +40,41 @@ a:hover{color:var(--color-accent-600)}
 </div>
 <div style="flex: 1 1 0%;"></div>
 <a aria-label="Scroll to products" class="scp1" href="#products" style="position: absolute; z-index: 2; right: clamp(20px, 5vw, 72px); bottom: var(--space-6); display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: 999px; border: 1px solid rgba(220, 232, 236, 0.28); background: rgba(7, 16, 27, 0.35); backdrop-filter: blur(6px); color: var(--color-neutral-200); text-decoration: none; font-size: 15px; transition: background 0.2s, border-color 0.2s, color 0.2s;">Explore<svg aria-hidden="true" height="16" viewbox="0 0 256 256" width="16"><polyline fill="none" points="208 96 128 176 48 96" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"></polyline></svg></a>
-<nav aria-label="Products" style="position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding: 0 clamp(20px,5vw,72px) var(--space-6);">
-<a class="scp0" href="renegade.html" style="display: flex; gap: var(--space-2); align-items: baseline; background: rgba(7, 16, 27, 0.62); backdrop-filter: blur(6px); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); color: var(--color-neutral-100); text-decoration: none; font-size: 17px;"><span style="color: var(--color-accent-300); font-size: 14px; font-weight: 600;">01</span>Renegade</a>
-<a class="scp0" href="sojourner.html" style="display: flex; gap: var(--space-2); align-items: baseline; background: rgba(7, 16, 27, 0.62); backdrop-filter: blur(6px); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); color: var(--color-neutral-100); text-decoration: none; font-size: 17px;"><span style="color: var(--color-accent-300); font-size: 14px; font-weight: 600;">02</span>Sojourner</a>
-<a class="scp0" href="api.html" style="display: flex; gap: var(--space-2); align-items: baseline; background: rgba(7, 16, 27, 0.62); backdrop-filter: blur(6px); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); color: var(--color-neutral-100); text-decoration: none; font-size: 17px;"><span style="color: var(--color-accent-300); font-size: 14px; font-weight: 600;">03</span>CyberData API</a>
-<a class="scp0" href="network-analyst.html" style="display: flex; gap: var(--space-2); align-items: baseline; background: rgba(7, 16, 27, 0.62); backdrop-filter: blur(6px); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); color: var(--color-neutral-100); text-decoration: none; font-size: 17px;"><span style="color: var(--color-accent-300); font-size: 14px; font-weight: 600;">04</span>Network Analyst</a>
-</nav></section><div aria-hidden="true" style="height: clamp(140px, 20vh, 240px); background: linear-gradient(to bottom, rgb(7,18,30) 0%, rgb(38,52,64) 30%, var(--color-neutral-300) 70%, var(--color-bg) 100%);"></div><section data-screen-label="02 Products" id="products" style="padding: clamp(48px, 8vh, 96px) clamp(20px, 5vw, 72px) 0px; text-align: center;">
+</section><div aria-hidden="true" style="height: clamp(140px, 20vh, 240px); background: linear-gradient(to bottom, rgb(7,18,30) 0%, rgb(38,52,64) 30%, var(--color-neutral-300) 70%, var(--color-bg) 100%);"></div><section data-screen-label="02 Products" id="products" style="padding: clamp(48px, 8vh, 96px) clamp(20px, 5vw, 72px) 0px; text-align: center;">
 <p style="margin: 0 0 var(--space-3); font-size: 16px; color: var(--color-neutral-700);">Products</p>
 <h2 style="margin: 0px auto; max-width: 14em; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance;">Four tools. One rule: the model proposes, code decides.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: var(--space-4); max-width: 1240px; margin: clamp(48px, 7vh, 80px) auto 0px;">
 <a class="scp2" href="renegade.html" style="display: flex; flex-direction: column; background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden; color: var(--color-text); text-decoration: none; text-align: left; transition: background 0.2s, box-shadow 0.2s;">
-<div class="scene-box" style="width: 100%; height: 200px;"><cobalu-scene scene="renegade" style="display: block; position: relative; height: 100%;"></cobalu-scene></div>
+<div class="scene-box" style="width: 100%; height: 200px;"><cobalu-scene scene="renegade" accent="#e2654b" accent-deep="#b0432f" style="display: block; position: relative; height: 100%;"></cobalu-scene></div>
 <div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-4) var(--space-6);">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);"><span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">01</span><span class="tag tag-neutral">In development</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);"><span style="font-size: 14px; font-weight: 600; color: #b0432f;">01</span><span class="tag tag-neutral">In development</span></div>
 <h3 style="margin: 0px; font-size: 28px; line-height: 1.1; letter-spacing: -0.01em;">Renegade</h3>
 <p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800); text-wrap: pretty;">AI-assisted penetration testing, gated by code.</p>
 <span style="margin-top: var(--space-2); font-size: 16px; color: var(--color-accent-700);">Learn more →</span>
 </div>
 </a>
 <a class="scp2" href="sojourner.html" style="display: flex; flex-direction: column; background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden; color: var(--color-text); text-decoration: none; text-align: left; transition: background 0.2s, box-shadow 0.2s;">
-<div class="scene-box" style="width: 100%; height: 200px;"><cobalu-scene scene="sojourner" style="display: block; position: relative; height: 100%;"></cobalu-scene></div>
+<div class="scene-box" style="width: 100%; height: 200px;"><cobalu-scene scene="sojourner" accent="#3fae95" accent-deep="#1d7a68" style="display: block; position: relative; height: 100%;"></cobalu-scene></div>
 <div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-4) var(--space-6);">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);"><span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">02</span><span class="tag tag-neutral">In development</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);"><span style="font-size: 14px; font-weight: 600; color: #1d7a68;">02</span><span class="tag tag-neutral">In development</span></div>
 <h3 style="margin: 0px; font-size: 28px; line-height: 1.1; letter-spacing: -0.01em;">Sojourner</h3>
 <p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800); text-wrap: pretty;">Maps what you expose and confirms what is reachable.</p>
 <span style="margin-top: var(--space-2); font-size: 16px; color: var(--color-accent-700);">Learn more →</span>
 </div>
 </a>
 <a class="scp2" href="api.html" style="display: flex; flex-direction: column; background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden; color: var(--color-text); text-decoration: none; text-align: left; transition: background 0.2s, box-shadow 0.2s;">
-<div class="scene-box" style="width: 100%; height: 200px;"><cobalu-scene scene="api" style="display: block; position: relative; height: 100%;"></cobalu-scene></div>
+<div class="scene-box" style="width: 100%; height: 200px;"><cobalu-scene scene="api" accent="#c99a3a" accent-deep="#86621a" style="display: block; position: relative; height: 100%;"></cobalu-scene></div>
 <div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-4) var(--space-6);">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);"><span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">03</span><span class="tag tag-neutral">In development</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);"><span style="font-size: 14px; font-weight: 600; color: #86621a;">03</span><span class="tag tag-neutral">In development</span></div>
 <h3 style="margin: 0px; font-size: 28px; line-height: 1.1; letter-spacing: -0.01em;">CyberData API</h3>
 <p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800); text-wrap: pretty;">Which vulnerabilities actually matter, explained.</p>
 <span style="margin-top: var(--space-2); font-size: 16px; color: var(--color-accent-700);">Learn more →</span>
 </div>
 </a>
 <a class="scp2" href="network-analyst.html" style="display: flex; flex-direction: column; background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden; color: var(--color-text); text-decoration: none; text-align: left; transition: background 0.2s, box-shadow 0.2s;">
-<div class="scene-box" style="width: 100%; height: 200px;"><cobalu-scene scene="analyst" style="display: block; position: relative; height: 100%;"></cobalu-scene></div>
+<div class="scene-box" style="width: 100%; height: 200px;"><cobalu-scene scene="analyst" accent="#6f9a3a" accent-deep="#4b6b22" style="display: block; position: relative; height: 100%;"></cobalu-scene></div>
 <div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-4) var(--space-6);">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);"><span style="font-size: 14px; font-weight: 600; color: var(--color-accent-700);">04</span><span class="tag tag-accent">Prototype</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);"><span style="font-size: 14px; font-weight: 600; color: #4b6b22;">04</span><span class="tag tag-accent">Prototype</span></div>
 <h3 style="margin: 0px; font-size: 28px; line-height: 1.1; letter-spacing: -0.01em;">Network Analyst</h3>
 <p style="margin: 0px; font-size: 16px; line-height: 1.45; color: var(--color-neutral-800); text-wrap: pretty;">Explains how your packet captures work.</p>
 <span style="margin-top: var(--space-2); font-size: 16px; color: var(--color-accent-700);">Learn more →</span>
@@ -117,6 +112,7 @@ a:hover{color:var(--color-accent-600)}
 <span>© 2026 Cobalu</span></footer></div>
 <script src="assets/coast-scene.js" defer></script>
 <script src="assets/hero.js" defer></script>
+<script src="assets/menu.js" defer></script>
 <script src="assets/notice.js" defer></script>
 </body>
 </html>
