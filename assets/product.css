@@ -23,6 +23,7 @@ body.pp{margin:0;padding:0;background:var(--color-bg);color:var(--color-text)}
 .pp-title p{margin:0;max-width:26em;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--color-neutral-200);text-wrap:balance;text-shadow:0 1px 18px rgba(0,0,0,.6)}
 .pp .pp-down{position:absolute;z-index:2;left:50%;bottom:var(--space-6);transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--color-neutral-700);background:rgba(7,16,27,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--color-neutral-200);text-decoration:none;transition:border-color .2s,color .2s}
 .pp .pp-down:hover{border-color:var(--color-accent);color:var(--color-accent-200)}
+.pp.has-cookie-notice .pp-down{bottom:calc(var(--space-6) + var(--cn-h,0px))}
 
 /* next-product card */
 .pp .pp-next{transition:box-shadow .2s}
@@ -30,5 +31,17 @@ body.pp{margin:0;padding:0;background:var(--color-bg);color:var(--color-text)}
 .pp .pp-foot a{color:var(--color-neutral-400);text-decoration:none}
 .pp .pp-foot a:hover{color:var(--color-accent-300)}
 
-/* "How it works" diagram: scrolls sideways inside its box on narrow screens */
+/* "How it works" diagram. Each page has two SVGs of the same diagram: the wide one (desktop and large tablets) and a
+   narrow, re-laid-out one (phones and small tablets, stacked top to bottom). Only one is shown at a time, so there is
+   never sideways scrolling and the labels stay readable. CSS hides the other with display:none, which also removes it
+   from the accessibility tree, so screen readers get a single description. */
+.pp-diagram{overflow:hidden}
+.pp-diagram-inner{padding:clamp(20px,3vw,40px)}
 .pp-diagram svg{max-width:100%}
+.pp-dg-wide{display:block}
+.pp-diagram .pp-dg-narrow{display:none;margin:0 auto;max-width:420px}
+@media (max-width:899px){
+  .pp-dg-wide{display:none}
+  .pp-diagram .pp-dg-narrow{display:block}
+  .pp-diagram-inner{padding:20px 12px}
+}

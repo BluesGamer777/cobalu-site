@@ -1,0 +1,8 @@
+Self-hosted typefaces (latin subset, WOFF2), all licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org):
+
+inter-latin.woff2            Inter, The Inter Project Authors (https://github.com/rsms/inter)
+source-serif-4-latin.woff2   Source Serif 4, Adobe (https://github.com/adobe-fonts/source-serif)
+jetbrains-mono-latin.woff2   JetBrains Mono, JetBrains (https://github.com/JetBrains/JetBrainsMono)
+
+Files were downloaded from Google Fonts (fonts.gstatic.com) and are served unmodified.
