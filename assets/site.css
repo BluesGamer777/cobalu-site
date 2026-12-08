@@ -1,4 +1,11 @@
 /* Cobalu — shared page rules (on top of the Nocturne tokens in _ds/nocturne-…/styles.css) */
+
+/* Self-hosted typefaces (latin subset, variable WOFF2 in /fonts; see fonts/LICENSES.txt). The unicode-range is the
+   same one Google Fonts used, so other characters fall back exactly as before. Files are fetched only when a page uses them. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(../fonts/source-serif-4-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 html,body{margin:0;padding:0;background:var(--color-bg)}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -13,19 +20,24 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @keyframes cobalu-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#hero-text h1::after{animation:none}}
 
-/* cookie notice: injected by assets/notice.js; hidden when JS is off so the page still reads cleanly */
+/* cookie notice: injected by assets/notice.js; hidden when JS is off so the page still reads cleanly.
+   notice.js sets --cn-h to the bar's height so the page's bottom padding and the hero scroll cues clear it. */
 .cookie-notice{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--color-surface);color:var(--color-text);box-shadow:var(--shadow-md)}
 .cookie-notice-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4) var(--space-6);padding:var(--space-4) clamp(20px,5vw,72px);max-width:1240px;margin:0 auto}
 .cookie-notice p{margin:0;font-size:15px;line-height:1.45;text-wrap:pretty;max-width:46em;color:var(--color-neutral-200)}
-.cookie-notice button{flex-shrink:0;height:40px;padding:0 var(--space-6);border:1px solid var(--color-accent);border-radius:var(--radius-md);background:transparent;color:var(--color-accent);font-family:var(--font-body);font-weight:500;font-size:15px;cursor:pointer}
+.cookie-notice button{flex-shrink:0;height:44px;padding:0 var(--space-6);border:1px solid var(--color-accent);border-radius:var(--radius-md);background:transparent;color:var(--color-accent);font-family:var(--font-body);font-weight:500;font-size:15px;cursor:pointer}
 .cookie-notice button:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent)}
 .cookie-notice button:active{background:color-mix(in srgb,var(--color-accent) 22%,transparent)}
 .cookie-notice button:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
-body.has-cookie-notice{padding-bottom:5.5rem}
+.cookie-notice .cn-short{display:none}
+body.has-cookie-notice{padding-bottom:var(--cn-h,5.5rem)}
+/* phones: one slim row (text left, Dismiss right) instead of a tall stacked card */
 @media (max-width:700px){
-  .cookie-notice-inner{flex-direction:column;align-items:stretch;padding:var(--space-4) clamp(20px,5vw,72px)}
-  .cookie-notice button{width:100%}
-  body.has-cookie-notice{padding-bottom:8.5rem}
+  .cookie-notice-inner{gap:var(--space-4);padding:var(--space-2) 16px}
+  .cookie-notice p{font-size:13px;line-height:1.35}
+  .cookie-notice button{padding:0 var(--space-4);font-size:14px}
+  .cookie-notice .cn-long{display:none}
+  .cookie-notice .cn-short{display:inline}
 }
 
 /* privacy statement */
@@ -44,17 +56,25 @@ body.has-cookie-notice{padding-bottom:5.5rem}
 .legal li{margin:0 0 var(--space-2)}
 .legal li:last-child{margin-bottom:0}
 
-/* Products dropdown: used in the home page header and on the product pages (assets/menu.js adds aria-expanded and tap-to-open) */
+/* Products dropdown: used in the home page header and on the product pages (assets/menu.js adds aria-expanded and tap-to-toggle).
+   Hover and keyboard focus open it only on devices that can hover; on touch screens a tap toggles the .open class,
+   so a sticky :hover or focus can never keep it stuck open. */
 .nav-dd{position:relative}
 .nav-dd-link{display:flex;align-items:center;gap:6px}
 .nav-dd-menu{display:none;position:absolute;top:100%;right:-12px;padding-top:12px;z-index:30}
-.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu,.nav-dd.open .nav-dd-menu{display:block}
-.nav-dd-panel{display:flex;flex-direction:column;min-width:240px;padding:var(--space-2);background:rgba(7,18,30,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(220,232,236,.14);border-radius:var(--radius-md);box-shadow:var(--shadow-lg)}
-.nav-dd-panel a{display:flex;align-items:baseline;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);color:var(--color-neutral-100);text-decoration:none;white-space:nowrap;font-size:17px}
+.nav-dd.open .nav-dd-menu{display:block}
+@media (hover:hover){.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:block}}
+.nav-dd-panel{display:flex;flex-direction:column;min-width:200px;padding:var(--space-2);background:rgba(7,18,30,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(220,232,236,.14);border-radius:var(--radius-md);box-shadow:var(--shadow-lg)}
+.nav-dd-panel a{display:flex;align-items:center;gap:var(--space-3);min-height:44px;padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--color-neutral-100);text-decoration:none;white-space:nowrap;font-size:17px}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible{background:rgba(124,196,226,.12);color:var(--color-accent-200)}
 .nav-dd-panel a[aria-current="page"]{color:var(--color-accent-200)}
 .nav-dd-panel .n{font-size:13px;font-weight:500}
-@media (max-width:520px){.nav-dd-menu{right:auto;left:-12px}}
+
+/* Tap targets: every link and button in the header, footer and calls to action is at least 44px tall.
+   The hit area grows sideways with padding that a negative margin cancels, so the layout does not move. */
+.hero-brand,.pp-brand,.nav-dd-link,header nav[aria-label="Primary"]>a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;margin:0 -8px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.btn{min-height:44px;padding-inline:20px;font-size:15px}
 
 
 /* Home product cards (instrument heroes). Hover kept out of the inline <style> block so the CSP hash is unchanged. */

@@ -13,8 +13,7 @@
 <link rel="stylesheet" href="_ds/nocturne-091c3e8f-da90-42c3-a461-910156f088cf/styles.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/product.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/boot.js"></script>
 </head>
 <body class="pp">
@@ -43,9 +42,9 @@
   <h2 style="margin:var(--space-4) 0 0;max-width:16em;font-family:var(--font-heading);font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.025em;font-weight:500;text-wrap:balance">Scattered data in, one map out.</h2>
   <p style="margin:var(--space-4) 0 0;max-width:34em;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--color-neutral-300);text-wrap:pretty">Savant reads configs, packet captures and scans, merges what they describe and lays it out by zone.</p>
 
-  <div data-reveal="1" class="pp-diagram" style="margin-top:clamp(36px,5vh,56px);background:linear-gradient(160deg, var(--color-surface), var(--color-bg));border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow-x:auto">
-    <div style="min-width:720px;padding:clamp(20px,3vw,40px)">
-<svg viewBox="0 0 1000 420" width="100%" role="img" aria-label="Savant merges configs, packet captures and scans into one network map grouped by zone." style="display:block;font-family:var(--font-body);overflow:visible">
+  <div data-reveal="1" class="pp-diagram" style="margin-top:clamp(36px,5vh,56px);background:linear-gradient(160deg, var(--color-surface), var(--color-bg));border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)">
+    <div class="pp-diagram-inner">
+<svg class="pp-dg-wide" viewBox="0 0 1000 420" width="100%" role="img" aria-label="Savant merges configs, packet captures and scans into one network map grouped by zone." style="font-family:var(--font-body);overflow:visible">
   <g>
     <rect x="30" y="90" width="200" height="56" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="50" y="114" font-size="15" style="fill:var(--color-neutral-100)">Configs</text><text x="50" y="134" font-size="13" style="fill:var(--color-neutral-400)">router.cfg, fw.conf</text>
     <rect x="30" y="182" width="200" height="56" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="50" y="206" font-size="15" style="fill:var(--color-neutral-100)">Packet captures</text><text x="50" y="226" font-size="13" style="fill:var(--color-neutral-400)">core.pcapng</text>
@@ -93,6 +92,45 @@
     <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.6;0.64;0.94;1"></animate><circle cx="680" cy="355" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="680" y="381" style="fill:var(--color-neutral-300)">vlan-20</text></g>
     <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.64;0.68;0.94;1"></animate><circle cx="790" cy="355" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="790" y="381" style="fill:var(--color-neutral-300)">vlan-30</text></g>
     <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.68;0.72;0.94;1"></animate><circle cx="900" cy="355" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="900" y="381" style="fill:var(--color-neutral-300)">print-01</text></g>
+  </g>
+</svg>
+<svg class="pp-dg-narrow" viewBox="0 0 300 660" width="100%" role="img" aria-label="Savant merges configs, packet captures and scans into one network map grouped by zone." style="font-family:var(--font-body);overflow:hidden">
+  <g>
+    <rect x="8" y="8" width="176" height="48" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="22" y="29" font-size="15" style="fill:var(--color-neutral-100)">Configs</text><text x="22" y="47" font-size="13" style="fill:var(--color-neutral-400)">router.cfg, fw.conf</text>
+    <rect x="8" y="66" width="176" height="48" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="22" y="87" font-size="15" style="fill:var(--color-neutral-100)">Packet captures</text><text x="22" y="105" font-size="13" style="fill:var(--color-neutral-400)">core.pcapng</text>
+    <rect x="8" y="124" width="176" height="48" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="22" y="145" font-size="15" style="fill:var(--color-neutral-100)">Scans</text><text x="22" y="163" font-size="13" style="fill:var(--color-neutral-400)">nmap.xml</text>
+  </g>
+  <g fill="none" style="stroke:var(--color-neutral-800)" stroke-width="1.5"><path d="M184 32 C212 32 212 90 232 90"></path><path d="M184 90 H232"></path><path d="M184 148 C212 148 212 90 232 90"></path></g>
+  <circle r="5" fill="#aed474"><animateMotion dur="10s" repeatCount="indefinite" path="M184 32 C212 32 212 90 232 90" keyPoints="0;1;1" keyTimes="0;0.16;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.16;0.17;1"></animate></circle>
+  <circle r="5" fill="#aed474"><animateMotion dur="10s" repeatCount="indefinite" path="M184 90 H232" keyPoints="0;1;1" keyTimes="0;0.16;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.16;0.17;1"></animate></circle>
+  <circle r="5" fill="#aed474"><animateMotion dur="10s" repeatCount="indefinite" path="M184 148 C212 148 212 90 232 90" keyPoints="0;1;1" keyTimes="0;0.16;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.16;0.17;1"></animate></circle>
+  <circle cx="250" cy="90" r="18" style="fill:var(--color-surface)" stroke="#aed474" stroke-opacity="0.7"><animate attributeName="r" dur="10s" repeatCount="indefinite" values="18;18;23;18;18" keyTimes="0;0.16;0.19;0.23;1"></animate></circle>
+  <path d="M250 108 V196 H24 V224" fill="none" style="stroke:var(--color-neutral-700)" stroke-width="1.5"></path>
+  <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.32;0.36;0.94;1"></animate><rect x="56" y="298" width="236" height="80" rx="8" fill="#aed474" fill-opacity="0.05" stroke="#aed474" stroke-opacity="0.3" stroke-dasharray="4 4"></rect><text x="282" y="325" text-anchor="end" font-size="13" style="fill:var(--color-neutral-400)">DMZ</text></g>
+  <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.46;0.5;0.94;1"></animate><rect x="82" y="434" width="210" height="80" rx="8" fill="#aed474" fill-opacity="0.05" stroke="#aed474" stroke-opacity="0.3" stroke-dasharray="4 4"></rect><text x="282" y="461" text-anchor="end" font-size="13" style="fill:var(--color-neutral-400)">Servers</text></g>
+  <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.56;0.6;0.94;1"></animate><rect x="82" y="528" width="210" height="116" rx="8" fill="#aed474" fill-opacity="0.05" stroke="#aed474" stroke-opacity="0.3" stroke-dasharray="4 4"></rect><text x="282" y="555" text-anchor="end" font-size="13" style="fill:var(--color-neutral-400)">Users</text></g>
+  <g fill="none" style="stroke:var(--color-neutral-500)" stroke-width="1.5" stroke-dasharray="1" stroke-dashoffset="1">
+    <path d="M24 246 V272 H38" pathLength="1"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.26;0.3;0.94;1"></animate></path>
+    <path d="M48 282 V320 H62" pathLength="1"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.33;0.37;0.94;1"></animate></path>
+    <path d="M48 282 V356 H62" pathLength="1"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.37;0.41;0.94;1"></animate></path>
+    <path d="M48 282 V408 H62" pathLength="1"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.41;0.45;0.94;1"></animate></path>
+    <path d="M72 420 V456 H86" pathLength="1"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.47;0.51;0.94;1"></animate></path>
+    <path d="M72 420 V492 H86" pathLength="1"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.51;0.55;0.94;1"></animate></path>
+    <path d="M72 420 V550 H86" pathLength="1"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.57;0.61;0.94;1"></animate></path>
+    <path d="M72 420 V586 H86" pathLength="1"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.61;0.65;0.94;1"></animate></path>
+    <path d="M72 420 V622 H86" pathLength="1"><animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.65;0.69;0.94;1"></animate></path>
+  </g>
+  <g font-size="14">
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.22;0.26;0.94;1"></animate><circle cx="24" cy="236" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="42" y="241" style="fill:var(--color-neutral-300)">Internet</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.29;0.33;0.94;1"></animate><circle cx="48" cy="272" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="66" y="277" style="fill:var(--color-neutral-300)">fw-01</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.36;0.4;0.94;1"></animate><circle cx="72" cy="320" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="90" y="325" style="fill:var(--color-neutral-300)">web-01</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.4;0.44;0.94;1"></animate><circle cx="72" cy="356" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="90" y="361" style="fill:var(--color-neutral-300)">mail-01</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.44;0.48;0.94;1"></animate><circle cx="72" cy="408" r="12" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="92" y="413" style="fill:var(--color-neutral-300)">core-sw</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.5;0.54;0.94;1"></animate><circle cx="96" cy="456" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="114" y="461" style="fill:var(--color-neutral-300)">db-01</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.54;0.58;0.94;1"></animate><circle cx="96" cy="492" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="114" y="497" style="fill:var(--color-neutral-300)">app-01</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.6;0.64;0.94;1"></animate><circle cx="96" cy="550" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="114" y="555" style="fill:var(--color-neutral-300)">vlan-20</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.64;0.68;0.94;1"></animate><circle cx="96" cy="586" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="114" y="591" style="fill:var(--color-neutral-300)">vlan-30</text></g>
+    <g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.68;0.72;0.94;1"></animate><circle cx="96" cy="622" r="10" style="fill:var(--color-bg)" stroke="#aed474" stroke-width="2"></circle><text x="114" y="627" style="fill:var(--color-neutral-300)">print-01</text></g>
   </g>
 </svg>
     </div>

@@ -13,8 +13,7 @@
 <link rel="stylesheet" href="_ds/nocturne-091c3e8f-da90-42c3-a461-910156f088cf/styles.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/product.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/boot.js"></script>
 </head>
 <body class="pp">
@@ -43,9 +42,9 @@
   <h2 style="margin:var(--space-4) 0 0;max-width:16em;font-family:var(--font-heading);font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.025em;font-weight:500;text-wrap:balance">Public feeds in, priorities out.</h2>
   <p style="margin:var(--space-4) 0 0;max-width:34em;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--color-neutral-300);text-wrap:pretty">CyberData joins exploit and advisory feeds into one 0–100 score per CVE, with the source for every point.</p>
 
-  <div data-reveal="1" class="pp-diagram" style="margin-top:clamp(36px,5vh,56px);background:linear-gradient(160deg, var(--color-surface), var(--color-bg));border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow-x:auto">
-    <div style="min-width:720px;padding:clamp(20px,3vw,40px)">
-<svg viewBox="0 0 1000 380" width="100%" role="img" aria-label="Public vulnerability feeds are joined into a priority score and delivered by REST to your SIEM." style="display:block;font-family:var(--font-body);overflow:visible">
+  <div data-reveal="1" class="pp-diagram" style="margin-top:clamp(36px,5vh,56px);background:linear-gradient(160deg, var(--color-surface), var(--color-bg));border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)">
+    <div class="pp-diagram-inner">
+<svg class="pp-dg-wide" viewBox="0 0 1000 380" width="100%" role="img" aria-label="Public vulnerability feeds are joined into a priority score and delivered by REST to your SIEM." style="font-family:var(--font-body);overflow:visible">
   <g font-size="15" style="fill:var(--color-neutral-200)">
     <rect x="30" y="50" width="200" height="40" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="50" y="75">CISA KEV</text>
     <rect x="30" y="115" width="200" height="40" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="50" y="140">EPSS</text>
@@ -83,6 +82,43 @@
     <text x="758" y="234" opacity="0">"in_kev": true,<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.94;1"></animate></text>
     <text x="758" y="260" opacity="0">"reasons": [ … ]<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.78;0.8;0.94;1"></animate></text>
     <text x="742" y="286" opacity="0">}<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.82;0.84;0.94;1"></animate></text>
+  </g>
+</svg>
+<svg class="pp-dg-narrow" viewBox="0 0 300 716" width="100%" role="img" aria-label="Public vulnerability feeds are joined into a priority score and delivered by REST to your SIEM." style="font-family:var(--font-body);overflow:hidden">
+  <g font-size="15" style="fill:var(--color-neutral-200)">
+    <rect x="48" y="12" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="33">CISA KEV</text>
+    <rect x="48" y="52" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="73">EPSS</text>
+    <rect x="48" y="92" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="113">OSV</text>
+    <rect x="48" y="132" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="153">GitHub advisories</text>
+    <rect x="48" y="172" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="193">Exploit-DB</text>
+  </g>
+  <g fill="none" style="stroke:var(--color-neutral-800)" stroke-width="1.5"><path d="M48 28 H22"></path><path d="M48 68 H22"></path><path d="M48 108 H22"></path><path d="M48 148 H22"></path><path d="M48 188 H22"></path><path d="M22 28 V240"></path><path d="M150 440 V484"></path></g>
+  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 28 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.001;0.201;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.01;0.2;0.21;1"></animate></circle>
+  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 68 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.04;0.240;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.05;0.24;0.25;1"></animate></circle>
+  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 108 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.08;0.280;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.08;0.09;0.28;0.29;1"></animate></circle>
+  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 148 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.12;0.320;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.12;0.13;0.32;0.33;1"></animate></circle>
+  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 188 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.16;0.360;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.16;0.17;0.36;0.37;1"></animate></circle>
+  <rect x="8" y="240" width="284" height="200" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-700)"></rect>
+  <text x="24" y="268" font-size="14" style="fill:var(--color-neutral-400)">CyberData score</text>
+  <g opacity="0"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.37;0.41;0.94;1"></animate>
+    <text x="24" y="330" font-size="56" font-weight="500" style="fill:var(--color-neutral-100)">100</text>
+    <rect x="140" y="290" width="42" height="22" rx="4" fill="#ecc57a" fill-opacity="0.2"></rect><text x="161" y="306" text-anchor="middle" font-size="13" fill="#ecc57a">P0</text>
+    <text x="24" y="358" font-size="14" style="fill:var(--color-neutral-300)">CVE-2021-44228</text>
+    <rect x="24" y="374" width="94" height="10" rx="2" fill="#ecc57a"></rect><rect x="121" y="374" width="46" height="10" rx="2" fill="#ecc57a" fill-opacity="0.65"></rect><rect x="170" y="374" width="27" height="10" rx="2" fill="#ecc57a" fill-opacity="0.4"></rect><rect x="200" y="374" width="8" height="10" rx="2" style="fill:var(--color-neutral-600)"></rect><rect x="211" y="374" width="3" height="10" rx="1" style="fill:var(--color-neutral-700)"></rect>
+    <text x="24" y="414" font-size="13" style="fill:var(--color-neutral-400)">5 reasons, each with a source</text>
+  </g>
+  <text x="164" y="466" font-size="13" style="fill:var(--color-neutral-400)">REST</text>
+  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M150 440 V484" keyPoints="0;0;1;1" keyTimes="0;0.44;0.56;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.56;0.57;1"></animate></circle>
+  <rect x="8" y="484" width="284" height="216" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect>
+  <text x="24" y="512" font-size="14" style="fill:var(--color-neutral-400)">Your SIEM</text>
+  <g font-size="13" font-family="JetBrains Mono, ui-monospace, monospace" style="fill:var(--color-neutral-200)">
+    <text x="24" y="544" opacity="0">{<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.58;0.6;0.94;1"></animate></text>
+    <text x="40" y="568" opacity="0">"cve": "CVE-2021-44228",<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.62;0.64;0.94;1"></animate></text>
+    <text x="40" y="592" opacity="0">"score": 100,<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.66;0.68;0.94;1"></animate></text>
+    <text x="40" y="616" opacity="0">"tier": "P0",<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.7;0.72;0.94;1"></animate></text>
+    <text x="40" y="640" opacity="0">"in_kev": true,<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.94;1"></animate></text>
+    <text x="40" y="664" opacity="0">"reasons": [ … ]<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.78;0.8;0.94;1"></animate></text>
+    <text x="24" y="688" opacity="0">}<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.82;0.84;0.94;1"></animate></text>
   </g>
 </svg>
     </div>

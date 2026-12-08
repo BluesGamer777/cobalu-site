@@ -13,14 +13,13 @@
 <link rel="stylesheet" href="_ds/nocturne-091c3e8f-da90-42c3-a461-910156f088cf/styles.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/boot.js"></script>
 </head>
 <body class="home">
 <div style="font-family:var(--font-body);color:var(--color-text);background:var(--color-bg);font-variant-numeric:tabular-nums">
 
-<section data-screen-label="01 Hero" style="position:relative;min-height:max(100svh,780px);overflow:hidden;display:flex;flex-direction:column;touch-action:pan-y;background:var(--color-neutral-900);color:var(--color-neutral-100)">
+<section class="home-hero" data-screen-label="01 Hero" style="position:relative;overflow:hidden;display:flex;flex-direction:column;touch-action:pan-y;background:var(--color-neutral-900);color:var(--color-neutral-100)">
   <canvas id="scene" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 
   <header style="position:relative;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;padding:var(--space-6) clamp(20px,5vw,72px) 0">
@@ -37,7 +36,7 @@
   </div>
 
   <div style="flex:1"></div>
-  <a class="explore" href="#products" aria-label="Scroll to products">Explore<svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a>
+  <a class="explore" href="#products" aria-label="Explore products">Explore<svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a>
 </section>
 <div aria-hidden="true" style="height:clamp(80px,12vh,140px);background:linear-gradient(to bottom, rgb(7,18,30), var(--color-bg))"></div>
 

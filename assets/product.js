@@ -4,8 +4,18 @@
   "use strict";
   var d = document;
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // reduced motion: hold the how-it-works diagrams on their first frame
-  if (calm) d.querySelectorAll(".pp-diagram svg").forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+  // reduced motion: freeze the how-it-works diagrams on a late, populated frame (85% through the longest loop),
+  // not frame 0, where elements that fade in would still be invisible
+  if (calm) d.querySelectorAll(".pp-diagram svg").forEach(function (s) {
+    if (!s.pauseAnimations) return;
+    var longest = 0;
+    s.querySelectorAll("animate,animateMotion,animateTransform").forEach(function (a) {
+      var m = /^\s*([\d.]+)\s*(ms|s)?\s*$/.exec(a.getAttribute("dur") || "");
+      if (m) longest = Math.max(longest, parseFloat(m[1]) * (m[2] === "ms" ? 0.001 : 1));
+    });
+    s.pauseAnimations();
+    if (longest && s.setCurrentTime) s.setCurrentTime(longest * 0.85);
+  });
   if (!("IntersectionObserver" in window) || calm) return;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
