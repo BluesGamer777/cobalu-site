@@ -1,0 +1,16 @@
+/* Cobalu page accents. Every page and card sets three variables through one class, and the hero, eyebrow number,
+   icons, card arrow and Next card read them:
+     --tone         the accent (numbers, icons, highlights; all above 7:1 contrast on the page ground #161826)
+     --tone-ground  the hero edge and card ground
+     --tone-glow    the hero and card centre
+   Products: Renegade, Sojourner, Savant. Services: CyberData API, Security consulting, Private AI.
+   Blurple (--color-accent) stays the site-wide action colour for links, buttons and focus rings.
+   The canvas instruments take the same accent as a literal hex in their accent="" attribute (canvas cannot read CSS
+   variables), and so do the SMIL diagrams' fill attributes, so change those together with the values here. */
+.tone-renegade{--tone:#ff8a70;--tone-ground:#2a1414;--tone-glow:#3f1f1b}
+.tone-sojourner{--tone:#86dcc6;--tone-ground:#0e2523;--tone-glow:#173a36}
+.tone-savant{--tone:#aed474;--tone-ground:#16230f;--tone-glow:#24361a}
+.tone-api{--tone:#ecc57a;--tone-ground:#272012;--tone-glow:#3b301a}
+.tone-consulting{--tone:#7db4f2;--tone-ground:#131d28;--tone-glow:#1b2a3b}
+.tone-private-ai{--tone:#e59bc8;--tone-ground:#28131f;--tone-glow:#3b1b2f}
+.tone{color:var(--tone)}

@@ -347,6 +347,132 @@
         else { const k = 1 - Math.min(1, Math.abs(v) * 3.5); this.g(bit(q.id, 1, Math.floor(t * 0.3)), px, py, ink, 0.07 + 0.68 * k * k, 9 + 2 * k, false); }
       }
     }
+
+    // CONSULTING S: scope gate. Faint digits form a loose network; a sky boundary marks the approved scope, and a sweep
+    // crosses only inside it, lighting findings that settle into small logged marks. Everything outside stays dim and
+    // untouched. The pointer moves the sweep; a click redraws the boundary. Complete at t = 0 (boundary drawn, some
+    // findings already logged), so the reduced-motion still frame reads on its own.
+    _scope(st) {
+      const { W, H } = this, cx = W / 2, cy = H / 2, K = 9, s = st.seed;
+      const rx = W * (W < 600 ? 0.38 : 0.3), ry = H * (H > W ? 0.22 : 0.3);
+      st.poly = Array.from({ length: K }, (_, k) => { const a = (k + 0.3 * (hash(k, s, 81) - 0.5)) / K * TAU, j = 0.82 + 0.26 * hash(k, s, 82); return [cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j]; });
+      const xs = st.poly.map(p => p[0]), ys = st.poly.map(p => p[1]);
+      st.bx0 = Math.min(...xs); st.bx1 = Math.max(...xs); st.by0 = Math.min(...ys); st.by1 = Math.max(...ys);
+      const inside = (x, y) => { let c = false; for (let i = 0, j = K - 1; i < K; j = i++) { const [xi, yi] = st.poly[i], [xj, yj] = st.poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+      st.inside = inside;
+      const sx0 = st.bx0 + (st.bx1 - st.bx0) * st.ph0;
+      for (const n of st.nodes) { n.in = inside(n.x, n.y); n.find = n.in && hash(n.id, s, 74) > 0.55; n.lit = -99; n.log = n.find && st.fresh && n.x < sx0; }
+      st.fresh = false;
+      let L = 0; st.seg = st.poly.map((p, k) => { const q = st.poly[(k + 1) % K], d = Math.hypot(q[0] - p[0], q[1] - p[1]); L += d; return d; }); st.per = L;
+    }
+    consulting_s(t, dt) {
+      const { W, H, st, acc, ink } = this, S = Math.min(W, H);
+      if (!st.nodes) {
+        const step = clamp(S * 0.13, 44, 92), cols = Math.ceil(W / step) + 1, rows = Math.ceil(H / step) + 1, nodes = [];
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { if (hash(i, j, 71) < 0.3) continue; nodes.push({ x: (i - 0.35 + 0.7 * hash(i, j, 72)) * step, y: (j - 0.35 + 0.7 * hash(i, j, 73)) * step, id: nodes.length }); }
+        const edges = [], seen = new Set();
+        nodes.forEach((a, ia) => {
+          const near = nodes.map((b, ib) => [ib, Math.hypot(a.x - b.x, a.y - b.y)]).filter(q => q[0] !== ia).sort((p, q) => p[1] - q[1]).slice(0, 2);
+          for (const [ib] of near) { const key = Math.min(ia, ib) + ':' + Math.max(ia, ib); if (!seen.has(key)) { seen.add(key); edges.push([ia, ib]); } }
+        });
+        st.nodes = nodes; st.edges = edges; st.seed = 1; st.bt = -99; st.ph0 = 0.55; st.fresh = true; this._scope(st);
+      }
+      for (const c of this.clicks) if (!c.used) { c.used = true; st.seed++; st.bt = t; st.ph0 = 0; this._scope(st); }
+      const { nodes, edges, poly, inside } = st, bw = st.bx1 - st.bx0;
+      const draw = st.bt < -9 ? 1 : clamp((t - st.bt) / 1.4, 0, 1);
+      // the sweep: drifts across the scope on its own, or follows the pointer
+      const auto = st.bx0 + bw * ((st.ph0 + t * 0.09) % 1);
+      const sx = this.m.on ? clamp(this.sm.x, st.bx0, st.bx1) : auto;
+      // network edges and nodes
+      for (const [a, b] of edges) {
+        const A = nodes[a], B = nodes[b], d = Math.hypot(B.x - A.x, B.y - A.y), n = Math.max(1, Math.floor(d / 13)), on = A.in && B.in;
+        for (let k = 1; k < n; k++) { const u = k / n; this.g(bit(a, b, k), A.x + (B.x - A.x) * u, A.y + (B.y - A.y) * u, ink, on ? 0.2 : 0.08, 11, false); }
+      }
+      for (const n of nodes) if (!n.find) this.g(bit(n.id, 3, 7), n.x, n.y, ink, n.in ? 0.5 : 0.16, 15, false);
+      // the boundary: written out in sky digits around the approved area (drawn in over 1.4 s after a click)
+      let left = st.per * draw, k2 = 0;
+      for (let i = 0; i < poly.length && left > 0; i++) {
+        const p = poly[i], q = poly[(i + 1) % poly.length], d = st.seg[i], m = Math.max(1, Math.floor(d / 10));
+        for (let k = 0; k < m; k++) { if (left - k * d / m <= 0) break; const u = k / m; this.g(bit(k2++, st.seed, 5), p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, acc, 0.78, 12, false); }
+        left -= d;
+      }
+      // the sweep runs only inside the boundary
+      if (draw >= 1) for (let c = 0; c < 7; c++) {
+        const x = sx - c * 7, al = 0.8 * Math.exp(-c * 0.45);
+        for (let y = st.by0; y <= st.by1; y += 14) if (inside(x, y)) this.g(bit(c, Math.round(y), Math.floor(t * 6)), x, y, acc, al, 12, c === 0);
+      }
+      // findings: lit by the sweep, then logged as a small bracketed mark
+      let logged = 0;
+      for (const n of nodes) {
+        if (!n.find) continue;
+        if (draw >= 1 && Math.abs(sx - n.x) < 7) { if (t - n.lit > 1) n.lit = t; n.log = true; }
+        const b = Math.exp(-(t - n.lit) * 1.6);
+        if (n.log) { logged++; this.g('[', n.x - 11, n.y, acc, 0.75, 16, false); this.g('1', n.x, n.y, acc, 0.95, 15, true); this.g(']', n.x + 11, n.y, acc, 0.75, 16, false); }
+        else this.g(bit(n.id, 3, 7), n.x, n.y, ink, 0.5, 15, false);
+        if (b > 0.05) for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, r = 12 + 22 * (1 - b); this.g('·', n.x + Math.cos(a) * r, n.y + Math.sin(a) * r, acc, b, 14, false); }
+      }
+      if (draw >= 1) { const top = st.poly.reduce((a, p) => (p[1] < a[1] ? p : a)); this.label('approved scope · ' + logged + ' logged', clamp(top[0] - 60, 12, W - 190), top[1] - 16, acc, 0.7, 12, 'left'); }
+    }
+
+    // PRIVATE AI P: closed office. Digits draw an office outline with a small machine at its centre and stacks of
+    // documents; orchid pulses run between the documents and the machine and never leave the outline, while faint
+    // pulses from outside fade before they reach it. The pointer tilts the scene; a click sends a fresh round of pulses.
+    // Pulses are placed by phase, not spawned, so the frame at t = 0 is already complete.
+    privateai_p(t, dt) {
+      const { W, H, st, acc, ink } = this, D = 6, tall = H > W * 1.2, f = Math.min(W * (tall ? 1.6 : 1.5), H * 1.35), cx = W / 2, cy = H * 0.5;
+      const OX = 1.7, OZ = 1.05, WH = 0.34;
+      if (!st.docs) {
+        st.docs = [[-1.12, -0.55], [1.12, -0.55], [-1.12, 0.58], [1.12, 0.58]].map(([x, z], i) => ({ x, z, n: 3 + (i % 2), ph: hash(i, 1, 91) }));
+        st.out = Array.from({ length: 9 }, (_, i) => ({ a: i / 9 * TAU + hash(i, 2, 91) * 0.5, ph: hash(i, 3, 91), r0: 3 + hash(i, 4, 91) * 0.6 }));
+        st.rounds = [];
+      }
+      for (const c of this.clicks) if (!c.used) { c.used = true; st.rounds.push(t); }
+      st.rounds = st.rounds.filter(r => t - r < 3);
+      const yaw = -0.18 + (this.sm.x / W - 0.5) * 0.36, pitch = (tall ? 0.95 : 0.66) + (this.sm.y / H - 0.5) * 0.2;
+      const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const P = (x, y, z) => { const x1 = x * cyw - z * syw, z1 = x * syw + z * cyw, y2 = y * cp + z1 * sp, z2 = -y * sp + z1 * cp + D; return [cx + x1 * f / z2, cy - y2 * f / z2, z2]; };
+      const fog = (z) => clamp(1.25 - (z - (D - 2)) / 4 * 0.6, 0.4, 1);
+      const sz = (z, k) => clamp(k * f / z, 7, 16);
+      const stp = Math.max(0.055, 9 * D / f);
+      const dot = (ch, x, y, z, c, a, k, b) => { const p = P(x, y, z); this.g(ch, p[0], p[1], c, a * fog(p[2]), sz(p[2], k || 0.055), b); };
+      const line = (A, B, c, a, seed, k) => { const L = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), n = Math.max(1, Math.round(L / stp)); for (let i = 0; i <= n; i++) { const u = i / n; dot(bit(i, seed, 3), A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, A[2] + (B[2] - A[2]) * u, c, a, k); } };
+      // faint floor of digits, inside and out
+      for (let x = -3.2; x <= 3.21; x += 0.32) for (let z = -2.2; z <= 2.21; z += 0.32) { const inn = Math.abs(x) < OX && Math.abs(z) < OZ; dot(bit(Math.round(x * 10), Math.round(z * 10), 9), x, 0, z, ink, inn ? 0.1 : 0.06, 0.045); }
+      // pulses from outside: they head for the office and fade out before the wall
+      for (const o of st.out) {
+        const u = (t * 0.16 + o.ph) % 1, ca = Math.cos(o.a), sa = Math.sin(o.a), wallR = Math.min(OX / Math.abs(ca || 1e-6), OZ / Math.abs(sa || 1e-6));
+        const r = o.r0 + (wallR + 0.25 - o.r0) * u, al = 0.5 * Math.pow(1 - u, 1.6);
+        for (let k = 0; k < 4; k++) { const rr = r + k * 0.08; dot(bit(k, Math.floor(t * 5), 4), ca * rr, 0.02, sa * rr, ink, al * (1 - k * 0.22), 0.05); }
+      }
+      // the office: floor outline, wall tops, corner posts and one partition
+      const C = [[-OX, -OZ], [OX, -OZ], [OX, OZ], [-OX, OZ]];
+      C.forEach(([x, z], i) => { const [x2, z2] = C[(i + 1) % 4]; line([x, 0, z], [x2, 0, z2], ink, 0.5, i, 0.05); line([x, WH, z], [x2, WH, z2], ink, 0.3, i + 4, 0.045); line([x, 0, z], [x, WH, z], ink, 0.35, i + 8, 0.045); });
+      line([0.62, 0, 0.2], [0.62, 0, OZ], ink, 0.35, 13, 0.045); line([0.62, WH, 0.2], [0.62, WH, OZ], ink, 0.22, 14, 0.04);
+      // document stacks
+      for (const d of st.docs) for (let s = 0; s < d.n; s++) {
+        const y = 0.03 + s * 0.05, w = 0.17, h = 0.12;
+        line([d.x - w, y, d.z - h], [d.x + w, y, d.z - h], ink, 0.45, s, 0.04); line([d.x - w, y, d.z + h], [d.x + w, y, d.z + h], ink, 0.45, s + 1, 0.04);
+        line([d.x - w, y, d.z - h], [d.x - w, y, d.z + h], ink, 0.45, s + 2, 0.04); line([d.x + w, y, d.z - h], [d.x + w, y, d.z + h], ink, 0.45, s + 3, 0.04);
+      }
+      // the machine at the centre
+      const mw = 0.2, mh = 0.42, md = 0.16, cs = [];
+      for (const x of [-mw, mw]) for (const y of [0, mh]) for (const z of [-md, md]) cs.push([x, y, z]);
+      [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b], k) => line(cs[a], cs[b], ink, 0.55, k + 20, 0.045));
+      for (let i = 0; i < 4; i++) dot('1', -0.1 + i * 0.065, 0.32, md + 0.01, acc, 0.45 + 0.5 * (Math.floor(t * 3 + i * 1.7) % 2), 0.05, true);
+      // pulses between the documents and the machine: always inside the outline
+      const pulse = (d, u, toMachine, a) => {
+        for (let k = 0; k < 6; k++) {
+          const uu = toMachine ? u - k * 0.035 : u + k * 0.035; if (uu < 0 || uu > 1) continue;
+          const x = d.x + (0 - d.x) * uu, z = d.z + (0 - d.z) * uu;
+          dot(k ? bit(k, Math.floor(t * 6), 8) : '1', x, 0.06, z, acc, a * (1 - k * 0.15), 0.06, k === 0);
+        }
+      };
+      st.docs.forEach((d, i) => {
+        pulse(d, (t * 0.3 + d.ph) % 1, true, 0.9);
+        pulse(d, 1 - ((t * 0.3 + d.ph + 0.5) % 1), false, 0.6);
+        for (const r of st.rounds) { const u = (t - r) * 0.55; if (u <= 1) pulse(d, u, true, 1); }
+      });
+    }
   }
   customElements.define('cobalu-instrument', Instrument);
 })();

@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cobalu — Security tools where AI advises and people decide</title>
-<meta name="description" content="Cobalu builds AI-assisted security tools: gated penetration testing (Renegade), exposure scanning (Sojourner), vulnerability intelligence (CyberData API) and packet capture analysis (Savant).">
+<meta name="description" content="Cobalu builds AI-assisted security tools: gated penetration testing (Renegade), exposure scanning (Sojourner) and network maps (Savant). Services: the CyberData API, security consulting and private AI.">
 <meta property="og:title" content="Cobalu — Security tools where AI advises and people decide">
-<meta property="og:description" content="Cobalu builds AI-assisted security tools: gated penetration testing (Renegade), exposure scanning (Sojourner), vulnerability intelligence (CyberData API) and packet capture analysis (Savant).">
+<meta property="og:description" content="Cobalu builds AI-assisted security tools: gated penetration testing (Renegade), exposure scanning (Sojourner) and network maps (Savant). Services: the CyberData API, security consulting and private AI.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#07121e">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="_ds/nocturne-091c3e8f-da90-42c3-a461-910156f088cf/styles.css">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/home.css">
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="assets/boot.js"></script>
+<meta name="theme-color" content="#161826">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/_ds/nocturne-091c3e8f-da90-42c3-a461-910156f088cf/styles.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tone.css">
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/boot.js"></script>
 </head>
 <body class="home">
 <div style="font-family:var(--font-body);color:var(--color-text);background:var(--color-bg);font-variant-numeric:tabular-nums">
@@ -23,9 +24,9 @@
   <canvas id="scene" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 
   <header style="position:relative;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;padding:var(--space-6) clamp(20px,5vw,72px) 0">
-    <a class="hero-brand" href="#">Cobalu</a>
+    <a class="hero-brand" href="/">Cobalu</a>
     <nav aria-label="Primary" style="display:flex;align-items:baseline;gap:var(--space-6);font-size:17px">
-      <div class="nav-dd"><a class="nav-dd-link" href="#products" aria-haspopup="true" aria-expanded="false">Products<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="renegade.html"><span class="n" style="color:#ff8a70">01</span>Renegade</a><a href="sojourner.html"><span class="n" style="color:#86dcc6">02</span>Sojourner</a><a href="api.html"><span class="n" style="color:#ecc57a">03</span>CyberData API</a><a href="savant.html"><span class="n" style="color:#aed474">04</span>Savant</a></div></div></div>
+      <div class="nav-dd"><a class="nav-dd-link" href="#products" aria-haspopup="true" aria-expanded="false">Products<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="/renegade"><span class="n tone-renegade">01</span>Renegade</a><a href="/sojourner"><span class="n tone-sojourner">02</span>Sojourner</a><a href="/savant"><span class="n tone-savant">03</span>Savant</a></div></div></div><div class="nav-dd"><a class="nav-dd-link" href="/services" aria-haspopup="true" aria-expanded="false">Services<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="/services"><span class="n">→</span>All services</a><a href="/services/api"><span class="n tone-api">01</span>CyberData API</a><a href="/services/consulting"><span class="n tone-consulting">02</span>Security consulting</a><a href="/services/private-ai"><span class="n tone-private-ai">03</span>Private AI</a></div></div></div>
       <a class="hl" href="#contact">Contact</a>
     </nav>
   </header>
@@ -38,66 +39,100 @@
   <div style="flex:1"></div>
   <a class="explore" href="#products" aria-label="Explore products">Explore<svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a>
 </section>
-<div aria-hidden="true" style="height:clamp(80px,12vh,140px);background:linear-gradient(to bottom, rgb(7,18,30), var(--color-bg))"></div>
+<div aria-hidden="true" style="height:clamp(80px,12vh,140px);background:linear-gradient(to bottom, var(--color-hero-sea), var(--color-bg))"></div>
 
-<section id="products" data-screen-label="02 Products" style="padding:clamp(40px,6vh,80px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto">
-  <h2 style="margin:0;font-family:var(--font-heading);font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-0.03em;font-weight:500">Four tools, one standard.</h2>
-  <p style="margin:var(--space-4) 0 0;max-width:34em;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:var(--color-neutral-400);text-wrap:pretty">For the security teams who run the tests, and the leaders who answer for the results.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--space-4);margin:clamp(40px,6vh,72px) 0 0">
-    <a class="inst-card" data-reveal="1" href="renegade.html" style="position:relative;display:block;height:clamp(340px,34vw,440px);border-radius:var(--radius-md);overflow:hidden;background:radial-gradient(ellipse 85% 75% at 50% 40%, #3f1f1b 0%, #2a1414 80%);text-align:left">
-      <div aria-hidden="true" style="position:absolute;inset:0 0 72px 0"><cobalu-instrument kind="renegade" variant="z" accent="#ff8a70" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div aria-hidden="true" style="position:absolute;inset:auto 0 0 0;height:55%;pointer-events:none;background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #2a1414 72%)"></div>
-      <div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);padding:var(--space-6);pointer-events:none">
-        <div style="display:flex;flex-direction:column;gap:var(--space-2);min-width:0">
-          <div style="display:flex;align-items:center;gap:var(--space-2);font-size:14px"><span style="font-weight:600;color:#ff8a70">01</span></div>
-          <h3 style="margin:0;font-family:var(--font-heading);font-size:clamp(28px,2.6vw,36px);line-height:1;letter-spacing:-0.02em;font-weight:500;color:var(--color-neutral-100)">Renegade</h3>
-          <p style="margin:0;font-size:16px;line-height:1.4;color:var(--color-neutral-300);text-wrap:pretty">Autonomous penetration testing, with evidence.</p>
+<section id="products" data-screen-label="02 Products" class="home-sec first">
+  <p class="eyebrow"><span class="eyebrow-n">Products</span> · Tools you run</p>
+  <h2 class="home-h2">Three tools, one standard.</h2>
+  <p class="home-lede">For the security teams who run the tests, and the leaders who answer for the results.</p>
+  <div class="inst-grid">
+    <a class="inst-card tone-renegade" data-reveal="1" href="/renegade">
+      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="renegade" variant="z" accent="#ff8a70" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
+      <div class="inst-card-fade" aria-hidden="true"></div>
+      <div class="inst-card-body">
+        <div class="inst-card-text">
+          <span class="inst-n">Product 01</span>
+          <h3>Renegade</h3>
+          <p>Autonomous penetration testing, with evidence.</p>
         </div>
-        <span aria-hidden="true" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--color-neutral-700);color:#ff8a70;font-size:18px">→</span>
+        <span class="inst-arrow" aria-hidden="true">→</span>
       </div>
     </a>
-    <a class="inst-card" data-reveal="1" href="sojourner.html" style="position:relative;display:block;height:clamp(340px,34vw,440px);border-radius:var(--radius-md);overflow:hidden;background:radial-gradient(ellipse 85% 75% at 50% 40%, #173a36 0%, #0e2523 80%);text-align:left">
-      <div aria-hidden="true" style="position:absolute;inset:0 0 72px 0"><cobalu-instrument kind="sojourner" variant="a" accent="#86dcc6" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div aria-hidden="true" style="position:absolute;inset:auto 0 0 0;height:55%;pointer-events:none;background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #0e2523 72%)"></div>
-      <div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);padding:var(--space-6);pointer-events:none">
-        <div style="display:flex;flex-direction:column;gap:var(--space-2);min-width:0">
-          <div style="display:flex;align-items:center;gap:var(--space-2);font-size:14px"><span style="font-weight:600;color:#86dcc6">02</span></div>
-          <h3 style="margin:0;font-family:var(--font-heading);font-size:clamp(28px,2.6vw,36px);line-height:1;letter-spacing:-0.02em;font-weight:500;color:var(--color-neutral-100)">Sojourner</h3>
-          <p style="margin:0;font-size:16px;line-height:1.4;color:var(--color-neutral-300);text-wrap:pretty">What the internet can see of your company.</p>
+    <a class="inst-card tone-sojourner" data-reveal="1" href="/sojourner">
+      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="sojourner" variant="a" accent="#86dcc6" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
+      <div class="inst-card-fade" aria-hidden="true"></div>
+      <div class="inst-card-body">
+        <div class="inst-card-text">
+          <span class="inst-n">Product 02</span>
+          <h3>Sojourner</h3>
+          <p>What the internet can see of your company.</p>
         </div>
-        <span aria-hidden="true" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--color-neutral-700);color:#86dcc6;font-size:18px">→</span>
+        <span class="inst-arrow" aria-hidden="true">→</span>
       </div>
     </a>
-    <a class="inst-card" data-reveal="1" href="api.html" style="position:relative;display:block;height:clamp(340px,34vw,440px);border-radius:var(--radius-md);overflow:hidden;background:radial-gradient(ellipse 85% 75% at 50% 40%, #3b301a 0%, #272012 80%);text-align:left">
-      <div aria-hidden="true" style="position:absolute;inset:0 0 72px 0"><cobalu-instrument kind="api" variant="k" accent="#ecc57a" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div aria-hidden="true" style="position:absolute;inset:auto 0 0 0;height:55%;pointer-events:none;background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #272012 72%)"></div>
-      <div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);padding:var(--space-6);pointer-events:none">
-        <div style="display:flex;flex-direction:column;gap:var(--space-2);min-width:0">
-          <div style="display:flex;align-items:center;gap:var(--space-2);font-size:14px"><span style="font-weight:600;color:#ecc57a">03</span></div>
-          <h3 style="margin:0;font-family:var(--font-heading);font-size:clamp(28px,2.6vw,36px);line-height:1;letter-spacing:-0.02em;font-weight:500;color:var(--color-neutral-100)">CyberData API</h3>
-          <p style="margin:0;font-size:16px;line-height:1.4;color:var(--color-neutral-300);text-wrap:pretty">Exploit priority scores for your security feeds.</p>
+    <a class="inst-card tone-savant" data-reveal="1" href="/savant">
+      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="analyst" variant="r" accent="#aed474" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
+      <div class="inst-card-fade" aria-hidden="true"></div>
+      <div class="inst-card-body">
+        <div class="inst-card-text">
+          <span class="inst-n">Product 03</span>
+          <h3>Savant</h3>
+          <p>Clean network maps from configs, captures and scans.</p>
         </div>
-        <span aria-hidden="true" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--color-neutral-700);color:#ecc57a;font-size:18px">→</span>
-      </div>
-    </a>
-    <a class="inst-card" data-reveal="1" href="savant.html" style="position:relative;display:block;height:clamp(340px,34vw,440px);border-radius:var(--radius-md);overflow:hidden;background:radial-gradient(ellipse 85% 75% at 50% 40%, #24361a 0%, #16230f 80%);text-align:left">
-      <div aria-hidden="true" style="position:absolute;inset:0 0 72px 0"><cobalu-instrument kind="analyst" variant="r" accent="#aed474" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div aria-hidden="true" style="position:absolute;inset:auto 0 0 0;height:55%;pointer-events:none;background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, #16230f 72%)"></div>
-      <div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);padding:var(--space-6);pointer-events:none">
-        <div style="display:flex;flex-direction:column;gap:var(--space-2);min-width:0">
-          <div style="display:flex;align-items:center;gap:var(--space-2);font-size:14px"><span style="font-weight:600;color:#aed474">04</span></div>
-          <h3 style="margin:0;font-family:var(--font-heading);font-size:clamp(28px,2.6vw,36px);line-height:1;letter-spacing:-0.02em;font-weight:500;color:var(--color-neutral-100)">Savant</h3>
-          <p style="margin:0;font-size:16px;line-height:1.4;color:var(--color-neutral-300);text-wrap:pretty">Clean network maps from configs, captures and scans.</p>
-        </div>
-        <span aria-hidden="true" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--color-neutral-700);color:#aed474;font-size:18px">→</span>
+        <span class="inst-arrow" aria-hidden="true">→</span>
       </div>
     </a>
   </div>
 </section>
 
-<section id="approach" data-screen-label="03 Approach" style="padding:clamp(104px,14vh,160px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto">
-  <p style="margin:0 0 var(--space-4);font-size:15px;color:var(--color-neutral-400)">Approach <span style="color:var(--color-accent)">·</span> Three rules</p>
-  <h2 style="margin:0;max-width:16em;font-family:var(--font-heading);font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.025em;font-weight:500;text-wrap:balance">Every tool follows the same three rules.</h2>
+<section id="services" data-screen-label="03 Services" class="home-sec">
+  <p class="eyebrow"><span class="eyebrow-n">Services</span> · Work we do with you</p>
+  <h2 class="home-h2">Three services, the same rules.</h2>
+  <p class="home-lede">For teams that handle sensitive data: we connect the API to your tools, test what you approve in writing, and install private AI on your own hardware.</p>
+  <div class="inst-grid">
+    <a class="inst-card tone-api" data-reveal="1" href="/services/api">
+      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="api" variant="k" accent="#ecc57a" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
+      <div class="inst-card-fade" aria-hidden="true"></div>
+      <div class="inst-card-body">
+        <div class="inst-card-text">
+          <span class="inst-n">Service 01</span>
+          <h3>CyberData API</h3>
+          <p>Exploit priority scores, connected to the tools you already use.</p>
+        </div>
+        <span class="inst-arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+    <a class="inst-card tone-consulting" data-reveal="1" href="/services/consulting">
+      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="consulting" variant="s" accent="#7db4f2" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
+      <div class="inst-card-fade" aria-hidden="true"></div>
+      <div class="inst-card-body">
+        <div class="inst-card-text">
+          <span class="inst-n">Service 02</span>
+          <h3>Security consulting</h3>
+          <p>Authorized penetration testing, reviewed by people.</p>
+        </div>
+        <span class="inst-arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+    <a class="inst-card tone-private-ai" data-reveal="1" href="/services/private-ai">
+      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="privateai" variant="p" accent="#e59bc8" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
+      <div class="inst-card-fade" aria-hidden="true"></div>
+      <div class="inst-card-body">
+        <div class="inst-card-text">
+          <span class="inst-n">Service 03</span>
+          <h3>Private AI</h3>
+          <p>A local AI assistant, installed on your own hardware.</p>
+        </div>
+        <span class="inst-arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+  </div>
+  <p class="svc-cross"><a href="/services">All services →</a></p>
+</section>
+
+<section id="approach" data-screen-label="04 Approach" style="padding:clamp(104px,14vh,160px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto">
+  <p class="eyebrow"><span class="eyebrow-n">Approach</span> · Three rules</p>
+  <h2 style="margin:var(--space-4) 0 0;max-width:16em;font-family:var(--font-heading);font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.025em;font-weight:500;text-wrap:balance">Every tool follows the same three rules.</h2>
   <div style="display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);margin-top:clamp(40px,6vh,80px);max-width:1080px">
     <div class="rule-row" data-reveal="1" style="display:grid;grid-template-columns:minmax(min(100%,120px),max-content) minmax(min(100%,320px),1fr);gap:var(--space-4) clamp(28px,5vw,72px);align-items:start">
       <div style="font-size:clamp(56px,7vw,96px);line-height:.85;font-weight:500;letter-spacing:-0.04em;color:var(--color-accent)">01</div>
@@ -114,20 +149,20 @@
   </div>
 </section>
 
-<section id="contact" data-screen-label="04 Contact" style="padding:clamp(120px,16vh,176px) clamp(20px,5vw,72px) clamp(72px,10vh,112px);display:flex;flex-direction:column;align-items:flex-start;max-width:1240px;margin:0 auto">
+<section id="contact" data-screen-label="05 Contact" style="padding:clamp(120px,16vh,176px) clamp(20px,5vw,72px) clamp(72px,10vh,112px);display:flex;flex-direction:column;align-items:flex-start;max-width:1240px;margin:0 auto">
   <h2 data-reveal="1" style="margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.2;letter-spacing:-0.015em;font-weight:400;text-wrap:balance">Want a closer look? <a href="mailto:hello@cobalu.com" style="font-style:italic">hello@cobalu.com</a></h2>
   <a class="btn btn-primary" href="mailto:hello@cobalu.com?subject=Cobalu%20demo%20request" style="margin-top:var(--space-6);text-decoration:none;white-space:nowrap">Request a demo</a>
 </section>
 
 <footer class="home-foot" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-3) var(--space-6);max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px) var(--space-8);font-size:15px;color:var(--color-neutral-500)">
-  <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6)"><a href="renegade.html">Renegade</a><a href="sojourner.html">Sojourner</a><a href="api.html">CyberData API</a><a href="savant.html">Savant</a><a href="privacy.html">Privacy</a></nav>
+  <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6)"><a href="/renegade">Renegade</a><a href="/sojourner">Sojourner</a><a href="/savant">Savant</a><span class="foot-sep" aria-hidden="true">·</span><a href="/services">Services</a><a href="/services/api">CyberData API</a><a href="/services/consulting">Security consulting</a><a href="/services/private-ai">Private AI</a><span class="foot-sep" aria-hidden="true">·</span><a href="/privacy">Privacy</a></nav>
   <span>© 2026 Cobalu</span>
 </footer>
 </div>
-<script src="assets/hero.js" defer></script>
-<script src="assets/instrument-hero.js" defer></script>
-<script src="assets/menu.js" defer></script>
-<script src="assets/product.js" defer></script>
-<script src="assets/notice.js" defer></script>
+<script src="/assets/hero.js" defer></script>
+<script src="/assets/instrument-hero.js" defer></script>
+<script src="/assets/menu.js" defer></script>
+<script src="/assets/product.js" defer></script>
+<script src="/assets/notice.js" defer></script>
 </body>
 </html>
