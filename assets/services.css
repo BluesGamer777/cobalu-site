@@ -1,68 +1,22 @@
 /* Cobalu service pages (services/api, services/consulting, services/private-ai) and the services index.
-   Built on product.css; the accent comes from the page's tone class (assets/tone.css). No inline <style> blocks (CSP). */
-
-/* hero additions: eyebrow and an email call to action under the one-line promise */
-.svc-kicker{margin:0;font-size:15px;letter-spacing:.01em;color:var(--color-neutral-200);text-shadow:0 1px 18px rgba(0,0,0,.6)}
-.svc-kicker .n{color:var(--tone);font-weight:500}
-.pp-title .svc-cta{pointer-events:auto;text-decoration:none;white-space:nowrap}
+   Built on product.css (same hero, how-it-works section, demo band and Next card as a product page); the accent comes
+   from the page's tone class (assets/tone.css). No inline <style> blocks (CSP). */
 
 /* plain-text trust strip under the hero: facts, not badges */
 .svc-trust{max-width:1240px;margin:0 auto;padding:var(--space-6) clamp(20px,5vw,72px) 0;box-sizing:border-box}
-.svc-trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--space-3) var(--space-6)}
+.svc-trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-3) var(--space-6)}
 .svc-trust li{position:relative;padding-left:20px;font-size:16px;line-height:1.45;color:var(--color-neutral-200);text-wrap:pretty}
 .svc-trust li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--tone)}
 
-/* section rhythm: three named steps for top padding */
-.svc-sec{max-width:1240px;margin:0 auto;padding:var(--pad-m) clamp(20px,5vw,72px) 0;box-sizing:border-box}
-.svc-sec.first{padding-top:var(--pad-s)}
-.svc-sec.wide{padding-top:var(--pad-l)}
-.svc-sec h2{margin:var(--space-4) 0 0;max-width:18em;font-family:var(--font-heading);font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.022em;font-weight:500;text-wrap:balance}
-.svc-sec .eyebrow+h2{margin-top:var(--space-4)}
-.svc-lede{margin:var(--space-4) 0 0;max-width:36em;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--color-neutral-300);text-wrap:pretty}
-.svc-lede+.svc-lede{margin-top:var(--space-3)}
-
-/* what's included: checklist grid */
-.svc-checks{list-style:none;margin:clamp(28px,4vh,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--space-4)}
-.svc-checks li{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-4) var(--space-5,20px);background:var(--color-surface);border-radius:var(--radius-md);font-size:17px;line-height:1.45;color:var(--color-neutral-200);text-wrap:pretty}
-.svc-checks svg{flex-shrink:0;margin-top:2px;color:var(--tone)}
-.svc-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(28px,4vh,44px)}
-.svc-split h3{margin:0;font-family:var(--font-heading);font-size:22px;line-height:1.2;font-weight:500}
-.svc-split h3 .n{color:var(--tone)}
-.svc-split .svc-checks{margin-top:var(--space-4);grid-template-columns:1fr}
-.svc-note{margin:var(--space-4) 0 0;max-width:42em;font-size:15px;line-height:1.5;color:var(--color-neutral-400);text-wrap:pretty}
-
-/* how engagements work: numbered timeline (Consulting and Private AI only) */
-.svc-timeline{list-style:none;margin:clamp(32px,5vh,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--space-6) var(--space-4);counter-reset:step}
-.svc-timeline li{counter-increment:step;position:relative;padding-top:var(--space-4);border-top:1px solid var(--color-neutral-800);font-size:17px;line-height:1.4;color:var(--color-neutral-200);text-wrap:pretty}
+/* short engagement timeline (Consulting and Private AI only): three or four numbered steps */
+.svc-timeline{list-style:none;margin:clamp(40px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--space-6) var(--space-4);counter-reset:step}
+.svc-timeline li{counter-increment:step;padding-top:var(--space-4);border-top:1px solid var(--color-neutral-800);font-size:17px;line-height:1.4;color:var(--color-neutral-200);text-wrap:balance}
 .svc-timeline li::before{content:counter(step,decimal-leading-zero);display:block;margin-bottom:var(--space-2);font-size:clamp(28px,3vw,36px);line-height:1;font-weight:500;letter-spacing:-.03em;color:var(--tone)}
-.svc-timeline li span{display:block;margin-top:var(--space-1,4px);font-size:15px;color:var(--color-neutral-400)}
 
-/* three rules callout */
-.svc-rules{margin-top:clamp(28px,4vh,44px);padding:clamp(20px,3vw,36px);background:linear-gradient(160deg,var(--color-surface),var(--color-bg));border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
-.svc-rules ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-6)}
-.svc-rules li{display:flex;flex-direction:column;gap:var(--space-2)}
-.svc-rules .n{font-size:32px;line-height:1;font-weight:500;letter-spacing:-.03em;color:var(--color-accent)}
-.svc-rules h3{margin:0;font-family:var(--font-heading);font-size:19px;line-height:1.25;font-weight:500}
-.svc-rules p{margin:0;font-size:16px;line-height:1.5;color:var(--color-neutral-300);text-wrap:pretty}
-.svc-rules .more{margin:var(--space-4) 0 0;font-size:15px}
-.svc-rules .more a{display:inline-flex;align-items:center;min-height:44px}
-
-/* FAQ: native <details>, no script */
-.svc-faq{margin-top:clamp(24px,4vh,40px);max-width:860px;border-top:1px solid var(--color-neutral-800)}
-.svc-faq details{border-bottom:1px solid var(--color-neutral-800)}
-.svc-faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:56px;padding:var(--space-3) 0;cursor:pointer;list-style:none;font-size:18px;line-height:1.35;font-weight:500;color:var(--color-neutral-100)}
-.svc-faq summary::-webkit-details-marker{display:none}
-.svc-faq summary::after{content:"+";flex-shrink:0;width:28px;text-align:center;font-size:24px;font-weight:400;color:var(--tone)}
-.svc-faq details[open] summary::after{content:"\2212"}
-.svc-faq summary:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;border-radius:var(--radius-sm)}
-.svc-faq details p{margin:0 0 var(--space-4);max-width:44em;font-size:17px;line-height:1.6;color:var(--color-neutral-300);text-wrap:pretty}
-
-/* cross-link to the other section, and the legal line above the footer */
-.svc-cross{margin:var(--space-6) 0 0;font-size:16px;color:var(--color-neutral-400)}
-.svc-cross a{display:inline-flex;align-items:center;min-height:44px}
+/* the one-line disclaimer above the footer */
 .svc-legal{max-width:1240px;margin:0 auto;padding:clamp(40px,6vh,64px) clamp(20px,5vw,72px) 0;box-sizing:border-box;font-size:14px;line-height:1.5;color:var(--color-neutral-500)}
 .svc-legal p{margin:0;max-width:52em}
 
-/* services index header (no instrument; the cards carry the art) */
+/* services index: a heading and the three cards, like the home Products section */
 .svc-index-head{max-width:1240px;margin:0 auto;padding:clamp(56px,9vh,112px) clamp(20px,5vw,72px) 0;box-sizing:border-box}
 .svc-index-head h1{margin:var(--space-4) 0 0;max-width:14em;font-family:var(--font-heading);font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.03em;font-weight:500;text-wrap:balance}
