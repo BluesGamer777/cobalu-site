@@ -17,6 +17,42 @@
 .svc-legal{max-width:1240px;margin:0 auto;padding:clamp(40px,6vh,64px) clamp(20px,5vw,72px) 0;box-sizing:border-box;font-size:14px;line-height:1.5;color:var(--color-neutral-500)}
 .svc-legal p{margin:0;max-width:52em}
 
-/* services index: a heading and the three cards, like the home Products section */
-.svc-index-head{max-width:1240px;margin:0 auto;padding:clamp(56px,9vh,112px) clamp(20px,5vw,72px) 0;box-sizing:border-box}
-.svc-index-head h1{margin:var(--space-4) 0 0;max-width:14em;font-family:var(--font-heading);font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.03em;font-weight:500;text-wrap:balance}
+
+/* services index (services.html): a two-column hero with the ones-and-zeros illustration, a numbered list of the three
+   services in their tones, and one contact band. The illustration is two static <pre> layers of JetBrains Mono (64
+   columns by 30 rows); the box is sized in em so the font-size alone scales it to fit any width without sideways
+   scrolling. */
+.svc-ix-hero{max-width:1240px;margin:0 auto;padding:clamp(48px,9vh,104px) clamp(20px,5vw,72px) clamp(56px,9vh,96px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-8) 48px}
+.svc-ix-hero h1{margin:var(--space-4) 0 0;font-family:var(--font-heading);font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.03em;font-weight:500}
+.svc-ix-lede{margin:20px 0 0;max-width:24em;font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:var(--color-neutral-300);text-wrap:pretty}
+.svc-ix-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-6);margin-top:clamp(28px,4vh,40px)}
+.svc-ix-actions .btn{text-decoration:none;white-space:nowrap}
+.pp .svc-ix-jump{display:inline-flex;align-items:center;min-height:44px;gap:6px;font-size:16px;color:var(--color-neutral-300);text-decoration:none}
+.pp .svc-ix-jump:hover{color:var(--color-accent-300)}
+.svc-ix-art{position:relative;overflow:hidden;font-size:min(13px,2.2vw);width:38.6em;height:34.5em;max-width:100%}
+.svc-ix-bits{position:absolute;inset:0;margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:1em;line-height:1.15;letter-spacing:0;white-space:pre;color:var(--color-accent-400)}
+.svc-ix-bits-faint{opacity:.16;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+@media (max-width:999px){
+  .svc-ix-hero{grid-template-columns:minmax(0,1fr)}
+  .svc-ix-art{justify-self:center}
+}
+
+.svc-ix-list{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px);box-sizing:border-box;scroll-margin-top:var(--space-6)}
+.svc-ix-list ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-8) 40px}
+.svc-ix-list li{position:relative;padding-top:var(--space-6);border-top:1px solid var(--color-divider)}
+.svc-ix-n{display:block;margin-bottom:var(--space-3);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--tone)}
+.svc-ix-list h3{margin:0;font-family:var(--font-heading);font-size:clamp(22px,2vw,26px);line-height:1.2;letter-spacing:-.01em;font-weight:500}
+.pp .svc-ix-list h3 a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--color-neutral-100);text-decoration:none}
+.svc-ix-list h3 a::after{content:"";position:absolute;inset:0}
+.svc-ix-arrow{color:var(--tone);transition:transform .2s}
+.svc-ix-list li:hover .svc-ix-arrow{transform:translateX(4px)}
+.pp .svc-ix-list li:hover h3 a{color:var(--tone)}
+.svc-ix-list p{margin:var(--space-2) 0 0;font-size:16px;line-height:1.5;color:var(--color-neutral-400);text-wrap:pretty}
+.svc-ix-list li:has(a:focus-visible){outline:2px solid var(--color-accent);outline-offset:6px;border-radius:2px}
+.svc-ix-list h3 a:focus-visible{outline:none}
+
+.svc-ix-band-wrap{max-width:1240px;margin:0 auto;padding:clamp(72px,11vh,120px) clamp(20px,5vw,72px) 0;box-sizing:border-box}
+.svc-ix-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-6);padding:clamp(24px,4vw,40px);background:var(--color-surface);border:1px solid var(--color-divider);border-radius:16px}
+.svc-ix-band h2{margin:0;font-family:var(--font-heading);font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:500}
+.svc-ix-band .btn{text-decoration:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.svc-ix-arrow{transition:none}.svc-ix-list li:hover .svc-ix-arrow{transform:none}}
