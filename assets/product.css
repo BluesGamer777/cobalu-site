@@ -1,5 +1,5 @@
-/* Cobalu product pages (renegade, sojourner, api, savant), Nocturne.
-   Layout and sizes follow the ProductPage design; the Products dropdown base rules are in site.css. */
+/* Cobalu product pages (renegade, sojourner, savant), the service pages (services/*, with services.css on top) and the
+   privacy page, Nocturne. Layout and sizes follow the ProductPage design; the dropdown rules are in site.css. */
 html{scroll-padding-top:0}
 body.pp{margin:0;padding:0;background:var(--color-bg);color:var(--color-text)}
 :where(.pp) a{color:var(--color-accent-300);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -14,10 +14,6 @@ body.pp{margin:0;padding:0;background:var(--color-bg);color:var(--color-text)}
 .pp-nav{display:flex;align-items:baseline;gap:var(--space-6);font-size:17px}
 .pp .pp-nav a{color:var(--color-neutral-200);text-decoration:none}
 .pp .pp-nav a:hover{color:var(--color-accent-300)}
-.pp .nav-dd-panel{background:var(--color-surface);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
-.pp .nav-dd-panel a{color:var(--color-neutral-100)}
-.pp .nav-dd-panel a:hover,.pp .nav-dd-panel a:focus-visible{background:var(--color-neutral-900);color:var(--color-accent-200)}
-.pp .nav-dd-panel a[aria-current="page"]{color:var(--color-accent-200)}
 .pp-title{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-6);padding:var(--space-8) clamp(20px,5vw,72px);pointer-events:none;text-align:center}
 .pp-title h1{margin:0;font-family:var(--font-heading);font-size:clamp(48px,7.4vw,112px);line-height:1;letter-spacing:-.035em;font-weight:500;color:var(--color-neutral-100);text-shadow:0 2px 36px rgba(0,0,0,.5)}
 .pp-title p{margin:0;max-width:26em;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--color-neutral-200);text-wrap:balance;text-shadow:0 1px 18px rgba(0,0,0,.6)}

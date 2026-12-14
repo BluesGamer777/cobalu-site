@@ -4,7 +4,15 @@
    same one Google Fonts used, so other characters fall back exactly as before. Files are fetched only when a page uses them. */
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(../fonts/source-serif-4-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Metric-matched fallback for Inter (local Arial, resized), so text keeps its line breaks while Inter loads and big
+   centred hero titles do not jump (layout shift) when the web font swaps in. local() needs no network or CSP change. */
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica");ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%;size-adjust:107.12%}
+:root{--font-heading:"Inter","Inter Fallback",system-ui,sans-serif;--font-body:"Inter","Inter Fallback",system-ui,sans-serif}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Shared tokens on top of Nocturne: the hero sea colour that assets/hero.js paints at the bottom of the home scene (the
+   fade under the hero starts from it), and three named section paddings (small, medium, large). */
+:root{--color-hero-sea:#07121e;--pad-s:clamp(40px,6vh,80px);--pad-m:clamp(72px,10vh,120px);--pad-l:clamp(104px,14vh,160px)}
 
 html,body{margin:0;padding:0;background:var(--color-bg)}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -56,19 +64,24 @@ body.has-cookie-notice{padding-bottom:var(--cn-h,5.5rem)}
 .legal li{margin:0 0 var(--space-2)}
 .legal li:last-child{margin-bottom:0}
 
-/* Products dropdown: used in the home page header and on the product pages (assets/menu.js adds aria-expanded and tap-to-toggle).
-   Hover and keyboard focus open it only on devices that can hover; on touch screens a tap toggles the .open class,
-   so a sticky :hover or focus can never keep it stuck open. */
+/* Products and Services dropdowns: in the header of every page (assets/menu.js adds aria-expanded, tap-to-toggle and
+   one-open-at-a-time). Hover and keyboard focus open them only on devices that can hover; on touch screens a tap toggles
+   the .open class, so a sticky :hover or focus can never keep one stuck open. One panel style everywhere: the solid
+   surface with a hairline border and a neutral hover. The first menu (Products) opens to the right of its link and the
+   second (Services) to the left, so neither panel runs off a phone screen when the nav wraps under the wordmark. */
 .nav-dd{position:relative}
 .nav-dd-link{display:flex;align-items:center;gap:6px}
+.nav-dd-link.cur{color:var(--color-accent-200) !important}
 .nav-dd-menu{display:none;position:absolute;top:100%;right:-12px;padding-top:12px;z-index:30}
+.nav-dd:first-child .nav-dd-menu{right:auto;left:-12px}
 .nav-dd.open .nav-dd-menu{display:block}
-@media (hover:hover){.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:block}}
-.nav-dd-panel{display:flex;flex-direction:column;min-width:200px;padding:var(--space-2);background:rgba(7,18,30,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(220,232,236,.14);border-radius:var(--radius-md);box-shadow:var(--shadow-lg)}
-.nav-dd-panel a{display:flex;align-items:center;gap:var(--space-3);min-height:44px;padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--color-neutral-100);text-decoration:none;white-space:nowrap;font-size:17px}
-.nav-dd-panel a:hover,.nav-dd-panel a:focus-visible{background:rgba(124,196,226,.12);color:var(--color-accent-200)}
-.nav-dd-panel a[aria-current="page"]{color:var(--color-accent-200)}
-.nav-dd-panel .n{font-size:13px;font-weight:500}
+@media (hover:hover){.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:block}
+  nav:has(.nav-dd:hover) .nav-dd:not(:hover):focus-within .nav-dd-menu{display:none}}
+.nav-dd-panel{display:flex;flex-direction:column;min-width:220px;padding:var(--space-2);background:var(--color-surface);border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);box-shadow:var(--shadow-lg)}
+.nav-dd-panel a{display:flex;align-items:center;gap:var(--space-3);min-height:44px;padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--color-neutral-100) !important;text-decoration:none;white-space:nowrap;font-size:17px}
+.nav-dd-panel a:hover,.nav-dd-panel a:focus-visible{background:var(--color-neutral-900);color:var(--color-accent-200) !important}
+.nav-dd-panel a[aria-current="page"]{color:var(--color-accent-200) !important}
+.nav-dd-panel .n{min-width:1.3em;font-size:13px;font-weight:500;color:var(--tone,var(--color-neutral-400))}
 
 /* Tap targets: every link and button in the header, footer and calls to action is at least 44px tall.
    The hit area grows sideways with padding that a negative margin cancels, so the layout does not move. */
@@ -86,3 +99,31 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .inst-card{transition:none}
   .js .inst-card.rv,.js [data-reveal].rv{opacity:1;transform:none;transition:none}
 }
+
+/* Section eyebrow, one style everywhere: a label word (Product, Service, Approach...) in the page tone, then the topic.
+   "Product 02 · Autonomous penetration testing", "Service 01 · Exploit intelligence API". */
+.eyebrow{margin:0;font-size:15px;line-height:1.4;color:var(--color-neutral-400)}
+.eyebrow-n{font-weight:500;color:var(--tone,var(--color-accent))}
+
+/* Instrument cards (home Products and Services, services index). Each card takes its accent from a tone class
+   (assets/tone.css). The grid's minimum column is 340px: three across on desktop; where only two fit, a lone last card
+   spans the row (container query on the grid's own width). */
+.inst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-4);margin:clamp(40px,6vh,72px) 0 0;container-type:inline-size}
+@container (min-width:696px) and (max-width:1051.98px){.inst-grid>.inst-card:last-child:nth-child(odd){grid-column:1/-1}}
+.inst-card{position:relative;display:block;height:clamp(340px,34vw,440px);border-radius:var(--radius-md);overflow:hidden;background:radial-gradient(ellipse 85% 75% at 50% 40%, var(--tone-glow) 0%, var(--tone-ground) 80%);text-align:left;color:var(--color-neutral-100) !important;text-decoration:none !important}
+.inst-card-art{position:absolute;inset:0 0 72px 0}
+.inst-card-fade{position:absolute;inset:auto 0 0 0;height:55%;pointer-events:none;background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, var(--tone-ground) 72%)}
+.inst-card-body{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);padding:var(--space-6);pointer-events:none}
+.inst-card-text{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.inst-n{font-size:14px;font-weight:600;color:var(--tone)}
+.inst-card h3{margin:0;font-family:var(--font-heading);font-size:clamp(28px,2.6vw,36px);line-height:1;letter-spacing:-0.02em;font-weight:500;color:var(--color-neutral-100)}
+.inst-card p{margin:0;font-size:16px;line-height:1.4;color:var(--color-neutral-300);text-wrap:pretty}
+.inst-arrow{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--color-neutral-700);color:var(--tone);font-size:18px}
+
+/* one line under a Next card or card grid that points to the other section (products <-> services) */
+.svc-cross{margin:var(--space-6) 0 0;font-size:16px;color:var(--color-neutral-400)}
+.svc-cross a{display:inline-flex;align-items:center;min-height:44px}
+footer .foot-sep{color:var(--color-neutral-700)}
+
+/* visually hidden, still read by screen readers (keeps heading levels in order) */
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

@@ -10,7 +10,7 @@
   bar.setAttribute("aria-label", "Cookie notice");
   bar.innerHTML =
     '<div class="cookie-notice-inner">' +
-      '<p><span class="cn-long">This site uses no tracking cookies. If you dismiss this notice, that choice is stored in your browser (localStorage).</span><span class="cn-short">No tracking cookies. Dismissing is saved in your browser.</span> <a href="privacy.html">Privacy<span class="cn-long"> statement</span></a></p>' +
+      '<p><span class="cn-long">This site uses no tracking cookies. If you dismiss this notice, that choice is stored in your browser (localStorage).</span><span class="cn-short">No tracking cookies. Dismissing is saved in your browser.</span> <a href="/privacy">Privacy<span class="cn-long"> statement</span></a></p>' +
       '<button type="button">Dismiss</button>' +
     "</div>";
 
