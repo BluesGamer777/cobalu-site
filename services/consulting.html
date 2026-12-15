@@ -16,14 +16,11 @@
 <link rel="stylesheet" href="/assets/product.css">
 <link rel="stylesheet" href="/assets/services.css">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/boot.js"></script>
 </head>
-<body class="pp svc tone-consulting">
-<div class="pp-root" style="font-family:var(--font-body);color:var(--color-text);background:var(--color-bg);font-variant-numeric:tabular-nums">
-
-<div class="pp-hero" style="background:radial-gradient(ellipse 80% 70% at 50% 45%, var(--tone-glow) 0%, var(--tone-ground) 75%)">
-  <div aria-hidden="true" style="position:absolute;inset:0"><cobalu-instrument kind="consulting" variant="s" accent="#7db4f2" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 70%, var(--color-bg) 100%)"></div>
+<body class="pp svc svc-page tone-consulting">
+<div class="pp-root">
   <header class="pp-head">
     <a class="pp-brand" href="/">Cobalu</a>
     <nav aria-label="Primary" class="pp-nav">
@@ -31,82 +28,119 @@
       <a href="/#contact">Contact</a>
     </nav>
   </header>
-  <section class="pp-title" data-screen-label="01 Hero">
-    <h1>Security consulting</h1>
-    <p>Authorized penetration testing, reviewed by people.</p>
-  </section>
-  <a class="pp-down" href="#details" aria-label="Scroll to details"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a>
-</div>
 
 <main>
-<div class="svc-trust" data-reveal="1"><ul aria-label="At a glance"><li>Every test starts with a written authorization and scope agreement.</li><li>Findings and evidence are yours.</li></ul></div>
-<section id="details" data-screen-label="02 How it works" style="padding:clamp(72px,10vh,120px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto">
-  <p class="eyebrow"><span class="eyebrow-n">Service 02</span></p>
-  <h2 style="margin:var(--space-4) 0 0;max-width:16em;font-family:var(--font-heading);font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.025em;font-weight:500;text-wrap:balance">Scope first.</h2>
-  <p style="margin:var(--space-4) 0 0;max-width:34em;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--color-neutral-300);text-wrap:pretty">Your written approval sets what we test.</p>
-  <div data-reveal="1" class="pp-diagram" style="margin-top:clamp(36px,5vh,56px);background:linear-gradient(160deg, var(--color-surface), var(--color-bg));border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)">
-    <div class="pp-diagram-inner">
-<svg class="pp-dg-wide" viewBox="0 0 1000 220" width="100%" role="img" aria-label="Your written approval sets the scope. Testing runs only inside it. A person reviews every finding before the report reaches you." style="font-family:var(--font-body);overflow:visible">
-  <g fill="none" style="stroke:var(--color-neutral-800)" stroke-width="1.5"><path d="M210 90 H250"></path><path d="M410 90 H450"></path><path d="M650 90 H690"></path><path d="M830 90 H860"></path></g>
-  <g fill="none" style="stroke:var(--color-neutral-700);stroke-dasharray:4 5" stroke-width="1.5"><path d="M330 130 V160"></path></g>
-  <rect x="20" y="50" width="190" height="80" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-700)"></rect><text x="40" y="96" font-size="15" style="fill:var(--color-neutral-200)">Written approval</text>
-  <rect x="250" y="50" width="160" height="80" rx="8" style="fill:var(--color-bg);stroke:#7db4f2"></rect><text x="330" y="96" font-size="15" text-anchor="middle" style="fill:var(--color-neutral-100)">In scope?</text>
-  <rect x="250" y="160" width="160" height="44" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-700);stroke-dasharray:6 6"></rect><text x="330" y="188" font-size="14" text-anchor="middle" style="fill:var(--color-neutral-400)">Not tested</text>
-  <rect x="450" y="50" width="200" height="80" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-700)"></rect><text x="470" y="96" font-size="15" style="fill:var(--color-neutral-200)">Testing</text>
-  <rect x="690" y="50" width="140" height="80" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="710" y="96" font-size="15" style="fill:var(--color-neutral-200)">Review</text>
-  <rect x="860" y="50" width="130" height="80" rx="8" style="fill:var(--color-bg);stroke:#7db4f2"></rect><text x="880" y="96" font-size="15" style="fill:var(--color-neutral-100)">Report</text>
-  <circle r="5" fill="#7db4f2"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" path="M210 90 H250 M410 90 H450 M650 90 H690 M830 90 H860"></animateMotion></circle>
-  <circle r="5" fill="#7db4f2"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M210 90 H250 M410 90 H450 M650 90 H690 M830 90 H860"></animateMotion></circle>
-</svg>
-<svg class="pp-dg-narrow" viewBox="0 0 300 470" width="100%" role="img" aria-label="Your written approval sets the scope. Testing runs only inside it. A person reviews every finding before the report reaches you." style="font-family:var(--font-body);overflow:hidden">
-  <g fill="none" style="stroke:var(--color-neutral-800)" stroke-width="1.5"><path d="M150 64 V92"></path><path d="M150 148 V176"></path><path d="M150 232 V260"></path><path d="M150 316 V344"></path></g>
-  <g fill="none" style="stroke:var(--color-neutral-700);stroke-dasharray:4 5" stroke-width="1.5"><path d="M214 120 H238"></path></g>
-  <rect x="8" y="8" width="284" height="56" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-700)"></rect><text x="24" y="42" font-size="15" style="fill:var(--color-neutral-200)">Written approval</text>
-  <rect x="8" y="92" width="200" height="56" rx="8" style="fill:var(--color-bg);stroke:#7db4f2"></rect><text x="24" y="126" font-size="15" style="fill:var(--color-neutral-100)">In scope?</text>
-  <rect x="238" y="92" width="54" height="56" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-700);stroke-dasharray:6 6"></rect><text x="265" y="126" font-size="13" text-anchor="middle" style="fill:var(--color-neutral-400)">No</text>
-  <rect x="8" y="176" width="284" height="56" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-700)"></rect><text x="24" y="210" font-size="15" style="fill:var(--color-neutral-200)">Testing</text>
-  <rect x="8" y="260" width="284" height="56" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="24" y="294" font-size="15" style="fill:var(--color-neutral-200)">Review</text>
-  <rect x="8" y="344" width="284" height="56" rx="8" style="fill:var(--color-bg);stroke:#7db4f2"></rect><text x="24" y="378" font-size="15" style="fill:var(--color-neutral-100)">Report</text>
-  <circle r="5" fill="#7db4f2"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M150 64 V92 M150 148 V176 M150 232 V260 M150 316 V344"></animateMotion></circle>
-  <circle r="5" fill="#7db4f2"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M150 64 V92 M150 148 V176 M150 232 V260 M150 316 V344"></animateMotion></circle>
-</svg>
+<section class="svc-ix-hero" data-screen-label="01 Security consulting">
+  <div class="svc-ix-copy">
+    <p class="eyebrow"><span class="eyebrow-n">Service 02</span> · Authorized testing</p>
+    <h1>Security consulting</h1>
+    <p class="svc-ix-lede">Authorized penetration testing, reviewed by people. Every test starts with a written authorization and scope agreement.</p>
+    <div class="svc-ix-actions">
+      <a class="btn btn-primary" href="mailto:hello@cobalu.com?subject=Security%20consulting%20inquiry">Request a consult</a>
+      <a class="svc-ix-jump" href="#details">Scope first <span aria-hidden="true">↓</span></a>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-8) clamp(24px,4vw,56px);margin-top:clamp(48px,7vh,80px)">
-    <div data-reveal="1" style="display:flex;flex-direction:column;gap:var(--space-2)">
-      <svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false" style="color:var(--tone)"><path d="M176,128a48,48,0,1,1-48-48A48,48,0,0,1,176,128Z" opacity="0.2"/><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
-      <h3 style="margin:var(--space-2) 0 0;font-family:var(--font-heading);font-size:21px;line-height:1.2;font-weight:500">Tested in scope</h3>
-      <p style="margin:0;font-size:16px;line-height:1.5;color:var(--color-neutral-400);text-wrap:pretty">Only what you approve.</p>
-    </div>
-    <div data-reveal="1" style="display:flex;flex-direction:column;gap:var(--space-2)">
-      <svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false" style="color:var(--tone)"><path d="M216,144a32,32,0,1,1-32-32A32,32,0,0,1,216,144Z" opacity="0.2"/><path d="M32,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H40A8,8,0,0,1,32,64Zm8,72h72a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Zm88,48H40a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16Zm109.66,13.66a8,8,0,0,1-11.32,0L206,177.36A40,40,0,1,1,217.36,166l20.3,20.3A8,8,0,0,1,237.66,197.66ZM184,168a24,24,0,1,0-24-24A24,24,0,0,0,184,168Z"/></svg>
-      <h3 style="margin:var(--space-2) 0 0;font-family:var(--font-heading);font-size:21px;line-height:1.2;font-weight:500">Reviewed by people</h3>
-      <p style="margin:0;font-size:16px;line-height:1.5;color:var(--color-neutral-400);text-wrap:pretty">Every finding.</p>
-    </div>
-    <div data-reveal="1" style="display:flex;flex-direction:column;gap:var(--space-2)">
-      <svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false" style="color:var(--tone)"><path d="M128,129.09V232a8,8,0,0,1-3.84-1l-88-48.18a8,8,0,0,1-4.16-7V80.18a8,8,0,0,1,.7-3.25Z" opacity="0.2"/><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg>
-      <h3 style="margin:var(--space-2) 0 0;font-family:var(--font-heading);font-size:21px;line-height:1.2;font-weight:500">Evidence and fixes</h3>
-      <p style="margin:0;font-size:16px;line-height:1.5;color:var(--color-neutral-400);text-wrap:pretty">A report you can act on.</p>
-    </div>
+  <div class="svc-ix-art" role="img" aria-label="Security consulting illustration drawn in ones and zeros">
+<pre class="svc-ix-bits svc-ix-bits-faint" aria-hidden="true">
+0001001001010100111000011101101101010111110111011100110110001001
+0001101101000000010010010111010100010100110000100110001010110000
+1000110111000100010010101010010110111010011101101110011101000011
+0000101000000011111100110000011010011001111101100101100001010100
+0110101010110111101000010011000100111011110001100011100111000100
+0100110001101000110100011111000010011100110110110010010111010110
+1001001011010000001111111110100011001101100001001010001100101101
+0100101110110000011000011001000111000110100010100110000111011010
+1110000101111011110111110010000101111101101110111111011101101010
+1110011100100100101000100001011000000000110111011101111010011000
+1110101010000010011110011101010111001011000010110110100111101010
+1011011011000011101011010101000001001101111110100111010011110010
+0000011010100010100101000001000110000011000101011110000111101000
+1010111110001001100000110010100101111000011100000011110000010000
+0011011100101100001010001101010110100111001110011000110000111010
+0111001010100001000010111101111010101011100011100110100001101011
+0100100100110000101101100111011000011001101111111001011101110011
+0111111110110100100101001100111011100101010011101010011101111101
+1100001010101101001100011010001100010001100001001010100000100101
+1100010010110101111011111110111001111010011010001000000101111111
+1101101111010010101111011111101011011010000101110011011111111000
+0001000101010000111001000011011001011101011001000111000111000110
+0000011000100100011010000110100010111111010010011111000011010000
+0000110000011010001001001001001110101011000101110001001011011000
+1001101110010110110101111000001011000001000000101101001100010011
+0110000001000111100110111100010001010110111101100001101111010000
+0010100101010100110111010001010101110101010000010101000100000111
+0010010001111000111110001101110001110101001100110100110101110010
+1001001011110111111011010100111101011001000001000111101011100100
+0001101000111111000010101111111011101010010101100110100111100111</pre>
+<pre class="svc-ix-bits" aria-hidden="true">
+
+
+         1111111110100010011010001111001101111101111001
+         0010111011000011111110101001101001101110001100
+         1110010111110001001010111111100110011100010001
+         101100                                  000111
+         000100                                  011001
+         111110                                  110010
+         000011                11                100010
+         111000             01110010             000000
+         110101            1010111001            100100
+         001010            0011010111            001111
+         000100            0111100000            110101
+          01110             00011000             00010
+          10110              111101              01011
+          11101             11101001             10100
+          00111             11011111             01110
+          101110            10100010            010000
+           01111           0011110110           10011
+           101011                              010110
+            100010                            011101
+             01110                            01101
+              001111                        110101
+               010110                      111010
+                 01110                    01000
+                   01010010111011010101000001
+                     1011010111100011011101
+                         01010110110111
+
+
+</pre>
   </div>
-  <h2 class="sr-only">How engagements work</h2><ol class="svc-timeline" data-reveal="1"><li>Intro call</li><li>Written authorization</li><li>Testing and report</li></ol>
 </section>
 
-<section data-screen-label="03 Demo" style="padding:clamp(104px,14vh,160px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-6)">
-  <h2 data-reveal="1" style="margin:0;font-family:var(--font-heading);font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-0.02em;font-weight:500;text-wrap:balance">What should we test?</h2>
-  <a class="btn btn-primary" href="mailto:hello@cobalu.com?subject=Security%20consulting%20inquiry" style="text-decoration:none;white-space:nowrap">Request a consult</a>
+<section id="details" class="svc-ix-list svc-feats" data-screen-label="02 How it works">
+  <h2 class="sr-only">How it works</h2>
+  <ol>
+    <li data-reveal="1">
+      <span class="svc-ix-n">01</span>
+      <h3>Tested in scope</h3>
+      <p>Only the systems you approve.</p>
+    </li>
+    <li data-reveal="1">
+      <span class="svc-ix-n">02</span>
+      <h3>Reviewed by people</h3>
+      <p>Every finding is checked by a person.</p>
+    </li>
+    <li data-reveal="1">
+      <span class="svc-ix-n">03</span>
+      <h3>Evidence and fixes</h3>
+      <p>Findings and evidence are yours.</p>
+    </li>
+  </ol>
 </section>
 
-<div style="padding:clamp(72px,10vh,112px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto">
-  <a class="pp-next tone-private-ai" data-reveal="1" href="/services/private-ai" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:var(--space-4) var(--space-8);background:var(--color-surface);border-radius:var(--radius-md);overflow:hidden;color:var(--color-text);text-decoration:none;box-shadow:var(--shadow-sm)">
-    <div aria-hidden="true" style="position:relative;height:220px;background:radial-gradient(ellipse 85% 75% at 50% 40%, var(--tone-glow) 0%, var(--tone-ground) 80%)"><cobalu-instrument kind="privateai" variant="p" accent="#e59bc8" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-    <div style="display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-6)">
-      <span style="font-size:15px;color:var(--color-neutral-400)">Next · <span class="tone">Service 03</span></span>
-      <span style="font-family:var(--font-heading);font-size:clamp(32px,3.6vw,48px);line-height:1;letter-spacing:-0.02em;font-weight:500">Private AI →</span>
-      <span style="font-size:17px;color:var(--color-neutral-400)">A local AI assistant, installed on your own hardware.</span>
-    </div>
+<section class="svc-ix-band-wrap" data-screen-label="03 Contact">
+  <div class="svc-ix-band" data-reveal="1">
+    <h2>What should we test?</h2>
+    <a class="btn btn-primary" href="mailto:hello@cobalu.com?subject=Security%20consulting%20inquiry">Request a consult</a>
+  </div>
+</section>
+
+<nav class="svc-next-wrap" aria-label="Next service">
+  <a class="svc-next tone-private-ai" href="/services/private-ai">
+    <span><span class="svc-next-k">Next · Service 03</span><span class="svc-next-t">Private AI</span></span>
+    <span class="svc-next-arrow" aria-hidden="true">→</span>
   </a>
-</div>
+</nav>
 </main>
 
 <div class="svc-legal"><p>This page describes technical work, not legal advice or a compliance guarantee.</p></div>
@@ -115,7 +149,6 @@
   <span>© 2026 Cobalu</span>
 </footer>
 </div>
-<script src="/assets/instrument-hero.js" defer></script>
 <script src="/assets/menu.js" defer></script>
 <script src="/assets/product.js" defer></script>
 <script src="/assets/notice.js" defer></script>
