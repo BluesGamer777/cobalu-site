@@ -14,15 +14,13 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/tone.css">
 <link rel="stylesheet" href="/assets/product.css">
+<link rel="stylesheet" href="/assets/services.css">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/boot.js"></script>
 </head>
-<body class="pp svc tone-api">
-<div class="pp-root" style="font-family:var(--font-body);color:var(--color-text);background:var(--color-bg);font-variant-numeric:tabular-nums">
-
-<div class="pp-hero" style="background:radial-gradient(ellipse 80% 70% at 50% 45%, var(--tone-glow) 0%, var(--tone-ground) 75%)">
-  <div aria-hidden="true" style="position:absolute;inset:0"><cobalu-instrument kind="api" variant="k" accent="#ecc57a" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 70%, var(--color-bg) 100%)"></div>
+<body class="pp svc svc-page tone-api">
+<div class="pp-root">
   <header class="pp-head">
     <a class="pp-brand" href="/">Cobalu</a>
     <nav aria-label="Primary" class="pp-nav">
@@ -30,135 +28,119 @@
       <a href="/#contact">Contact</a>
     </nav>
   </header>
-  <section class="pp-title" data-screen-label="01 Hero">
-    <h1>CyberData API</h1>
-    <p>A priority score for every CVE, delivered by REST.</p>
-  </section>
-  <a class="pp-down" href="#details" aria-label="Scroll to details"><svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a>
-</div>
 
 <main>
-<section id="details" data-screen-label="02 How it works" style="padding:clamp(72px,10vh,120px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto">
-  <p class="eyebrow"><span class="eyebrow-n">Service 01</span> · Exploit scoring</p>
-  <h2 style="margin:var(--space-4) 0 0;max-width:16em;font-family:var(--font-heading);font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.025em;font-weight:500;text-wrap:balance">Public feeds in, priorities out.</h2>
-  <p style="margin:var(--space-4) 0 0;max-width:34em;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--color-neutral-300);text-wrap:pretty">One 0–100 score per CVE, with the source for every point.</p>
-
-  <div data-reveal="1" class="pp-diagram" style="margin-top:clamp(36px,5vh,56px);background:linear-gradient(160deg, var(--color-surface), var(--color-bg));border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)">
-    <div class="pp-diagram-inner">
-<svg class="pp-dg-wide" viewBox="0 0 1000 380" width="100%" role="img" aria-label="Public vulnerability feeds are joined into a priority score and delivered by REST to your SIEM." style="font-family:var(--font-body);overflow:visible">
-  <g font-size="15" style="fill:var(--color-neutral-200)">
-    <rect x="30" y="50" width="200" height="40" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="50" y="75">CISA KEV</text>
-    <rect x="30" y="115" width="200" height="40" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="50" y="140">EPSS</text>
-    <rect x="30" y="180" width="200" height="40" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="50" y="205">OSV</text>
-    <rect x="30" y="245" width="200" height="40" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="50" y="270">GitHub advisories</text>
-    <rect x="30" y="310" width="200" height="40" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="50" y="335">Exploit-DB</text>
-  </g>
-  <g fill="none" style="stroke:var(--color-neutral-800)" stroke-width="1.5">
-    <path d="M230 70 C310 70 310 190 390 190"></path><path d="M230 135 C310 135 310 190 390 190"></path><path d="M230 200 C310 200 310 190 390 190"></path><path d="M230 265 C310 265 310 190 390 190"></path><path d="M230 330 C310 330 310 190 390 190"></path>
-    <path d="M620 190 H720"></path>
-  </g>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M230 70 C310 70 310 190 390 190" keyPoints="0;0;1;1" keyTimes="0;0.001;0.2;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.01;0.2;0.21;1"></animate></circle>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M230 135 C310 135 310 190 390 190" keyPoints="0;0;1;1" keyTimes="0;0.04;0.24;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.05;0.24;0.25;1"></animate></circle>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M230 200 C310 200 310 190 390 190" keyPoints="0;0;1;1" keyTimes="0;0.08;0.28;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.08;0.09;0.28;0.29;1"></animate></circle>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M230 265 C310 265 310 190 390 190" keyPoints="0;0;1;1" keyTimes="0;0.12;0.32;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.12;0.13;0.32;0.33;1"></animate></circle>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M230 330 C310 330 310 190 390 190" keyPoints="0;0;1;1" keyTimes="0;0.16;0.36;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.16;0.17;0.36;0.37;1"></animate></circle>
-  <rect x="390" y="80" width="230" height="220" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-700)"></rect>
-  <text x="410" y="112" font-size="14" style="fill:var(--color-neutral-400)">CyberData score</text>
-  <g opacity="0"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.37;0.41;0.94;1"></animate>
-    <text x="410" y="186" font-size="64" font-weight="500" style="fill:var(--color-neutral-100)">100</text>
-    <rect x="540" y="146" width="40" height="22" rx="4" fill="#ecc57a" fill-opacity="0.2"></rect><text x="560" y="162" text-anchor="middle" font-size="13" fill="#ecc57a">P0</text>
-    <text x="410" y="216" font-size="14" style="fill:var(--color-neutral-300)">CVE-2021-44228</text>
-    <rect x="410" y="240" width="94" height="10" rx="2" fill="#ecc57a"></rect><rect x="507" y="240" width="46" height="10" rx="2" fill="#ecc57a" fill-opacity="0.65"></rect><rect x="556" y="240" width="27" height="10" rx="2" fill="#ecc57a" fill-opacity="0.4"></rect><rect x="586" y="240" width="8" height="10" rx="2" style="fill:var(--color-neutral-600)"></rect><rect x="597" y="240" width="3" height="10" rx="1" style="fill:var(--color-neutral-700)"></rect>
-    <text x="410" y="276" font-size="13" style="fill:var(--color-neutral-400)">5 reasons, each with a source</text>
-  </g>
-  <text x="670" y="176" text-anchor="middle" font-size="13" style="fill:var(--color-neutral-400)">REST</text>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M620 190 H720" keyPoints="0;0;1;1" keyTimes="0;0.44;0.56;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.56;0.57;1"></animate></circle>
-  <rect x="720" y="60" width="270" height="260" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect>
-  <text x="742" y="92" font-size="14" style="fill:var(--color-neutral-400)">Your SIEM</text>
-  <g font-size="14" font-family="JetBrains Mono, ui-monospace, monospace" style="fill:var(--color-neutral-200)">
-    <text x="742" y="130" opacity="0">{<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.58;0.6;0.94;1"></animate></text>
-    <text x="758" y="156" opacity="0">"cve": "CVE-2021-44228",<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.62;0.64;0.94;1"></animate></text>
-    <text x="758" y="182" opacity="0">"score": 100,<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.66;0.68;0.94;1"></animate></text>
-    <text x="758" y="208" opacity="0">"tier": "P0",<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.7;0.72;0.94;1"></animate></text>
-    <text x="758" y="234" opacity="0">"in_kev": true,<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.94;1"></animate></text>
-    <text x="758" y="260" opacity="0">"reasons": [ … ]<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.78;0.8;0.94;1"></animate></text>
-    <text x="742" y="286" opacity="0">}<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.82;0.84;0.94;1"></animate></text>
-  </g>
-</svg>
-<svg class="pp-dg-narrow" viewBox="0 0 300 716" width="100%" role="img" aria-label="Public vulnerability feeds are joined into a priority score and delivered by REST to your SIEM." style="font-family:var(--font-body);overflow:hidden">
-  <g font-size="15" style="fill:var(--color-neutral-200)">
-    <rect x="48" y="12" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="33">CISA KEV</text>
-    <rect x="48" y="52" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="73">EPSS</text>
-    <rect x="48" y="92" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="113">OSV</text>
-    <rect x="48" y="132" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="153">GitHub advisories</text>
-    <rect x="48" y="172" width="244" height="32" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect><text x="64" y="193">Exploit-DB</text>
-  </g>
-  <g fill="none" style="stroke:var(--color-neutral-800)" stroke-width="1.5"><path d="M48 28 H22"></path><path d="M48 68 H22"></path><path d="M48 108 H22"></path><path d="M48 148 H22"></path><path d="M48 188 H22"></path><path d="M22 28 V240"></path><path d="M150 440 V484"></path></g>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 28 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.001;0.201;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.01;0.2;0.21;1"></animate></circle>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 68 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.04;0.240;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.05;0.24;0.25;1"></animate></circle>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 108 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.08;0.280;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.08;0.09;0.28;0.29;1"></animate></circle>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 148 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.12;0.320;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.12;0.13;0.32;0.33;1"></animate></circle>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M48 188 H22 V240" keyPoints="0;0;1;1" keyTimes="0;0.16;0.360;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.16;0.17;0.36;0.37;1"></animate></circle>
-  <rect x="8" y="240" width="284" height="200" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-700)"></rect>
-  <text x="24" y="268" font-size="14" style="fill:var(--color-neutral-400)">CyberData score</text>
-  <g opacity="0"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.37;0.41;0.94;1"></animate>
-    <text x="24" y="330" font-size="56" font-weight="500" style="fill:var(--color-neutral-100)">100</text>
-    <rect x="140" y="290" width="42" height="22" rx="4" fill="#ecc57a" fill-opacity="0.2"></rect><text x="161" y="306" text-anchor="middle" font-size="13" fill="#ecc57a">P0</text>
-    <text x="24" y="358" font-size="14" style="fill:var(--color-neutral-300)">CVE-2021-44228</text>
-    <rect x="24" y="374" width="94" height="10" rx="2" fill="#ecc57a"></rect><rect x="121" y="374" width="46" height="10" rx="2" fill="#ecc57a" fill-opacity="0.65"></rect><rect x="170" y="374" width="27" height="10" rx="2" fill="#ecc57a" fill-opacity="0.4"></rect><rect x="200" y="374" width="8" height="10" rx="2" style="fill:var(--color-neutral-600)"></rect><rect x="211" y="374" width="3" height="10" rx="1" style="fill:var(--color-neutral-700)"></rect>
-    <text x="24" y="414" font-size="13" style="fill:var(--color-neutral-400)">5 reasons, each with a source</text>
-  </g>
-  <text x="164" y="466" font-size="13" style="fill:var(--color-neutral-400)">REST</text>
-  <circle r="5" fill="#ecc57a" opacity="0"><animateMotion dur="7s" repeatCount="indefinite" path="M150 440 V484" keyPoints="0;0;1;1" keyTimes="0;0.44;0.56;1" calcMode="linear"></animateMotion><animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.56;0.57;1"></animate></circle>
-  <rect x="8" y="484" width="284" height="216" rx="8" style="fill:var(--color-bg);stroke:var(--color-neutral-800)"></rect>
-  <text x="24" y="512" font-size="14" style="fill:var(--color-neutral-400)">Your SIEM</text>
-  <g font-size="13" font-family="JetBrains Mono, ui-monospace, monospace" style="fill:var(--color-neutral-200)">
-    <text x="24" y="544" opacity="0">{<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.58;0.6;0.94;1"></animate></text>
-    <text x="40" y="568" opacity="0">"cve": "CVE-2021-44228",<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.62;0.64;0.94;1"></animate></text>
-    <text x="40" y="592" opacity="0">"score": 100,<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.66;0.68;0.94;1"></animate></text>
-    <text x="40" y="616" opacity="0">"tier": "P0",<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.7;0.72;0.94;1"></animate></text>
-    <text x="40" y="640" opacity="0">"in_kev": true,<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.94;1"></animate></text>
-    <text x="40" y="664" opacity="0">"reasons": [ … ]<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.78;0.8;0.94;1"></animate></text>
-    <text x="24" y="688" opacity="0">}<animate attributeName="opacity" dur="7s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.82;0.84;0.94;1"></animate></text>
-  </g>
-</svg>
+<section class="svc-ix-hero" data-screen-label="01 CyberData API">
+  <div class="svc-ix-copy">
+    <p class="eyebrow"><span class="eyebrow-n">Service 01</span> · Exploit scoring</p>
+    <h1>CyberData API</h1>
+    <p class="svc-ix-lede">A priority score for every CVE, delivered by REST. Every point cites its source.</p>
+    <div class="svc-ix-actions">
+      <a class="btn btn-primary" href="mailto:hello@cobalu.com?subject=CyberData%20API%20inquiry">Request a consult</a>
+      <a class="svc-ix-jump" href="#details">How it scores <span aria-hidden="true">↓</span></a>
     </div>
   </div>
+  <div class="svc-ix-art" role="img" aria-label="CyberData API illustration drawn in ones and zeros">
+<pre class="svc-ix-bits svc-ix-bits-faint" aria-hidden="true">
+1110010011000110000000011100110011101101000101100000011110011011
+0100000011001001101100110001000011011100000011101010010000011010
+0001011111000010100001110000110010110001110001011000110011010101
+0110000011111110010100011101100011101110100101000110010011101111
+1100101110011001000010100011001000110100110110011110000010111010
+0111110001001010110011011101011010010010100011110110111100101000
+0000111010101010110000001011000000001101100100011010010001000000
+0100010011111101000011111000010101110010111010001110010011101001
+1001000011100100111110100101101011111111111100000110110100111000
+1000011000100110111110100101111010000000111000010000111101110001
+0111101011011011001111001001111001110111111101001101110110000110
+0001010101010100001001111111011001101010100110001010111101101000
+1010100010010101101111110101000110001110101010101000000001101101
+0010010011011110110100011010110101000111110100101111111000000001
+0100000011011000111101100110111010110011010000000011110111010001
+0100011010001010011000110010101010100011011111111100111010111110
+0010101001100110010000010101010011101001011111010010011100000001
+1110111000100100111001001001010001110010001000011010001110100010
+1101101100010100111100000001101110011001101111000100100010011110
+0011001100111000101011011001100010101111101011001110011010100100
+0011101110110100000011110111100111011001110000101001010101011011
+1111001010100110111010101101111110001111101111000011010111100111
+1100010100010010111001010000111111110011000001011001101111111101
+0010100011000101111110000001101101010111011010101001110010101111
+0010110000100011001101110011010100000011010100010101110111100001
+1111111101011000001001000110100101010001001110110101101001001110
+0111110100111001011110110010000001100011110010110001100100010010
+1010101011000101101110000010010111100001110001111110001101010101
+0110101011111110001101111100010010101001010111000110000110011010
+0001101100110011001000001110011001001000001010000101010110111001</pre>
+<pre class="svc-ix-bits" aria-hidden="true">
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-8) clamp(24px,4vw,56px);margin-top:clamp(48px,7vh,80px)">
-    <div data-reveal="1" style="display:flex;flex-direction:column;gap:var(--space-2)">
-      <svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false" style="color:var(--tone)"><path d="M176,128a48,48,0,1,1-48-48A48,48,0,0,1,176,128Z" opacity="0.2"/><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
-      <h3 style="margin:var(--space-2) 0 0;font-family:var(--font-heading);font-size:21px;line-height:1.2;font-weight:500">Scores real risk</h3>
-      <p style="margin:0;font-size:16px;line-height:1.5;color:var(--color-neutral-400);text-wrap:pretty">Weighted by active exploitation, not severity alone.</p>
-    </div>
-    <div data-reveal="1" style="display:flex;flex-direction:column;gap:var(--space-2)">
-      <svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false" style="color:var(--tone)"><path d="M216,144a32,32,0,1,1-32-32A32,32,0,0,1,216,144Z" opacity="0.2"/><path d="M32,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H40A8,8,0,0,1,32,64Zm8,72h72a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16Zm88,48H40a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16Zm109.66,13.66a8,8,0,0,1-11.32,0L206,177.36A40,40,0,1,1,217.36,166l20.3,20.3A8,8,0,0,1,237.66,197.66ZM184,168a24,24,0,1,0-24-24A24,24,0,0,0,184,168Z"/></svg>
-      <h3 style="margin:var(--space-2) 0 0;font-family:var(--font-heading);font-size:21px;line-height:1.2;font-weight:500">Explains every point</h3>
-      <p style="margin:0;font-size:16px;line-height:1.5;color:var(--color-neutral-400);text-wrap:pretty">Each point in the score cites its source.</p>
-    </div>
-    <div data-reveal="1" style="display:flex;flex-direction:column;gap:var(--space-2)">
-      <svg viewBox="0 0 256 256" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false" style="color:var(--tone)"><path d="M128,129.09V232a8,8,0,0,1-3.84-1l-88-48.18a8,8,0,0,1-4.16-7V80.18a8,8,0,0,1,.7-3.25Z" opacity="0.2"/><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg>
-      <h3 style="margin:var(--space-2) 0 0;font-family:var(--font-heading);font-size:21px;line-height:1.2;font-weight:500">Answers by package</h3>
-      <p style="margin:0;font-size:16px;line-height:1.5;color:var(--color-neutral-400);text-wrap:pretty">Query a package version and get its vulnerabilities and fixes.</p>
-    </div>
+
+
+
+
+
+
+                         01110001111010
+                  11111  11001001110010  11101
+               01100101   110010101000   11111010
+             01011010011  010100100011  10001011101
+           10010011000110  0011101101  11110010010111
+           111011101011101 0110010011 110000100101110
+        1     11000001000              01110110010     0
+       11110    110101                    101000    01101
+      101111011   00                        00   100001110
+     0000100100110                        010 1001000111010
+     010110000001                      1010    000010010111
+    011001011110                    10000       111010011001
+    001100000010            01011001010         101101001010
+    10000010110            0010000011            10100010011
+    00111000001            0010111111            00010110100
+                            01000011
+                             010010
+    01011111101011111100110101011001101101111100111000110010
+    01010011001101110011001100110001110001111101001110111011
+
+
+
+
+</pre>
   </div>
 </section>
 
-<section data-screen-label="03 Demo" style="padding:clamp(104px,14vh,160px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-6)">
-  <h2 data-reveal="1" style="margin:0;font-family:var(--font-heading);font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-0.02em;font-weight:500;text-wrap:balance">Want it connected?</h2>
-  <a class="btn btn-primary" href="mailto:hello@cobalu.com?subject=CyberData%20API%20inquiry" style="text-decoration:none;white-space:nowrap">Request a consult</a>
+<section id="details" class="svc-ix-list svc-feats" data-screen-label="02 How it works">
+  <h2 class="sr-only">How it works</h2>
+  <ol>
+    <li data-reveal="1">
+      <span class="svc-ix-n">01</span>
+      <h3>Scores real risk</h3>
+      <p>Weighted by active exploitation, not severity alone.</p>
+    </li>
+    <li data-reveal="1">
+      <span class="svc-ix-n">02</span>
+      <h3>Explains every point</h3>
+      <p>Each point in the score cites its source.</p>
+    </li>
+    <li data-reveal="1">
+      <span class="svc-ix-n">03</span>
+      <h3>Answers by package</h3>
+      <p>Query a package version for its vulnerabilities and fixes.</p>
+    </li>
+  </ol>
 </section>
 
-<div style="padding:clamp(72px,10vh,112px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto">
-  <a class="pp-next tone-consulting" data-reveal="1" href="/services/consulting" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:var(--space-4) var(--space-8);background:var(--color-surface);border-radius:var(--radius-md);overflow:hidden;color:var(--color-text);text-decoration:none;box-shadow:var(--shadow-sm)">
-    <div aria-hidden="true" style="position:relative;height:220px;background:radial-gradient(ellipse 85% 75% at 50% 40%, var(--tone-glow) 0%, var(--tone-ground) 80%)"><cobalu-instrument kind="consulting" variant="s" accent="#7db4f2" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-    <div style="display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-6)">
-      <span style="font-size:15px;color:var(--color-neutral-400)">Next · <span class="tone">Service 02</span></span>
-      <span style="font-family:var(--font-heading);font-size:clamp(32px,3.6vw,48px);line-height:1;letter-spacing:-0.02em;font-weight:500">Security consulting →</span>
-      <span style="font-size:17px;color:var(--color-neutral-400)">Authorized penetration testing, reviewed by people.</span>
-    </div>
+<section class="svc-ix-band-wrap" data-screen-label="03 Contact">
+  <div class="svc-ix-band" data-reveal="1">
+    <h2>Want it connected?</h2>
+    <a class="btn btn-primary" href="mailto:hello@cobalu.com?subject=CyberData%20API%20inquiry">Request a consult</a>
+  </div>
+</section>
+
+<nav class="svc-next-wrap" aria-label="Next service">
+  <a class="svc-next tone-consulting" href="/services/consulting">
+    <span><span class="svc-next-k">Next · Service 02</span><span class="svc-next-t">Security consulting</span></span>
+    <span class="svc-next-arrow" aria-hidden="true">→</span>
   </a>
-</div>
+</nav>
 </main>
 
 <div class="svc-legal"><p>This page describes technical work, not legal advice or a compliance guarantee.</p></div>
@@ -167,7 +149,6 @@
   <span>© 2026 Cobalu</span>
 </footer>
 </div>
-<script src="/assets/instrument-hero.js" defer></script>
 <script src="/assets/menu.js" defer></script>
 <script src="/assets/product.js" defer></script>
 <script src="/assets/notice.js" defer></script>

@@ -1,17 +1,7 @@
-/* Cobalu service pages (services/api, services/consulting, services/private-ai) and the services index.
-   Built on product.css (same hero, how-it-works section, demo band and Next card as a product page); the accent comes
-   from the page's tone class (assets/tone.css). No inline <style> blocks (CSP). */
+/* Cobalu services index (services.html) and the three service pages (services/*), from Jordan's Services mockups.
+   Built on product.css (header, nav, footer). On a service page the accent and the page ground come from its tone class
+   (assets/tone.css). No inline <style> blocks (CSP). */
 
-/* plain-text trust strip under the hero: facts, not badges */
-.svc-trust{max-width:1240px;margin:0 auto;padding:var(--space-6) clamp(20px,5vw,72px) 0;box-sizing:border-box}
-.svc-trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-3) var(--space-6)}
-.svc-trust li{position:relative;padding-left:20px;font-size:16px;line-height:1.45;color:var(--color-neutral-200);text-wrap:pretty}
-.svc-trust li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--tone)}
-
-/* short engagement timeline (Consulting and Private AI only): three or four numbered steps */
-.svc-timeline{list-style:none;margin:clamp(40px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--space-6) var(--space-4);counter-reset:step}
-.svc-timeline li{counter-increment:step;padding-top:var(--space-4);border-top:1px solid var(--color-neutral-800);font-size:17px;line-height:1.4;color:var(--color-neutral-200);text-wrap:balance}
-.svc-timeline li::before{content:counter(step,decimal-leading-zero);display:block;margin-bottom:var(--space-2);font-size:clamp(28px,3vw,36px);line-height:1;font-weight:500;letter-spacing:-.03em;color:var(--tone)}
 
 /* the one-line disclaimer above the footer */
 .svc-legal{max-width:1240px;margin:0 auto;padding:clamp(40px,6vh,64px) clamp(20px,5vw,72px) 0;box-sizing:border-box;font-size:14px;line-height:1.5;color:var(--color-neutral-500)}
@@ -52,7 +42,25 @@
 .svc-ix-list h3 a:focus-visible{outline:none}
 
 .svc-ix-band-wrap{max-width:1240px;margin:0 auto;padding:clamp(72px,11vh,120px) clamp(20px,5vw,72px) 0;box-sizing:border-box}
-.svc-ix-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-6);padding:clamp(24px,4vw,40px);background:var(--color-surface);border:1px solid var(--color-divider);border-radius:16px}
+.svc-ix-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-6);padding:clamp(24px,4vw,40px);background:rgba(255,255,255,.05);border:1px solid var(--color-divider);border-radius:16px}
 .svc-ix-band h2{margin:0;font-family:var(--font-heading);font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:500}
 .svc-ix-band .btn{text-decoration:none;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.svc-ix-arrow{transition:none}.svc-ix-list li:hover .svc-ix-arrow{transform:none}}
+
+/* service pages (body.svc-page): the services index layout on the service's own ground, with the art and the outlined
+   buttons in the service tone, three numbered features, the contact band and a one-line Next link */
+body.svc-page{background:var(--tone-ground)}
+.svc-page .pp-root{font-family:var(--font-body);color:var(--color-text);background:var(--tone-ground);font-variant-numeric:tabular-nums}
+.svc-page .svc-ix-bits{color:var(--tone)}
+.svc-page .btn-primary{color:var(--tone);border-color:var(--tone)}
+.svc-page .btn-primary:hover{background:color-mix(in srgb,var(--tone) 12%,transparent)}
+.svc-page .btn-primary:active{background:color-mix(in srgb,var(--tone) 22%,transparent)}
+.svc-feats h3{color:var(--color-neutral-100)}
+.svc-next-wrap{max-width:1240px;margin:0 auto;padding:clamp(56px,8vh,88px) clamp(20px,5vw,72px) 0;box-sizing:border-box}
+.pp .svc-next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:var(--space-8);border-top:1px solid var(--color-divider);color:var(--color-neutral-100);text-decoration:none}
+.svc-next-k{display:block;margin-bottom:var(--space-2);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;color:var(--color-neutral-400)}
+.svc-next-t{display:block;font-family:var(--font-heading);font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.02em;font-weight:500}
+.svc-next-arrow{font-size:28px;line-height:1;color:var(--tone);transition:transform .2s}
+.pp .svc-next:hover{color:var(--tone)}
+.svc-next:hover .svc-next-arrow{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.svc-next-arrow{transition:none}.svc-next:hover .svc-next-arrow{transform:none}}
