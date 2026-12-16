@@ -9,3 +9,4 @@ README*
 .wrangler
 node_modules
 _ds/**/readme.md
+worker

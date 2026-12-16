@@ -7,18 +7,22 @@
 # Inline style="" attributes need style-src-attr 'unsafe-inline' (they cannot be hashed in practice).
 # script-src and connect-src also allow Cloudflare Web Analytics (static.cloudflareinsights.com),
 # which Cloudflare may inject; without this the browser reports a CSP error.
+# form-action 'self' lets the consult form at /consult post to /api/consult when JavaScript is off; with JavaScript it
+# posts with fetch, which connect-src 'self' covers. Turnstile is off; enabling it needs https://challenges.cloudflare.com
+# in script-src and frame-src (see README). The Worker script (worker/index.js) sets its own headers on /api/* replies.
 #
 # Caching: HTML and anything not listed below keep Cloudflare's default (revalidate on every load).
 # Rules that match the same file are merged (values get appended), so keep the path patterns below
 # from overlapping.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; media-src 'none'; object-src 'none'; manifest-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; media-src 'none'; object-src 'none'; manifest-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
 
 # Fonts never change under the same file name (a new version gets a new name), so cache them for a year.
 /fonts/*
@@ -30,3 +34,7 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /_ds/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# The share image is fetched by link-preview services and other sites, so it is not limited to same-origin loads.
+/assets/og.png
+  ! Cross-Origin-Resource-Policy

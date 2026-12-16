@@ -1,0 +1,4 @@
+Contact: mailto:hello@cobalu.com
+Expires: 2027-12-16T05:00:00.000Z
+Preferred-Languages: en
+Canonical: https://cobalu.com/.well-known/security.txt

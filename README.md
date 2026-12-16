@@ -15,6 +15,14 @@ services/api.html      Service 01 CyberData API        /services/api  (moved fro
 services/consulting.html  Service 02 Security consulting  /services/consulting
 services/private-ai.html  Service 03 Private AI         /services/private-ai
 privacy.html           privacy statement               /privacy
+consult.html           consult / early-access form     /consult  (posts to /api/consult; ?topic= preselects the topic)
+404.html               branded not-found page (served with status 404 via assets.not_found_handling)
+worker/index.js        Worker script for POST /api/consult only (assets.run_worker_first = /api/*): stores each request in
+                       the LeadStore Durable Object (SQLite) and emails it through the EMAIL binding
+assets/consult.js      consult form: topic preselect, checks, fetch submit, success and error states
+assets/consult.css     consult form and 404 page rules
+assets/og.png          1200x630 share image (og:image and twitter:image)
+sitemap.xml, robots.txt, .well-known/security.txt, favicon.ico, apple-touch-icon.png
 assets/hero.js         home hero: the coastline canvas. ~30 fps, pixel ratio capped at 2, pauses off screen, one
                        still frame under reduced motion
 assets/instrument-hero.js  <cobalu-instrument> custom element: product and service heroes, the home and services
@@ -64,7 +72,7 @@ eyebrows ("Product 02 · ...", "Service 01 · ...") and the Next cards, so chang
 loop within a family: Renegade, Sojourner, Savant; CyberData API, Security consulting, Private AI.
 
 Service pages say who they are for as "teams that handle sensitive data" and name no industries. They show no prices,
-and every call to action is an email link to hello@cobalu.com (the CSP blocks forms). Compliance wording on the
+and every call to action goes to the consult form at /consult (product pages say "Get early access" and pass ?topic=). Compliance wording on the
 service pages is the approved wording; do not add "HIPAA compliant", "SOC 2 certified", "CMMC ready", "guaranteed
 secure", "air-gapped", "military-grade", insured or bonded, client names or logos, or any accreditation Cobalu does not
 hold.
@@ -103,3 +111,29 @@ diagram's wording, change it in both. Edit the HTML and CSS directly; there is n
 `/assets/*` and `/_ds/*` one hour plus `stale-while-revalidate=86400`, because those files are not fingerprinted
 and keep their names between releases. HTML keeps Cloudflare's default (revalidate every load), so a deploy shows up
 immediately.
+
+## Bottom call to action
+
+Every product page, /services and each service page ends with the same .cta-band (assets/site.css) just above the
+footer: a heading, one line and one outlined button. The section's tone class colours it (tone-renegade, ...,
+tone-site for /services). Products say "Get early access" (they are in development); services say "Request a consult".
+
+## Consult form: where requests go
+
+- Stored: every request is written to the LeadStore Durable Object (SQLite, one instance named "leads", table leads).
+  Read them in the Cloudflare dashboard under Workers & Pages > cobalu-site > Durable Objects > LeadStore (Data Studio).
+  Each Preview has its own separate storage, so preview tests never mix with production.
+- Emailed: to LEAD_TO (hello@cobalu.com) from LEAD_FROM (consult@cobalu.com) through the Email Service binding EMAIL,
+  with Reply-To set to the visitor. This needs cobalu.com onboarded to Email Sending (Compute > Email Service > Email
+  Sending > Onboard Domain). Onboarding adds records on cf-bounce.cobalu.com and cf-bounce._domainkey.cobalu.com only and
+  leaves an existing DMARC record alone, so the Microsoft 365 MX and SPF are untouched. On the Workers Free plan, also
+  verify hello@cobalu.com as a destination address. Until then the send fails, the request is still stored, and the
+  row's email_error column says why.
+- The API answers success only if the request was stored or emailed; otherwise the page shows the email address.
+- Spam: a hidden honeypot field (filled requests are stored with spam = 1 and never emailed), server-side length
+  limits, a same-origin check, and 5 requests per IP per hour (the IP is kept only as a one-way hash).
+- Turnstile is built in but off. To turn it on: create a Managed Turnstile widget for cobalu.com and www.cobalu.com,
+  store its secret with "npx wrangler secret put TURNSTILE_SECRET", add the widget to consult.html
+  (div class="cf-turnstile" data-sitekey="..." data-action="consult", plus the api.js script), add
+  https://challenges.cloudflare.com to script-src and frame-src in _headers, update the privacy page, then set
+  TURNSTILE_ENABLED to "true" in wrangler.jsonc.
