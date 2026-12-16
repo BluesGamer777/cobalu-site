@@ -108,6 +108,10 @@ diagram's wording, change it in both. Edit the HTML and CSS directly; there is n
 and keep their names between releases. HTML keeps Cloudflare's default (revalidate every load), so a deploy shows up
 immediately.
 
+Every CSS and JS reference in the HTML carries `?v=<hash>`, a short hash of the CSS and JS files. Browsers
+cache by full URL, so after a deploy the new HTML asks for a new URL and can never be paired with a stylesheet or script
+cached from an earlier deploy. When you change any CSS or JS, update the `?v=` value on every page (any new value works).
+
 ## Bottom call to action
 
 Every product page and each service page ends with the same .cta-band (assets/site.css) just above the
