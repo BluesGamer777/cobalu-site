@@ -7,27 +7,32 @@ from `main`, with no build step. Pushes to `main` deploy to production; other br
 ```
 index.html             home page: hero, Products (3 cards), Services (3 cards), Approach (three rules), Contact.
                        Static HTML, so the content reads with JavaScript off and can be indexed
-renegade.html          Product 01 Renegade             /renegade
-sojourner.html         Product 02 Sojourner            /sojourner
-savant.html            Product 03 Savant               /savant   (replaces Network Analyst)
-services.html          Services index                  /services
-services/api.html      Service 01 CyberData API        /services/api  (moved from api.html; /api and /api.html 301 here)
-services/consulting.html  Service 02 Security consulting  /services/consulting
-services/private-ai.html  Service 03 Private AI         /services/private-ai
-privacy.html           privacy statement               /privacy
+renegade.html          Renegade             /renegade
+sojourner.html         Sojourner            /sojourner
+savant.html            Savant               /savant   (replaces Network Analyst)
+services/api.html      CyberData API        /services/api  (moved from api.html; /api and /api.html 301 here)
+services/consulting.html  Security consulting  /services/consulting
+services/sovereign-ai.html  Sovereign AI (was Private AI)    /services/sovereign-ai  (/services/private-ai 301 here)
+privacy.html           privacy statement, legal note and terms of use   /privacy  (/legal 301s to /privacy#legal)
+consult.html           consult / early-access form     /consult  (posts to /api/consult; ?topic= preselects the topic)
+404.html               branded not-found page (served with status 404 via assets.not_found_handling)
+worker/index.js        Worker script for POST /api/consult only (assets.run_worker_first = /api/*): stores each request in
+                       the LeadStore Durable Object (SQLite) and emails it through the EMAIL binding
+assets/consult.js      consult form: topic preselect, checks, fetch submit, success and error states
+assets/consult.css     consult form and 404 page rules
+assets/og.png          1200x630 share image (og:image and twitter:image)
+sitemap.xml, robots.txt, .well-known/security.txt, favicon.ico, apple-touch-icon.png
 assets/hero.js         home hero: the coastline canvas. ~30 fps, pixel ratio capped at 2, pauses off screen, one
                        still frame under reduced motion
-assets/instrument-hero.js  <cobalu-instrument> custom element: product and service heroes, the home and services
-                       cards and the Next cards (vanilla JS, ~30 fps, pauses off screen, one still frame at t = 0 under
+assets/instrument-hero.js  <cobalu-instrument> custom element: product and service heroes, and the home cards (vanilla JS, ~30 fps, pauses off screen, one still frame at t = 0 under
                        reduced motion, so every scene must look complete at t = 0). Variants in use: Renegade = ring
                        (renegade_z), Sojourner = sonar scope (sojourner_a), Savant = sand (analyst_r), CyberData API =
-                       brain (api_k), Security consulting = scope gate (consulting_s), Private AI = closed office
+                       brain (api_k), Security consulting = scope gate (consulting_s), Sovereign AI = closed office
                        (privateai_p)
 assets/tone.css        page accents: one class per product or service (.tone-renegade, .tone-api, ...) sets --tone,
-                       --tone-ground and --tone-glow, which the hero, eyebrow, icons, cards and Next cards read
+                       --tone-ground and --tone-glow, which the hero, icons and cards read
 assets/product.css     layout for the product pages, the service pages and the privacy page
-assets/services.css    service page parts: hero eyebrow and call to action, trust strip, checklist, engagement
-                       timeline, three-rules callout, FAQ (native <details>), legal line
+assets/services.css    service page parts: product-style hero, how-it-works section
 assets/home.css        home page rules
 assets/site.css        shared rules: self-hosted @font-face, shared tokens (section padding steps, the hero sea colour),
                        eyebrows, instrument cards and grid, Products and Services dropdowns, cookie notice, privacy
@@ -52,19 +57,18 @@ rendered static HTML, with hover rules as plain CSS, so nothing needs React or a
 ## Links and addresses
 
 Links and asset paths are root-relative (`/assets/site.css`, `/services/api`) and use the clean addresses, because
-pages now live at two folder depths. Workers static assets serves `/renegade` from `renegade.html` and `/services`
-from `services.html` (the `.html` addresses answer with a redirect to the clean one). Because of the root paths, the
+pages now live at two folder depths. Workers static assets serves `/renegade` from `renegade.html` (the `.html` addresses answer with a redirect to the clean one). Because of the root paths, the
 site is meant to be served from the root of a domain (cobalu.com or a preview URL), not from a sub-path.
 
-## Numbering, products and services
+## Products and services
 
-Products are numbered 01 to 03 (Renegade, Sojourner, Savant) and services 01 to 03 (CyberData API, Security
-consulting, Private AI). The numbers are typed into the nav dropdowns, the home cards, the services index cards, the
-eyebrows ("Product 02 · ...", "Service 01 · ...") and the Next cards, so change them everywhere together. Next cards
-loop within a family: Renegade, Sojourner, Savant; CyberData API, Security consulting, Private AI.
+Products: Renegade, Sojourner, Savant. Services: CyberData API, Security consulting, Sovereign AI (renamed from
+Sovereign AI). There are no product or service numbers or hero eyebrows on the site. The old /services index page was
+removed; /services, /services/ and /services.html 301 to the home Services section (/#services). Product and service
+pages have no "Next" links; each ends with its own content, the shared contact band and the footer.
 
 Service pages say who they are for as "teams that handle sensitive data" and name no industries. They show no prices,
-and every call to action is an email link to hello@cobalu.com (the CSP blocks forms). Compliance wording on the
+and every call to action goes to the consult form at /consult (product pages say "Get early access" and pass ?topic=). Compliance wording on the
 service pages is the approved wording; do not add "HIPAA compliant", "SOC 2 certified", "CMMC ready", "guaranteed
 secure", "air-gapped", "military-grade", insured or bonded, client names or logos, or any accreditation Cobalu does not
 hold.
@@ -87,9 +91,9 @@ fonts are same-origin files (the typefaces are self-hosted in `fonts/`, so no fo
 
 Product pages follow the ProductPage design: a full-screen hero with an animated instrument
 (`assets/instrument-hero.js`), the name and a one-line pitch, then a "how it works" section with an animated SVG
-diagram (SMIL, no script) and three features, a demo call to action and a Next card. Service pages reuse it and add
-an eyebrow and an email call to action in the hero, a trust strip, what's included, who it's for, an engagement
-timeline (Consulting and Private AI only), a three-rules callout, an FAQ and a legal line above the footer. Icons are
+diagram (SMIL, no script) and three features, then the shared contact band and the footer. Service pages use the same
+layout: a full-screen hero with a ones-and-zeros canvas scene (assets/svc-hero.js) behind the name and a one-line subtitle, a round
+down arrow to a how-it-works section (animated SVG diagram plus three features), then the contact band and the footer. Icons are
 inline SVG (Phosphor, MIT).
 
 Each diagram exists twice in the page: a wide SVG (desktop, 900px and up) and a narrow, stacked SVG
@@ -103,3 +107,45 @@ diagram's wording, change it in both. Edit the HTML and CSS directly; there is n
 `/assets/*` and `/_ds/*` one hour plus `stale-while-revalidate=86400`, because those files are not fingerprinted
 and keep their names between releases. HTML keeps Cloudflare's default (revalidate every load), so a deploy shows up
 immediately.
+
+Every CSS and JS reference in the HTML carries `?v=<hash>`, a short hash of the CSS and JS files. Browsers
+cache by full URL, so after a deploy the new HTML asks for a new URL and can never be paired with a stylesheet or script
+cached from an earlier deploy. When you change any CSS or JS, update the `?v=` value on every page (any new value works).
+
+## Bottom call to action
+
+Every product page and each service page ends with the same .cta-band (assets/site.css) just above the
+footer: a heading, one line and one outlined button. The section's tone class colours it (tone-renegade, ...,
+tone-site). Products say "Get early access" (they are in development); services say "Request a consult".
+
+## Consult form: where requests go
+
+- Stored: every request is written to the LeadStore Durable Object (SQLite, one instance named "leads", table leads).
+  Read them in the Cloudflare dashboard under Workers & Pages > cobalu-site > Durable Objects > LeadStore (Data Studio).
+  Each Preview has its own separate storage, so preview tests never mix with production.
+- Emailed: to LEAD_TO (hello@cobalu.com) from LEAD_FROM (consult@cobalu.com) through the Email Service binding EMAIL,
+  with Reply-To set to the visitor. This needs cobalu.com onboarded to Email Sending (Compute > Email Service > Email
+  Sending > Onboard Domain). Onboarding adds records on cf-bounce.cobalu.com and cf-bounce._domainkey.cobalu.com only and
+  leaves an existing DMARC record alone, so the Microsoft 365 MX and SPF are untouched. On the Workers Free plan, also
+  verify hello@cobalu.com as a destination address. Until then the send fails, the request is still stored, and the
+  row's email_error column says why.
+- The API answers success only if the request was stored or emailed; otherwise the page shows the email address.
+- Spam: a hidden honeypot field (filled requests are stored with spam = 1 and never emailed), server-side length
+  limits, a same-origin check, and 5 requests per IP per hour (the IP is kept only as a one-way hash).
+- Turnstile is built in but off. To turn it on: create a Managed Turnstile widget for cobalu.com and www.cobalu.com,
+  store its secret with "npx wrangler secret put TURNSTILE_SECRET", add the widget to consult.html
+  (div class="cf-turnstile" data-sitekey="..." data-action="consult", plus the api.js script), add
+  https://challenges.cloudflare.com to script-src and frame-src in _headers, update the privacy page, then set
+  TURNSTILE_ENABLED to "true" in wrangler.jsonc.
+
+## Service hero scenes and diagrams
+
+assets/svc-hero.js draws one scene per service page on a canvas (data-concept on .svc-hero-art): api = "Risk terrain"
+(a rolling landscape of bits whose high peaks glow), consulting = "Scope scan" (a scan passes only inside a scope frame
+and brackets findings), sovereign = "Contained flow" (bits swirl around a glowing core inside an office outline). 30 fps
+cap, pixel ratio capped at 2, paused off screen and in hidden tabs; one still frame under reduced motion. Without
+JavaScript, svc-hero.css shows a still PNG of the same scene (assets/hero-still-*.png).
+
+Every product and service page has its own how-it-works diagram, and none share a visual or motion: Renegade = week
+strip and severity bars, Sojourner = radar sweep, Savant = network map, CyberData API = feeds into a gauge, Security
+consulting = scope frame with checks, Sovereign AI = office outline with a model chip and a typed answer.

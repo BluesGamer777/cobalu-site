@@ -22,8 +22,6 @@ body.pp{margin:0;padding:0;background:var(--color-bg);color:var(--color-text)}
 .pp.has-cookie-notice .pp-down{bottom:calc(var(--space-6) + var(--cn-h,0px))}
 
 /* next-product card */
-.pp .pp-next{transition:box-shadow .2s}
-.pp .pp-next:hover{color:var(--color-text);box-shadow:var(--shadow-md)}
 .pp .pp-foot a{color:var(--color-neutral-400);text-decoration:none}
 .pp .pp-foot a:hover{color:var(--color-accent-300)}
 

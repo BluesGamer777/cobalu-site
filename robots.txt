@@ -1,0 +1,5 @@
+# Cloudflare's managed robots.txt (content signals) is added in front of this file at the edge; keep it that way.
+User-agent: *
+Allow: /
+
+Sitemap: https://cobalu.com/sitemap.xml

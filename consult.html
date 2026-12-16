@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a consult — Cobalu</title>
+<meta name="description" content="Tell us what you need: security consulting, the CyberData API, Sovereign AI or early access to Renegade, Sojourner and Savant. We reply within one business day.">
+<meta property="og:title" content="Request a consult — Cobalu">
+<meta property="og:description" content="Tell us what you need: security consulting, the CyberData API, Sovereign AI or early access to Renegade, Sojourner and Savant. We reply within one business day.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://cobalu.com/consult">
+<meta property="og:url" content="https://cobalu.com/consult">
+<meta property="og:site_name" content="Cobalu">
+<meta property="og:image" content="https://cobalu.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cobalu wordmark on a dark field of ones and zeros">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Request a consult — Cobalu">
+<meta name="twitter:description" content="Tell us what you need: security consulting, the CyberData API, Sovereign AI or early access to Renegade, Sojourner and Savant. We reply within one business day.">
+<meta name="twitter:image" content="https://cobalu.com/assets/og.png">
+<meta name="theme-color" content="#161826">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/_ds/nocturne-091c3e8f-da90-42c3-a461-910156f088cf/styles.css?v=39841072">
+<link rel="stylesheet" href="/assets/site.css?v=39841072">
+<link rel="stylesheet" href="/assets/tone.css?v=39841072">
+<link rel="stylesheet" href="/assets/product.css?v=39841072">
+<link rel="stylesheet" href="/assets/consult.css?v=39841072">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/boot.js?v=39841072"></script>
+</head>
+<body class="pp tone-site">
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="pp-root" style="font-family:var(--font-body);color:var(--color-text);background:var(--color-bg);font-variant-numeric:tabular-nums">
+<header class="pp-head">
+  <a class="pp-brand" href="/">Cobalu</a>
+  <nav aria-label="Primary" class="pp-nav">
+    <div class="nav-dd"><a class="nav-dd-link" href="/#products" aria-haspopup="true" aria-expanded="false">Products<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="/renegade">Renegade</a><a href="/sojourner">Sojourner</a><a href="/savant">Savant</a></div></div></div><div class="nav-dd"><a class="nav-dd-link" href="/#services" aria-haspopup="true" aria-expanded="false">Services<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="/services/api">CyberData API</a><a href="/services/consulting">Security consulting</a><a href="/services/sovereign-ai">Sovereign AI</a></div></div></div>
+    <a href="/consult" aria-current="page">Contact</a>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+<div class="cx">
+  <section class="cx-intro" aria-labelledby="cx-title">
+    <p class="eyebrow"><span class="eyebrow-n">Contact</span> · Consult or early access</p>
+    <h1 id="cx-title">Request a consult</h1>
+    <p class="cx-lede">Tell us what you need. We reply within one business day.</p>
+    <ol class="cx-steps" aria-label="What happens next">
+      <li>A short call about your goals.</li>
+      <li>A written scope and quote.</li>
+      <li>The work, and a report you keep.</li>
+    </ol>
+    <p class="cx-alt">Prefer email? <a href="mailto:hello@cobalu.com">hello@cobalu.com</a></p>
+  </section>
+
+  <section class="cx-card" aria-label="Consult request form">
+    <div class="cx-msg ok" id="sent" tabindex="-1" role="status">
+      <h2>Thanks, we have it.</h2>
+      <p>We'll reply within one business day from hello@cobalu.com.</p>
+    </div>
+    <div class="cx-msg bad" id="failed" tabindex="-1" role="alert">
+      <h2>That didn't send.</h2>
+      <p id="failed-text">We couldn't send your request. Please email us instead, and we'll reply just as fast.</p>
+      <p><a href="mailto:hello@cobalu.com?subject=Consult%20request">hello@cobalu.com</a></p>
+    </div>
+    <form id="consult-form" class="cx-form" action="/api/consult" method="post" novalidate>
+      <div class="cx-field">
+        <label for="f-name">Name<span class="req" aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="name-err">
+        <p class="cx-err" id="name-err" aria-live="polite"></p>
+      </div>
+      <div class="cx-field">
+        <label for="f-email">Work email<span class="req" aria-hidden="true">*</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="email-err">
+        <p class="cx-err" id="email-err" aria-live="polite"></p>
+      </div>
+      <div class="cx-field">
+        <label for="f-company">Company <span class="opt">(optional)</span></label>
+        <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="120" aria-describedby="company-err">
+        <p class="cx-err" id="company-err" aria-live="polite"></p>
+      </div>
+      <div class="cx-field">
+        <label for="f-size">Company size <span class="opt">(optional)</span></label>
+        <select id="f-size" name="size" aria-describedby="size-err">
+          <option value="">Choose…</option>
+          <option value="1-10">1–10</option>
+          <option value="11-50">11–50</option>
+          <option value="51-200">51–200</option>
+          <option value="201-1000">201–1000</option>
+          <option value="1000+">1000+</option>
+        </select>
+        <p class="cx-err" id="size-err" aria-live="polite"></p>
+      </div>
+      <div class="cx-field full">
+        <label for="f-topic">Topic</label>
+        <select id="f-topic" name="topic" aria-describedby="topic-err">
+          <option value="consulting">Security consulting</option>
+          <option value="api">CyberData API</option>
+          <option value="sovereign-ai">Sovereign AI</option>
+          <option value="renegade">Early access: Renegade</option>
+          <option value="sojourner">Early access: Sojourner</option>
+          <option value="savant">Early access: Savant</option>
+          <option value="other" selected>Other</option>
+        </select>
+        <p class="cx-err" id="topic-err" aria-live="polite"></p>
+      </div>
+      <div class="cx-field full">
+        <label for="f-message">Message<span class="req" aria-hidden="true">*</span></label>
+        <textarea id="f-message" name="message" required maxlength="2000" rows="6" aria-describedby="message-err message-count"></textarea>
+        <span class="cx-count" id="message-count" aria-live="off"></span>
+        <p class="cx-err" id="message-err" aria-live="polite"></p>
+      </div>
+      <div class="cx-hp" aria-hidden="true">
+        <label for="f-website">Leave this empty</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="cx-consent">We use these details only to reply. See our <a href="/privacy">privacy statement</a>.</p>
+      <div class="cx-actions">
+        <button class="btn btn-primary" type="submit">Send request <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </section>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-grid">
+    <nav class="site-foot-col" aria-label="Products">
+      <h2>Products</h2>
+      <a href="/renegade">Renegade</a>
+      <a href="/sojourner">Sojourner</a>
+      <a href="/savant">Savant</a>
+    </nav>
+    <nav class="site-foot-col" aria-label="Services">
+      <h2>Services</h2>
+      <a href="/services/api">CyberData API</a>
+      <a href="/services/consulting">Security consulting</a>
+      <a href="/services/sovereign-ai">Sovereign AI</a>
+    </nav>
+    <nav class="site-foot-col" aria-label="Company">
+      <h2>Company</h2>
+      <a href="/consult" aria-current="page">Contact</a>
+      <a href="/#about">About</a>
+      <a href="/privacy">Privacy and legal</a>
+    </nav>
+  </div>
+  <div class="site-foot-bottom">
+    <span>© 2026 Cobalu</span>
+  </div>
+</footer>
+</div>
+<script src="/assets/menu.js?v=39841072" defer></script>
+<script src="/assets/consult.js?v=39841072" defer></script>
+<script src="/assets/notice.js?v=39841072" defer></script>
+</body>
+</html>

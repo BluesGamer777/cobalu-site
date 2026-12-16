@@ -13,4 +13,6 @@
 .tone-api{--tone:#ecc57a;--tone-ground:#272012;--tone-glow:#3b301a}
 .tone-consulting{--tone:#7db4f2;--tone-ground:#131d28;--tone-glow:#1b2a3b}
 .tone-private-ai{--tone:#e59bc8;--tone-ground:#28131f;--tone-glow:#3b1b2f}
+/* The site accent as a tone, for parts that are not about one product or service (/services, /consult, 404) */
+.tone-site{--tone:#9184d9;--tone-ground:#1b1b2c;--tone-glow:#272640}
 .tone{color:var(--tone)}

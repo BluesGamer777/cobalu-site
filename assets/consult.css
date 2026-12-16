@@ -1,0 +1,59 @@
+/* Consult form page (/consult) and the 404 page. */
+.cx{max-width:1240px;margin:0 auto;padding:clamp(48px,8vh,96px) clamp(20px,5vw,72px) 0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+@media (max-width:899px){.cx{grid-template-columns:minmax(0,1fr)}}
+.cx-intro h1{margin:0;font-family:var(--font-heading);font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-.03em;font-weight:500;color:var(--color-neutral-100)}
+.cx-intro .eyebrow{margin:0 0 var(--space-4)}
+.cx-lede{margin:var(--space-6) 0 0;max-width:26em;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--color-neutral-300);text-wrap:pretty}
+.cx-steps{list-style:none;margin:clamp(28px,4vh,40px) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--space-4);counter-reset:cx}
+.cx-steps li{display:flex;gap:var(--space-4);align-items:baseline;font-size:16px;line-height:1.5;color:var(--color-neutral-300)}
+.cx-steps li::before{counter-increment:cx;content:"0" counter(cx);flex-shrink:0;font-size:14px;font-weight:600;color:var(--tone)}
+.cx-alt{margin:clamp(28px,4vh,40px) 0 0;font-size:16px;color:var(--color-neutral-400)}
+.cx-alt a{display:inline-flex;align-items:center;min-height:44px}
+
+.cx-card{padding:clamp(20px,3.4vw,40px);border:1px solid var(--color-divider);border-radius:16px;background:linear-gradient(160deg,var(--color-surface),var(--color-bg))}
+.cx-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-6) var(--space-6)}
+@media (max-width:600px){.cx-form{grid-template-columns:minmax(0,1fr)}}
+.cx-field{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.cx-field.full{grid-column:1/-1}
+.cx-field label{font-size:15px;font-weight:500;color:var(--color-neutral-200)}
+.cx-field .req{color:var(--tone);margin-left:2px}
+.cx-field .opt{font-weight:400;color:var(--color-neutral-500)}
+.cx-field input,.cx-field select,.cx-field textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);background:#11131e;color:var(--color-neutral-100);font:inherit;font-size:16px;line-height:1.4}
+.cx-field textarea{min-height:150px;resize:vertical}
+.cx-field select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,var(--color-neutral-400) 50%),linear-gradient(135deg,var(--color-neutral-400) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.cx-field input:focus,.cx-field select:focus,.cx-field textarea:focus{outline:2px solid var(--tone);outline-offset:1px;border-color:var(--tone)}
+.cx-field [aria-invalid="true"]{border-color:#f08a8a}
+.cx-field .cx-err{min-height:0;margin:0;font-size:14px;color:#f3a3a3}
+.cx-field .cx-err:empty{display:none}
+.cx-count{align-self:flex-end;font-size:13px;color:var(--color-neutral-500)}
+.cx-hp{position:absolute !important;left:-10000px !important;width:1px;height:1px;overflow:hidden}
+.cx-consent{grid-column:1/-1;margin:0;font-size:14px;line-height:1.5;color:var(--color-neutral-400)}
+.cx-consent a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;vertical-align:middle}
+.cx-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4)}
+.cx-actions .btn{gap:10px;color:var(--tone);border-color:var(--tone);background:transparent;font-weight:500;cursor:pointer}
+.cx-actions .btn:hover{background:color-mix(in srgb,var(--tone) 12%,transparent)}
+.cx-actions .btn:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
+.cx-actions .btn[disabled]{opacity:.6;cursor:progress}
+.cx-ts:empty{display:none}
+
+/* Result messages. With JS, consult.js shows one and hides the form. Without JS the Worker redirects to #sent or
+   #failed and :target shows it. */
+.cx-msg{display:none;padding:clamp(20px,3vw,32px);border-radius:12px;border:1px solid var(--color-divider)}
+.cx-msg h2{margin:0 0 var(--space-2);font-family:var(--font-heading);font-size:clamp(24px,2.6vw,30px);line-height:1.15;font-weight:500;color:var(--color-neutral-100)}
+.cx-msg p{margin:0;font-size:16px;line-height:1.55;color:var(--color-neutral-300)}
+.cx-msg p+p{margin-top:var(--space-2)}
+.cx-msg a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;vertical-align:middle}
+.cx-msg.ok{border-color:color-mix(in srgb,var(--tone) 50%,transparent);background:color-mix(in srgb,var(--tone) 8%,transparent)}
+.cx-msg.bad{border-color:#7a3b3b;background:rgba(240,138,138,.07);margin-bottom:var(--space-6)}
+.cx-msg:target,.cx-msg.show{display:block}
+.cx-card:has(#sent:target) .cx-form,.cx-card.is-sent .cx-form{display:none}
+.cx-msg:focus{outline:none}
+
+/* 404 */
+.nf{max-width:1240px;margin:0 auto;padding:clamp(72px,14vh,160px) clamp(20px,5vw,72px) clamp(40px,8vh,96px);box-sizing:border-box}
+.nf-code{margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:clamp(15px,1.4vw,17px);color:var(--tone);white-space:pre;overflow:hidden}
+.nf h1{margin:var(--space-4) 0 0;font-family:var(--font-heading);font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.03em;font-weight:500;color:var(--color-neutral-100)}
+.nf p{margin:var(--space-6) 0 0;max-width:30em;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--color-neutral-300)}
+.nf-actions{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
+.nf-actions .btn{text-decoration:none}
+.nf-actions .btn-primary{color:var(--tone);border-color:var(--tone)}

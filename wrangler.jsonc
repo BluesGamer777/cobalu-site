@@ -1,18 +1,53 @@
-// Cloudflare Workers config for cobalu.com: a static-assets-only Worker serving the repo root.
-// Mirrors the production Worker's settings (compatibility date, observability). Custom domains
-// cobalu.com and www.cobalu.com are managed in the dashboard, so no routes here.
-// "previews": {} is required by `npx wrangler preview`, which Workers Builds runs for non-production branches.
+// Cloudflare Workers config for cobalu.com. Custom domains cobalu.com and www.cobalu.com are managed in the dashboard,
+// so no routes here. Workers Builds deploys main to production and runs "npx wrangler preview" for other branches
+// ("previews" is required for that, and Previews do not inherit top-level bindings or vars, so they are repeated there).
+//
+// Static assets (the repo root) are served first, with _headers, _redirects and the 404 page. Only /api/* runs the
+// Worker script (worker/index.js), which handles the consult form (POST /api/consult).
+//
+// Consult requests are stored in a SQLite Durable Object (LeadStore). Production gets its own storage on deploy; each
+// Preview gets a separate, automatically provisioned namespace, so preview tests never mix with real leads.
+// They are also emailed to LEAD_TO through the Email Service binding EMAIL once cobalu.com is onboarded to Email
+// Sending (dashboard step, see README). Until then the send fails and the request is still stored.
+// Turnstile is off: set TURNSTILE_ENABLED to "true" only after adding the sitekey to consult.html and the secret
+// TURNSTILE_SECRET (see README).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cobalu-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-29",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "LEADS", "class_name": "LeadStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LeadStore"] }],
+  "send_email": [{ "name": "EMAIL", "destination_address": "hello@cobalu.com" }],
+  "vars": {
+    "LEAD_TO": "hello@cobalu.com",
+    "LEAD_FROM": "consult@cobalu.com",
+    "TURNSTILE_ENABLED": "false",
+    "TURNSTILE_HOSTNAMES": "cobalu.com,www.cobalu.com"
   },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
     "logs": { "enabled": true, "head_sampling_rate": 1, "persist": true, "invocation_logs": true }
   },
-  "previews": {}
+  "previews": {
+    "durable_objects": {
+      "bindings": [{ "name": "LEADS", "class_name": "LeadStore" }]
+    },
+    "send_email": [{ "name": "EMAIL", "destination_address": "hello@cobalu.com" }],
+    "vars": {
+      "LEAD_TO": "hello@cobalu.com",
+      "LEAD_FROM": "consult@cobalu.com",
+      "TURNSTILE_ENABLED": "false",
+      "TURNSTILE_HOSTNAMES": ""
+    }
+  }
 }
