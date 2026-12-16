@@ -13,7 +13,7 @@ savant.html            Savant               /savant   (replaces Network Analyst)
 services/api.html      CyberData API        /services/api  (moved from api.html; /api and /api.html 301 here)
 services/consulting.html  Security consulting  /services/consulting
 services/sovereign-ai.html  Sovereign AI (was Private AI)    /services/sovereign-ai  (/services/private-ai 301 here)
-privacy.html           privacy statement               /privacy
+privacy.html           privacy statement, legal note and terms of use   /privacy  (/legal 301s to /privacy#legal)
 consult.html           consult / early-access form     /consult  (posts to /api/consult; ?topic= preselects the topic)
 404.html               branded not-found page (served with status 404 via assets.not_found_handling)
 worker/index.js        Worker script for POST /api/consult only (assets.run_worker_first = /api/*): stores each request in
@@ -92,7 +92,7 @@ fonts are same-origin files (the typefaces are self-hosted in `fonts/`, so no fo
 Product pages follow the ProductPage design: a full-screen hero with an animated instrument
 (`assets/instrument-hero.js`), the name and a one-line pitch, then a "how it works" section with an animated SVG
 diagram (SMIL, no script) and three features, then the shared contact band and the footer. Service pages use the same
-layout: a full-screen hero with the Inflow ones-and-zeros animation behind the name and a one-line subtitle, a round
+layout: a full-screen hero with a ones-and-zeros canvas scene (assets/svc-hero.js) behind the name and a one-line subtitle, a round
 down arrow to a how-it-works section (animated SVG diagram plus three features), then the contact band and the footer. Icons are
 inline SVG (Phosphor, MIT).
 
@@ -137,3 +137,15 @@ tone-site). Products say "Get early access" (they are in development); services 
   (div class="cf-turnstile" data-sitekey="..." data-action="consult", plus the api.js script), add
   https://challenges.cloudflare.com to script-src and frame-src in _headers, update the privacy page, then set
   TURNSTILE_ENABLED to "true" in wrangler.jsonc.
+
+## Service hero scenes and diagrams
+
+assets/svc-hero.js draws one scene per service page on a canvas (data-concept on .svc-hero-art): api = "Risk terrain"
+(a rolling landscape of bits whose high peaks glow), consulting = "Scope scan" (a scan passes only inside a scope frame
+and brackets findings), sovereign = "Contained flow" (bits swirl around a glowing core inside an office outline). 30 fps
+cap, pixel ratio capped at 2, paused off screen and in hidden tabs; one still frame under reduced motion. Without
+JavaScript, svc-hero.css shows a still PNG of the same scene (assets/hero-still-*.png).
+
+Every product and service page has its own how-it-works diagram, and none share a visual or motion: Renegade = week
+strip and severity bars, Sojourner = radar sweep, Savant = network map, CyberData API = feeds into a gauge, Security
+consulting = scope frame with checks, Sovereign AI = office outline with a model chip and a typed answer.

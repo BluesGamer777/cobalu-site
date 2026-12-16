@@ -1,31 +1,15 @@
-/* Cobalu services index (services.html) and the three service pages (services/*), from Jordan's Services mockups.
+/* Cobalu service pages (services/*), from Jordan's Services mockups.
    Built on product.css (header, nav, footer). On a service page the accent and the page ground come from its tone class
    (assets/tone.css). No inline <style> blocks (CSP). */
-
 
 /* the one-line disclaimer above the footer */
 .svc-legal{max-width:1240px;margin:0 auto;padding:clamp(40px,6vh,64px) clamp(20px,5vw,72px) 0;box-sizing:border-box;font-size:14px;line-height:1.5;color:var(--color-neutral-500)}
 .svc-legal p{margin:0;max-width:52em}
 
-
-/* services index (services.html): a two-column hero with the ones-and-zeros illustration, a numbered list of the three
-   services in their tones, and one contact band. The illustration is two static <pre> layers of JetBrains Mono (64
-   columns by 30 rows); the box is sized in em so the font-size alone scales it to fit any width without sideways
-   scrolling. */
-.svc-ix-art{position:relative;overflow:hidden;font-size:min(13px,2.2vw);width:38.6em;height:34.5em;max-width:100%}
-.svc-ix-bits{position:absolute;inset:0;margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:1em;line-height:1.15;letter-spacing:0;white-space:pre;color:var(--color-accent-400)}
-.svc-ix-bits-faint{opacity:.16;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
-@media (max-width:999px){
-  .svc-ix-art{justify-self:center}
-}
-
-
-
 /* service pages (body.svc-page): the services index layout on the service's own ground, with the art and the outlined
    buttons in the service tone, three numbered features, the contact band and a one-line Next link */
 body.svc-page{background:var(--tone-ground)}
 .svc-page .pp-root{font-family:var(--font-body);color:var(--color-text);background:var(--tone-ground);font-variant-numeric:tabular-nums}
-.svc-page .svc-ix-bits{color:var(--tone)}
 .svc-page .btn-primary{color:var(--tone);border-color:var(--tone)}
 .svc-page .btn-primary:hover{background:color-mix(in srgb,var(--tone) 12%,transparent)}
 .svc-page .btn-primary:active{background:color-mix(in srgb,var(--tone) 22%,transparent)}
@@ -34,7 +18,6 @@ body.svc-page{background:var(--tone-ground)}
    Inflow animation is the main visual behind the centred title, and the round down arrow scrolls to the three features. */
 .svc-hero{background:radial-gradient(ellipse 80% 70% at 50% 45%, var(--tone-glow) 0%, var(--tone-ground) 75%)}
 .svc-hero-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.svc-hero .svc-ix-art{flex:none;max-width:none;font-size:min(22px,2.4vw,3.1svh);opacity:.5}
 .svc-hero-fade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 40% at 50% 50%, color-mix(in srgb, var(--tone-ground) 72%, transparent) 0%, color-mix(in srgb, var(--tone-ground) 40%, transparent) 55%, transparent 100%), linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 70%, var(--tone-ground) 100%)}
 .svc-hero .pp-title{gap:var(--space-4)}
 .svc-hero .pp-title .eyebrow{font-size:15px;text-shadow:0 1px 18px rgba(0,0,0,.6)}
@@ -42,8 +25,4 @@ body.svc-page{background:var(--tone-ground)}
 .svc-how{max-width:1240px;margin:0 auto;padding:clamp(72px,10vh,120px) clamp(20px,5vw,72px) 0;box-sizing:border-box;scroll-margin-top:var(--space-6)}
 .svc-how h3{color:var(--color-neutral-100)}
 .svc-feat-icon{display:block;color:var(--tone)}
-@media (max-width:700px),(max-height:560px){
-  .svc-hero .svc-ix-art{font-size:min(12px,2.5vw,2.2svh)}
-}
-
 

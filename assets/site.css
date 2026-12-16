@@ -161,14 +161,10 @@ footer .foot-sep{color:var(--color-neutral-700)}
 .cta-band .btn.cta-btn:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
 @media (max-width:560px){.cta-band .btn.cta-btn{width:100%;justify-content:center}}
 
-/* Site footer (every page): small, quiet type in the manner of apple.com and linear.app. Brand plus Products,
-   Services and Company columns, a thin top divider, and a bottom row with the copyright (and, on the service pages, the
-   disclaimer) in smaller, dimmer text. Links stay neutral grey and brighten on hover or focus. On phones the brand sits
-   above a 2-column grid of link groups. */
+/* Site footer (every page): small, quiet type in the manner of apple.com and linear.app. Products,
+   Services and Company columns, a thin top divider, and a bottom row with the copyright in smaller, dimmer text. Links stay neutral grey and brighten on hover or focus. On phones the groups sit in a 2-column grid. */
 .site-foot{max-width:1240px;margin:clamp(48px,7vh,80px) auto 0;padding:clamp(28px,4vh,40px) clamp(20px,5vw,72px) 28px;box-sizing:border-box;border-top:1px solid var(--color-divider);font-size:13px;line-height:1.4;color:var(--color-neutral-500)}
-.site-foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px)}
-.site-foot-brand p{margin:0;max-width:26em;font-size:12px;line-height:1.5;color:var(--color-neutral-500)}
-.site-foot .site-foot-logo{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 -2px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--color-neutral-200);text-decoration:none}
+.site-foot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,200px));gap:24px clamp(32px,6vw,96px)}
 .site-foot-col{display:flex;flex-direction:column;align-items:flex-start}
 .site-foot-col h2{margin:0 0 2px;padding:12px 0 6px;font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1.3;color:var(--color-neutral-200)}
 .site-foot .site-foot-col a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--color-neutral-400);text-decoration:none;transition:color .15s}
@@ -176,14 +172,12 @@ footer .foot-sep{color:var(--color-neutral-700)}
 .site-foot a:focus-visible{color:var(--color-neutral-100);outline:2px solid var(--color-accent-400);outline-offset:3px;border-radius:2px}
 .site-foot .site-foot-col a[aria-current="page"]{color:var(--color-neutral-100)}
 .site-foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:clamp(20px,3vh,32px);padding-top:16px;border-top:1px solid var(--color-divider);font-size:12px;line-height:1.5;color:var(--color-neutral-500)}
-.site-foot-note{margin:0;max-width:60em}
 @media (max-width:860px){
   .site-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
-  .site-foot-brand{grid-column:1 / -1;margin-bottom:8px}
 }
 @media (prefers-reduced-motion:reduce){.site-foot .site-foot-col a{transition:none}}
 
-/* Dropdown options carry the accent of the page they open: a small dot in that colour and a label tinted with it,
+/* Dropdown options carry the accent of the page they open: the label is tinted with that colour,
    brightening to the full accent on hover, focus or when it is the current page. All accents are above 6.5:1 on the panel. */
 .nav-dd-panel a{--dd:var(--color-neutral-100)}
 .nav-dd-panel a[href="/renegade"]{--dd:#ff8a70}
@@ -192,7 +186,6 @@ footer .foot-sep{color:var(--color-neutral-700)}
 .nav-dd-panel a[href="/services/api"]{--dd:#ecc57a}
 .nav-dd-panel a[href="/services/consulting"]{--dd:#7db4f2}
 .nav-dd-panel a[href="/services/sovereign-ai"]{--dd:#e59bc8}
-.nav-dd-panel a::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dd)}
 .nav-dd-panel a{color:color-mix(in srgb,var(--dd) 72%,var(--color-neutral-100)) !important}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible,.nav-dd-panel a[aria-current="page"]{color:var(--dd) !important}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible{background:color-mix(in srgb,var(--dd) 10%,var(--color-neutral-900))}
