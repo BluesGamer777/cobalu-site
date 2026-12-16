@@ -1,0 +1,20 @@
+/* /lab preview pages only (hero concepts). Not used by the live site. */
+.lab-bar{max-width:1240px;margin:0 auto;padding:14px clamp(20px,5vw,72px) 0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--color-neutral-500)}
+.lab-bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-neutral-300);text-decoration:none;border-bottom:1px solid transparent}
+.lab-bar a[aria-current]{color:var(--tone,var(--color-accent-300));border-bottom-color:currentColor}
+.lab-bar .lab-back{margin-left:auto}
+.lab-main{max-width:1240px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(20px,5vw,72px) 0;box-sizing:border-box}
+.lab-intro h1{margin:var(--space-4) 0 0;font-family:var(--font-heading);font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.03em;font-weight:500}
+.lab-concept{margin-top:clamp(48px,8vh,88px);padding-top:var(--space-6);border-top:1px solid var(--color-divider)}
+.lab-concept-head h2{margin:0;font-family:var(--font-heading);font-size:clamp(26px,2.6vw,34px);font-weight:500;letter-spacing:-.01em}
+.lab-concept-head p{margin:var(--space-2) 0 0;max-width:44em;font-size:16px;line-height:1.5;color:var(--color-neutral-400)}
+.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:var(--space-6)}
+.lab-card{margin:0;padding:18px;border-radius:var(--radius-md);background:radial-gradient(ellipse 85% 75% at 50% 45%,var(--tone-glow) 0%,var(--tone-ground) 80%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.lab-card .svc-ix-art{font-size:min(7.6px,.6vw)}
+.lab-card figcaption{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--color-neutral-200)}
+.lab-card figcaption a{display:inline-flex;align-items:center;min-height:44px;color:var(--tone);text-decoration:none}
+.lab-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto;padding:clamp(40px,6vh,64px) clamp(20px,5vw,72px) var(--space-8);font-size:15px;color:var(--color-neutral-500)}
+@media (max-width:999px){
+  .lab-grid{grid-template-columns:minmax(0,1fr)}
+  .lab-card .svc-ix-art{font-size:min(11px,1.95vw)}
+}

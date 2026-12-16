@@ -1,0 +1,5 @@
+/* Service hero concepts (preview only). The canvas sits over the static <pre> art and takes over once it has drawn a frame,
+   so without JavaScript or with reduced motion the static picture stays. */
+.svc-ix-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bits-live .svc-ix-bits{visibility:hidden}
+.svc-ix-art[data-service]{cursor:pointer;-webkit-tap-highlight-color:transparent}
