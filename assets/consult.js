@@ -16,6 +16,7 @@
   // Preselect the topic from ?topic=
   var topic = params.get("topic");
   var sel = form.elements.topic;
+  if (topic === "private-ai") topic = "sovereign-ai"; // old links to the Private AI page
   if (topic && sel) {
     for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === topic) { sel.value = topic; break; }
   }

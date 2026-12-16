@@ -1,6 +1,6 @@
 /* Cobalu service heroes: "Inflow". Animates the ones-and-zeros pictures on /services/api, /services/consulting and
-   /services/private-ai: bits stream in along the rows and the picture reacts (API gauge needle climbs, consulting keyhole
-   fills and scans, Private AI windows light up). Ported from the hero-concepts preview, Inflow only.
+   /services/sovereign-ai: bits stream in along the rows and the picture reacts (API gauge needle climbs, consulting keyhole
+   fills and scans, Sovereign AI windows light up). Ported from the hero-concepts preview, Inflow only.
    Reads the two <pre> layers already in the page (bright picture over a faint field) and redraws them on a canvas,
    so the page looks identical without JavaScript or with reduced motion (the static <pre> art simply stays).
    30 fps cap while the picture builds, 20 fps once it idles; devicePixelRatio capped at 2; paused off-screen and in hidden tabs;
@@ -161,7 +161,7 @@
     arrive(p, t) {
       const i = p.r * C + p.stop; if (this.B[i]) { this.flash(i, t); const j = i + p.dir; if (j >= 0 && this.B[j]) this.flash(j, t); }
       this.L = Math.min(1, this.L + 0.07); this.kick = 1;
-      if (this.service === "private-ai" && this.holes.length) { const w = this.lit.findIndex((v) => v < 1); if (w >= 0) this.lit[w] = Math.min(1, this.lit[w] + 0.34); else { const h = this.holes[(Math.random() * this.holes.length) | 0]; this.flashes.push([h[(Math.random() * h.length) | 0], t]); } }
+      if (this.service === "sovereign-ai" && this.holes.length) { const w = this.lit.findIndex((v) => v < 1); if (w >= 0) this.lit[w] = Math.min(1, this.lit[w] + 0.34); else { const h = this.holes[(Math.random() * this.holes.length) | 0]; this.flashes.push([h[(Math.random() * h.length) | 0], t]); } }
     }
     react(t, dt) {
       const B = this.B;
@@ -176,7 +176,7 @@
         let top = R, bot = 0; for (const i of ks) { const r = (i / C) | 0; if (r < top) top = r; if (r > bot) bot = r; }
         const lvl = bot + 1 - this.Ls * (bot - top + 1), scan = this.Ls > 0.97 ? top - 2 + (((t * 0.4) % 1) * (bot - top + 5)) : -99;
         for (const i of ks) { const r = (i / C) | 0, on = r >= lvl; this.ba[i] = on ? 1 : 0.25; this.bh[i] = Math.max(this.bh[i], (on ? 0.3 : 0) + Math.exp(-((r - scan) ** 2) / 1.2) * 0.8); }
-      } else if (this.service === "private-ai") {
+      } else if (this.service === "sovereign-ai") {
         for (let i = 0; i < N; i++) if (B[i]) this.ba[i] = 0.82;
         this.lightHoles(t, dt, 1);
       }

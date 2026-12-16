@@ -160,3 +160,21 @@ footer .foot-sep{color:var(--color-neutral-700)}
 .cta-band .btn.cta-btn:active{background:color-mix(in srgb,var(--tone) 22%,transparent)}
 .cta-band .btn.cta-btn:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
 @media (max-width:560px){.cta-band .btn.cta-btn{width:100%;justify-content:center}}
+
+/* Site footer (every page): brand column plus Products, Services and Company columns, then a bottom row with the
+   copyright (and, on the service pages, the disclaimer). Two columns of link groups on phones. */
+.site-foot{max-width:1240px;margin:clamp(56px,8vh,96px) auto 0;padding:clamp(36px,5vh,56px) clamp(20px,5vw,72px) var(--space-8);box-sizing:border-box;border-top:1px solid var(--color-divider);font-size:15px;color:var(--color-neutral-500)}
+.site-foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:var(--space-8) clamp(24px,4vw,56px)}
+.site-foot-brand p{margin:var(--space-3) 0 0;max-width:26em;line-height:1.5;color:var(--color-neutral-400)}
+.site-foot .site-foot-logo{display:inline-flex;align-items:center;min-height:44px;font-size:22px;font-weight:500;letter-spacing:-.01em;color:var(--color-neutral-100);text-decoration:none}
+.site-foot-col{display:flex;flex-direction:column;align-items:flex-start}
+.site-foot-col h2{margin:0 0 var(--space-2);font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-500);line-height:44px}
+.site-foot .site-foot-col a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-neutral-300);text-decoration:none}
+.site-foot a:hover{color:var(--color-accent-300)}
+.site-foot .site-foot-col a[aria-current="page"]{color:var(--color-neutral-100)}
+.site-foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2) var(--space-6);margin-top:clamp(28px,4vh,44px);padding-top:var(--space-4);border-top:1px solid var(--color-divider);font-size:14px;line-height:1.5}
+.site-foot-note{margin:0;max-width:60em}
+@media (max-width:860px){
+  .site-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) var(--space-4)}
+  .site-foot-brand{grid-column:1 / -1}
+}
