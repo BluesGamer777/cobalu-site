@@ -220,3 +220,15 @@ footer .foot-sep{color:var(--color-neutral-700)}
   .nav-dd-link{gap:3px}
   .nav-dd-link svg{width:9px;height:9px}
 }
+
+/* Brand logo (Dec 17, 2026): the horizontal logo for dark backgrounds replaces the text wordmark in every header.
+   The header row is centred vertically so the logo lines up with the menus. */
+header.pp-head,.home header.hero-head,.pp-nav,.home .hero-nav{align-items:center}
+.pp a.pp-brand,.home a.hero-brand{display:inline-flex;align-items:center}
+.brand-logo{display:block;height:32px;width:auto;max-width:none;flex:none}
+.pp a.pp-brand,.home a.hero-brand{flex:none}
+picture:has(>.brand-logo){display:contents}
+/* Phones: the symbol alone (the brand pack's choice for small spaces), so the logo and the three menus stay on one row down to 320px. */
+@media (max-width:700px){.brand-logo{height:30px}}
+@media (max-width:700px){header.pp-head,.home header.hero-head{justify-content:flex-start;gap:18px}}
+@media (max-width:340px){header.pp-head,.home header.hero-head{gap:14px}}

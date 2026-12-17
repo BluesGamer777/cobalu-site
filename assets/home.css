@@ -125,3 +125,6 @@
   .home .sv-rp[style*="--i:2"]{transform:scale(.8);opacity:.25}
   .home .sv-rp[style*="--i:3"]{transform:scale(1);opacity:.12}
 }
+
+/* Overview after removing the eyebrow and lede (Dec 17, 2026): the headline leads the section, cards follow. */
+.home #overview .hm-h2{margin-top:0}
