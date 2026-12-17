@@ -189,3 +189,34 @@ footer .foot-sep{color:var(--color-neutral-700)}
 .nav-dd-panel a{color:color-mix(in srgb,var(--dd) 72%,var(--color-neutral-100)) !important}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible,.nav-dd-panel a[aria-current="page"]{color:var(--dd) !important}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible{background:color-mix(in srgb,var(--dd) 10%,var(--color-neutral-900))}
+
+/* Company dropdown (every page): About us, Vision, Contact, tinted with the site accent */
+.nav-dd-panel a[href$="#about"],.nav-dd-panel a[href$="#vision"],.nav-dd-panel a[href="/consult"]{--dd:#b3a9ee}
+
+/* Phones: the wordmark and the three menus share one row. Smaller type and tighter gaps keep it on one line down to
+   320px; each trigger keeps a 44px-tall hit area. An open menu drops as a full-width sheet under the header so it
+   never runs off the screen. */
+@media (max-width:700px){
+  header.pp-head,.home header.hero-head{flex-wrap:nowrap;align-items:center;gap:12px;padding-top:12px}
+  nav.pp-nav,.home nav.hero-nav{align-items:center;gap:14px;font-size:15px}
+  .pp a.pp-brand,.home a.hero-brand{font-size:21px}
+  .hero-brand,.pp-brand,.nav-dd-link{padding:0 6px;margin:0 -6px}
+  .nav-dd-link{gap:4px;white-space:nowrap}
+  .nav-dd-link svg{width:10px;height:10px}
+  .pp-head .nav-dd,.hero-head .nav-dd{position:static}
+  .pp-head .nav-dd-menu,.hero-head .nav-dd-menu,.pp-head .nav-dd:first-child .nav-dd-menu,.hero-head .nav-dd:first-child .nav-dd-menu{left:12px;right:12px;top:100%;padding-top:8px}
+  .nav-dd-panel{min-width:0}
+}
+@media (max-width:380px){
+  nav.pp-nav,.home nav.hero-nav{gap:12px;font-size:14px}
+  .pp a.pp-brand,.home a.hero-brand{font-size:19px}
+  header.pp-head,.home header.hero-head{padding-left:16px;padding-right:16px}
+}
+@media (max-width:340px){
+  nav.pp-nav,.home nav.hero-nav{gap:10px;font-size:13px}
+  .pp a.pp-brand,.home a.hero-brand{font-size:17px}
+  header.pp-head,.home header.hero-head{gap:8px;padding-left:14px;padding-right:14px}
+  .hero-brand,.pp-brand,.nav-dd-link{padding:0 5px;margin:0 -5px}
+  .nav-dd-link{gap:3px}
+  .nav-dd-link svg{width:9px;height:9px}
+}

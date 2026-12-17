@@ -29,3 +29,99 @@
 .about-creds li{display:inline-flex;align-items:center;margin-right:22px}
 
 .about-creds li::before{content:"";width:6px;height:6px;border-radius:50%;background:#9184d9;margin-right:10px}
+
+/* ---- Home redesign (Dec 17, 2026) ---- */
+/* Header: same layout as the product pages' .pp-head (was inline) */
+.home .hero-head{position:relative;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;padding:var(--space-6) clamp(20px,5vw,72px) 0}
+.home .hero-nav{display:flex;align-items:baseline;gap:var(--space-6);font-size:17px}
+
+/* Sections under the hero: overview, how we work, vision, about, contact band */
+.home .hm-sec{padding:var(--pad-l) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto;box-sizing:border-box}
+.home .hm-sec.first{padding-top:var(--pad-s)}
+.home .hm-h2{margin:var(--space-4) 0 0;max-width:15em;font-family:var(--font-heading);font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-0.03em;font-weight:500;text-wrap:balance}
+.home .hm-h2-s{font-size:clamp(32px,4vw,52px)}
+.home .hm-lede{margin:var(--space-4) 0 0;max-width:32em;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--color-neutral-300);text-wrap:pretty}
+
+/* Overview: three value cards, each with its own small drawing */
+.home .hm-pillars{list-style:none;margin:clamp(40px,6vh,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--space-4)}
+.home .hm-card{display:flex;flex-direction:column;border:1px solid color-mix(in srgb,#9184d9 22%,transparent);border-radius:16px;background:radial-gradient(ellipse 90% 70% at 50% 0%,#24233b 0%,#18182a 78%);overflow:hidden}
+.home .hm-card .hm-art{display:block;width:100%;height:auto;aspect-ratio:240/150;padding:28px 28px 0;box-sizing:border-box}
+.home .hm-card-body{padding:var(--space-4) 28px 28px}
+.home .hm-k{margin:0 0 var(--space-2);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a99ee6}
+.home .hm-card h3{margin:0;font-family:var(--font-heading);font-size:clamp(22px,2vw,26px);line-height:1.15;letter-spacing:-.015em;font-weight:500;color:var(--color-neutral-100)}
+.home .hm-card-body p:last-child{margin:var(--space-2) 0 0;font-size:16px;line-height:1.5;color:var(--color-neutral-300);text-wrap:pretty}
+
+/* Shared drawing strokes */
+.home .hm-art *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* Visibility: a grid of unknown assets resolves in a diagonal wave; three exposed ones stay marked */
+.home .sv-c{stroke:#5d5a82;stroke-width:1.2;stroke-dasharray:3 3;opacity:.35;animation:hm-see 6s ease-in-out infinite;animation-delay:calc(var(--i) * 110ms)}
+.home .sv-c.sv-f{stroke:#9184d9;fill:color-mix(in srgb,#9184d9 30%,transparent)!important}
+.home .sv-frame{stroke:#c9c2f2;stroke-width:1.6;animation:hm-frame 6s ease-in-out infinite}
+@keyframes hm-see{0%,8%{opacity:.3;stroke-dasharray:3 3}22%,78%{opacity:1;stroke-dasharray:none}92%,100%{opacity:.3;stroke-dasharray:3 3}}
+@keyframes hm-frame{0%,30%{opacity:0}40%,80%{opacity:1}92%,100%{opacity:0}}
+/* Testing: a probe passes the first layer and is stopped and marked at the second */
+.home .sv-l{stroke:#5d5a82;stroke-width:1.2;fill:#1c1c30!important}
+.home .sv-l1{fill:color-mix(in srgb,#1c1c30 70%,transparent)!important}
+.home .sv-l2{animation:hm-l2 5s ease-in-out infinite}
+.home .sv-beam{stroke:#c9c2f2;stroke-width:1.6;stroke-dasharray:100;stroke-dashoffset:100;animation:hm-beam 5s ease-in-out infinite}
+.home .sv-hit{stroke:#9184d9;stroke-width:1.8;opacity:0;animation:hm-hit 5s ease-in-out infinite}
+@keyframes hm-beam{0%,6%{stroke-dashoffset:100;opacity:1}30%,80%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes hm-l2{0%,28%{stroke:#5d5a82}36%,80%{stroke:#9184d9}92%,100%{stroke:#5d5a82}}
+@keyframes hm-hit{0%,30%{opacity:0}38%,80%{opacity:1}92%,100%{opacity:0}}
+/* Control: a dial turns, settles, and the inner ring closes around the keyhole */
+.home .sv-dial{transform-box:view-box;transform-origin:120px 75px;animation:hm-dial 6s cubic-bezier(.45,0,.2,1) infinite}
+.home .sv-ticks{stroke:#5d5a82;stroke-width:1.2}
+.home .sv-mark{stroke:#c9c2f2;stroke-width:2}
+.home .sv-ring-bg{stroke:#2e2c48;stroke-width:3}
+.home .sv-ring{stroke:#9184d9;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;transform-box:view-box;transform-origin:120px 75px;transform:rotate(-90deg);animation:hm-ring 6s ease-in-out infinite}
+.home .sv-key{stroke:#c9c2f2;stroke-width:1.6}
+@keyframes hm-dial{0%{transform:rotate(-120deg)}30%{transform:rotate(40deg)}45%,85%{transform:rotate(0)}100%{transform:rotate(-120deg)}}
+@keyframes hm-ring{0%,45%{stroke-dashoffset:100}62%,85%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:100}}
+
+/* How we work: copy beside a three-step flow; the last step (the person) is highlighted */
+.home .hm-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media (max-width:900px){.home .hm-split{grid-template-columns:minmax(0,1fr)}}
+.home .hm-flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;position:relative}
+.home .hm-step{position:relative;display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--color-neutral-800);border-radius:14px;background:#18182a;animation:hm-step 6s ease-in-out infinite;animation-delay:calc(var(--i) * 1s)}
+.home .hm-step:not(:last-child)::after{content:"";position:absolute;left:38px;top:100%;width:1px;height:14px;background:color-mix(in srgb,#9184d9 50%,transparent)}
+.home .hm-step svg{flex-shrink:0;width:36px;height:36px;padding:7px;box-sizing:border-box;border-radius:10px;background:#24233b;fill:none;stroke:#c9c2f2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.home .hm-step span{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.35;color:var(--color-neutral-400)}
+.home .hm-step b{font-size:18px;font-weight:500;color:var(--color-neutral-100)}
+.home .hm-step-you{border-color:color-mix(in srgb,#9184d9 60%,transparent);background:color-mix(in srgb,#9184d9 10%,#18182a)}
+.home .hm-step-you svg{background:#9184d9;stroke:#14141f}
+@keyframes hm-step{0%,100%{box-shadow:0 0 0 0 transparent}12%,30%{box-shadow:0 0 0 1px color-mix(in srgb,#9184d9 55%,transparent),0 8px 28px -12px color-mix(in srgb,#9184d9 60%,transparent)}45%{box-shadow:0 0 0 0 transparent}}
+
+/* Vision: ripples spread outward from one point along a horizon */
+.home .hm-vision-art{border:1px solid color-mix(in srgb,#9184d9 18%,transparent);border-radius:16px;background:radial-gradient(ellipse 70% 60% at 50% 50%,#24233b 0%,#151524 80%);overflow:hidden}
+.home .hm-vision-art .hm-art{display:block;width:100%;height:auto;aspect-ratio:320/220}
+.home .sv-hz{stroke:#3a3858;stroke-width:1}
+.home .sv-rp{stroke:#9184d9;stroke-width:1.4;stroke-dasharray:2 5;transform-box:view-box;transform-origin:160px 110px;transform:scale(.06);opacity:0;animation:hm-rp 8s linear infinite;animation-delay:calc(var(--i) * -2s);vector-effect:non-scaling-stroke}
+.home .sv-core{fill:#c9c2f2!important;stroke:none}
+@keyframes hm-rp{0%{transform:scale(.06);opacity:0}10%{opacity:.95}100%{transform:scale(1);opacity:0}}
+
+/* About us: founder card, certifications as quiet outlined labels (text only, no logos) */
+.home .hm-about{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding:clamp(28px,4vw,48px);border:1px solid var(--color-neutral-800);border-radius:16px;background:#151524}
+@media (max-width:760px){.home .hm-about{grid-template-columns:minmax(0,1fr)}}
+.home .hm-about-id{display:flex;align-items:center;gap:16px;align-self:start}
+.home .hm-mono{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;flex-shrink:0;border-radius:50%;border:1px solid #9184d9;color:#c9c2f2;font-size:20px;font-weight:500;letter-spacing:.04em;background:color-mix(in srgb,#9184d9 10%,transparent)}
+.home .hm-about-name{margin:0;font-size:18px;font-weight:500;color:var(--color-neutral-100)}
+.home .hm-about-role{margin:2px 0 0;font-size:15px;color:var(--color-neutral-400)}
+.home .hm-about-copy .eyebrow{margin:0}
+.home .about-creds{gap:8px}
+.home .about-creds li{margin:0;padding:6px 12px;border:1px solid var(--color-neutral-700);border-radius:999px;font-size:14px;color:var(--color-neutral-200)}
+.home .about-creds li::before{content:none}
+
+.home main>.cta-band-wrap{padding-bottom:0}
+
+@media (prefers-reduced-motion:reduce){
+  .home .hm-art *,.home .hm-step{animation:none!important}
+  .home .sv-c{opacity:1;stroke-dasharray:none}
+  .home .sv-frame,.home .sv-hit{opacity:1}
+  .home .sv-beam,.home .sv-ring{stroke-dashoffset:0}
+  .home .sv-l2{stroke:#9184d9}
+  .home .sv-rp{opacity:.5}
+  .home .sv-rp[style*="--i:0"]{transform:scale(.3)}
+  .home .sv-rp[style*="--i:1"]{transform:scale(.55);opacity:.4}
+  .home .sv-rp[style*="--i:2"]{transform:scale(.8);opacity:.25}
+  .home .sv-rp[style*="--i:3"]{transform:scale(1);opacity:.12}
+}

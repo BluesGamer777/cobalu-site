@@ -60,11 +60,23 @@ Links and asset paths are root-relative (`/assets/site.css`, `/services/api`) an
 pages now live at two folder depths. Workers static assets serves `/renegade` from `renegade.html` (the `.html` addresses answer with a redirect to the clean one). Because of the root paths, the
 site is meant to be served from the root of a domain (cobalu.com or a preview URL), not from a sub-path.
 
+## Home page
+
+Under the unchanged hero: an overview (#overview, the Explore target) with three value cards (Visibility, Testing,
+Control), each with its own small inline SVG drawing; "How we work" (AI advises, people decide); Vision (#vision);
+About us (#about, founder and certifications as text, no logos); and the shared contact band in the site tone. The home
+page has no product or service cards or links in its body; those live in the header dropdowns and the footer. The
+drawings are CSS-animated and hold a still, complete frame under reduced motion.
+
+Header (every page): Products, Services and Company dropdowns (Company: About us, Vision, Contact). On phones the
+wordmark and the three menus share one row (smaller type below 380px and 340px), and an open menu drops as a
+full-width sheet under the header.
+
 ## Products and services
 
 Products: Renegade, Sojourner, Savant. Services: CyberData API, Security consulting, Sovereign AI (renamed from
 Sovereign AI). There are no product or service numbers or hero eyebrows on the site. The old /services index page was
-removed; /services, /services/ and /services.html 301 to the home Services section (/#services). Product and service
+removed; /services, /services/ and /services.html 301 to /services/api (the first service; the home page no longer lists products or services). Product and service
 pages have no "Next" links; each ends with its own content, the shared contact band and the footer.
 
 Service pages say who they are for as "teams that handle sensitive data" and name no industries. They show no prices,

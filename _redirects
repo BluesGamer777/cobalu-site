@@ -2,9 +2,9 @@
 /network-analyst.html /savant 301
 /api /services/api 301
 /api.html /services/api 301
-/services /#services 301
-/services/ /#services 301
-/services.html /#services 301
+/services /services/api 301
+/services/ /services/api 301
+/services.html /services/api 301
 /services/private-ai /services/sovereign-ai 301
 /services/private-ai.html /services/sovereign-ai 301
 /legal /privacy#legal 301
