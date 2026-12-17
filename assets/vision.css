@@ -1,0 +1,43 @@
+/* Cobalu /about and /vision pages. Shares the site header, footer and contact band; tone-site (#9184d9) accent. */
+.ab{max-width:1240px;margin:0 auto;padding:clamp(56px,9vh,112px) clamp(20px,5vw,72px) 0;box-sizing:border-box}
+.ab .eyebrow{margin:0}
+.ab-intro{max-width:820px}
+.ab h1{margin:var(--space-4) 0 0;font-family:var(--font-heading);font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.03em;font-weight:500;color:var(--color-neutral-100);text-wrap:balance}
+.ab-lede{margin:var(--space-6) 0 0;max-width:34em;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--color-neutral-200);text-wrap:pretty}
+
+.ab-founder{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(56px,9vh,104px);padding:clamp(28px,4vw,56px);border:1px solid color-mix(in srgb,#9184d9 24%,transparent);border-radius:16px;background:radial-gradient(ellipse 60% 90% at 0% 0%,#24233b 0%,#161625 78%)}
+@media (max-width:760px){.ab-founder{grid-template-columns:minmax(0,1fr)}}
+.ab-id{display:flex;align-items:center;gap:18px;align-self:start}
+.ab-mono{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;flex-shrink:0;border-radius:50%;border:1px solid #9184d9;color:#c9c2f2;font-size:24px;font-weight:500;letter-spacing:.04em;background:color-mix(in srgb,#9184d9 12%,transparent)}
+.ab-name{margin:0;font-size:20px;font-weight:500;color:var(--color-neutral-100)}
+.ab-role{margin:3px 0 0;font-size:15px;color:var(--color-neutral-400)}
+.ab-bio h2,.ab-vision h2{margin:0;font-family:var(--font-heading);font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;font-weight:500;color:var(--color-neutral-100);text-wrap:balance}
+.ab-bio p,.ab-vision p{margin:var(--space-4) 0 0;max-width:36em;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--color-neutral-300);text-wrap:pretty}
+.ab-creds{list-style:none;margin:clamp(20px,3vh,28px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ab-creds li{padding:6px 12px;border:1px solid var(--color-neutral-700);border-radius:999px;font-size:14px;color:var(--color-neutral-200)}
+
+.ab-vision{margin-top:clamp(56px,9vh,104px);padding-top:clamp(40px,6vh,64px);border-top:1px solid var(--color-divider);max-width:820px}
+.ab-vision h2{margin-top:var(--space-4)}
+
+.about main>.cta-band-wrap{padding-inline:0}
+
+/* /vision page: horizon ripples spreading outward from one point */
+.vz-stage{margin-top:clamp(40px,7vh,72px);border:1px solid color-mix(in srgb,#9184d9 20%,transparent);border-radius:16px;background:radial-gradient(ellipse 60% 70% at 50% 50%,#24233b 0%,#151524 80%);overflow:hidden}
+.vz-stage svg{display:block;width:100%;height:auto;aspect-ratio:320/150;max-height:420px}
+@media (max-width:700px){.vz-stage svg{aspect-ratio:320/200}}
+.vz-stage svg *{fill:none}
+.vz-hz{stroke:#3a3858;stroke-width:1}
+.vz-rp{stroke:#9184d9;stroke-width:1.4;stroke-dasharray:2 5;transform-box:view-box;transform-origin:160px 110px;transform:scale(.06);opacity:0;animation:vz-rp 8s linear infinite;animation-delay:calc(var(--i) * -2s);vector-effect:non-scaling-stroke}
+.vz-core{fill:#c9c2f2!important;stroke:none}
+@keyframes vz-rp{0%{transform:scale(.06);opacity:0}10%{opacity:.95}100%{transform:scale(1);opacity:0}}
+.vz-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--space-4);margin-top:clamp(40px,7vh,72px)}
+.vz-card{padding:clamp(24px,3vw,40px);border:1px solid var(--color-neutral-800);border-radius:16px;background:#151524}
+.vz-card h2{margin:var(--space-3) 0 0;font-family:var(--font-heading);font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:500;color:var(--color-neutral-100);text-wrap:balance}
+.vz-card p:last-child{margin:var(--space-4) 0 0;font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--color-neutral-300);text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){
+  .vz-rp{animation:none;opacity:.5}
+  .vz-rp[style*="--i:0"]{transform:scale(.3)}
+  .vz-rp[style*="--i:1"]{transform:scale(.55);opacity:.4}
+  .vz-rp[style*="--i:2"]{transform:scale(.8);opacity:.25}
+  .vz-rp[style*="--i:3"]{transform:scale(1);opacity:.12}
+}
