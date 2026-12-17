@@ -23,12 +23,12 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/_ds/nocturne-091c3e8f-da90-42c3-a461-910156f088cf/styles.css?v=39841072">
-<link rel="stylesheet" href="/assets/site.css?v=39841072">
-<link rel="stylesheet" href="/assets/tone.css?v=39841072">
-<link rel="stylesheet" href="/assets/home.css?v=39841072">
+<link rel="stylesheet" href="/_ds/nocturne-091c3e8f-da90-42c3-a461-910156f088cf/styles.css?v=41217185">
+<link rel="stylesheet" href="/assets/site.css?v=41217185">
+<link rel="stylesheet" href="/assets/tone.css?v=41217185">
+<link rel="stylesheet" href="/assets/home.css?v=41217185">
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/boot.js?v=39841072"></script>
+<script src="/assets/boot.js?v=41217185"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#content">Skip to content</a>
@@ -37,11 +37,10 @@
 <section class="home-hero" data-screen-label="01 Hero" style="position:relative;overflow:hidden;display:flex;flex-direction:column;touch-action:pan-y;background:var(--color-neutral-900);color:var(--color-neutral-100)">
   <canvas id="scene" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
 
-  <header style="position:relative;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;padding:var(--space-6) clamp(20px,5vw,72px) 0">
+  <header class="hero-head">
     <a class="hero-brand" href="/">Cobalu</a>
-    <nav aria-label="Primary" style="display:flex;align-items:baseline;gap:var(--space-6);font-size:17px">
-      <div class="nav-dd"><a class="nav-dd-link" href="#products" aria-haspopup="true" aria-expanded="false">Products<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="/renegade">Renegade</a><a href="/sojourner">Sojourner</a><a href="/savant">Savant</a></div></div></div><div class="nav-dd"><a class="nav-dd-link" href="#services" aria-haspopup="true" aria-expanded="false">Services<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="/services/api">CyberData API</a><a href="/services/consulting">Security consulting</a><a href="/services/sovereign-ai">Sovereign AI</a></div></div></div>
-      <a class="hl" href="/consult">Contact</a>
+    <nav aria-label="Primary" class="hero-nav">
+      <div class="nav-dd"><a class="nav-dd-link" href="/renegade" aria-haspopup="true" aria-expanded="false">Products<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="/renegade">Renegade</a><a href="/sojourner">Sojourner</a><a href="/savant">Savant</a></div></div></div><div class="nav-dd"><a class="nav-dd-link" href="/services/api" aria-haspopup="true" aria-expanded="false">Services<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="/services/api">CyberData API</a><a href="/services/consulting">Security consulting</a><a href="/services/sovereign-ai">Sovereign AI</a></div></div></div><div class="nav-dd"><a class="nav-dd-link" href="/about" aria-haspopup="true" aria-expanded="false">Company<svg aria-hidden="true" width="12" height="12" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a><div class="nav-dd-menu"><div class="nav-dd-panel"><a href="/about">About us</a><a href="#vision">Vision</a><a href="/consult">Contact</a></div></div></div>
     </nav>
   </header>
 
@@ -52,129 +51,54 @@
   </div>
 
   <div style="flex:1"></div>
-  <a class="explore" href="#products" aria-label="Explore products">Explore<svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a>
+  <a class="explore" href="#overview" aria-label="Explore Cobalu">Explore<svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></a>
 </section>
 <div aria-hidden="true" style="height:clamp(80px,12vh,140px);background:linear-gradient(to bottom, var(--color-hero-sea), var(--color-bg))"></div>
 
-<section id="products" data-screen-label="02 Products" class="home-sec first">
-  <p class="eyebrow"><span class="eyebrow-n">Products</span> · Tools in development</p>
-  <h2 class="home-h2">Three tools, one standard.</h2>
-  <p class="home-lede">For the security teams who run the tests, and the leaders who answer for the results.</p>
-  <div class="inst-grid">
-    <a class="inst-card tone-renegade" data-reveal="1" href="/renegade">
-      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="renegade" variant="z" accent="#ff8a70" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div class="inst-card-fade" aria-hidden="true"></div>
-      <div class="inst-card-body">
-        <div class="inst-card-text">
-          <span class="inst-n inst-dev">In development</span>
-          <h3>Renegade</h3>
-          <p>Autonomous penetration testing, with evidence.</p>
-        </div>
-        <span class="inst-arrow" aria-hidden="true">→</span>
-      </div>
-    </a>
-    <a class="inst-card tone-sojourner" data-reveal="1" href="/sojourner">
-      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="sojourner" variant="a" accent="#86dcc6" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div class="inst-card-fade" aria-hidden="true"></div>
-      <div class="inst-card-body">
-        <div class="inst-card-text">
-          <span class="inst-n inst-dev">In development</span>
-          <h3>Sojourner</h3>
-          <p>What the internet can see of your company.</p>
-        </div>
-        <span class="inst-arrow" aria-hidden="true">→</span>
-      </div>
-    </a>
-    <a class="inst-card tone-savant" data-reveal="1" href="/savant">
-      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="analyst" variant="r" accent="#aed474" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div class="inst-card-fade" aria-hidden="true"></div>
-      <div class="inst-card-body">
-        <div class="inst-card-text">
-          <span class="inst-n inst-dev">In development</span>
-          <h3>Savant</h3>
-          <p>Clean network maps from configs, captures and scans.</p>
-        </div>
-        <span class="inst-arrow" aria-hidden="true">→</span>
-      </div>
-    </a>
-  </div>
+<main id="main">
+<section id="overview" class="hm-sec first" data-screen-label="02 Overview" aria-labelledby="overview-title">
+  <p class="eyebrow"><span class="eyebrow-n">Cobalu</span> · Security for small and mid-size businesses</p>
+  <h2 id="overview-title" class="hm-h2">Know what's exposed. Prove what's real. Keep what's yours.</h2>
+  <p class="hm-lede">Enterprise-level security insight, sized for teams without an enterprise security budget.</p>
+  <ul class="hm-pillars">
+    <li class="hm-card" data-reveal="1"><svg class="hm-art sv-see" viewBox="0 0 240 150" aria-hidden="true" focusable="false"><rect class="sv-c" style="--i:0" x="16" y="19" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:1" x="40" y="19" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:2" x="64" y="19" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:3" x="88" y="19" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:4" x="112" y="19" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:5" x="136" y="19" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:6" x="160" y="19" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:7" x="184" y="19" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:8" x="208" y="19" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:1" x="16" y="43" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:2" x="40" y="43" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:3" x="64" y="43" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:4" x="88" y="43" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:5" x="112" y="43" width="16" height="16" rx="3"/><rect class="sv-c sv-f" style="--i:6" x="136" y="43" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:7" x="160" y="43" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:8" x="184" y="43" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:9" x="208" y="43" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:2" x="16" y="67" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:3" x="40" y="67" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:4" x="64" y="67" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:5" x="88" y="67" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:6" x="112" y="67" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:7" x="136" y="67" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:8" x="160" y="67" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:9" x="184" y="67" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:10" x="208" y="67" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:3" x="16" y="91" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:4" x="40" y="91" width="16" height="16" rx="3"/><rect class="sv-c sv-f" style="--i:5" x="64" y="91" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:6" x="88" y="91" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:7" x="112" y="91" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:8" x="136" y="91" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:9" x="160" y="91" width="16" height="16" rx="3"/><rect class="sv-c sv-f" style="--i:10" x="184" y="91" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:11" x="208" y="91" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:4" x="16" y="115" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:5" x="40" y="115" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:6" x="64" y="115" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:7" x="88" y="115" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:8" x="112" y="115" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:9" x="136" y="115" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:10" x="160" y="115" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:11" x="184" y="115" width="16" height="16" rx="3"/><rect class="sv-c" style="--i:12" x="208" y="115" width="16" height="16" rx="3"/><path class="sv-frame" d="M128 37v-6h6M162 31h6v6M168 61v6h-6M134 67h-6v-6"/></svg><div class="hm-card-body"><p class="hm-k">Visibility</p><h3>See your whole surface</h3><p>Find exposed systems and accounts before someone else does.</p></div></li>
+    <li class="hm-card" data-reveal="1"><svg class="hm-art sv-test" viewBox="0 0 240 150" aria-hidden="true" focusable="false"><path class="sv-l sv-l3" d="M120 92 L200 118 L120 144 L40 118 Z"/><path class="sv-l sv-l2" d="M120 58 L200 84 L120 110 L40 84 Z"/><path class="sv-hit" d="M104 84h-6M136 84h6M120 74v-5M120 94v5"/><path class="sv-l sv-l1" d="M120 24 L200 50 L120 76 L40 50 Z"/><line class="sv-beam" x1="120" y1="2" x2="120" y2="84" pathLength="100"/></svg><div class="hm-card-body"><p class="hm-k">Testing</p><h3>Proof, not guesses</h3><p>Authorized testing shows what's actually exploitable, and how to fix it.</p></div></li>
+    <li class="hm-card" data-reveal="1"><svg class="hm-art sv-own" viewBox="0 0 240 150" aria-hidden="true" focusable="false"><g class="sv-dial"><path class="sv-ticks" d="M120.0 25.0L120.0 15.0M125.6 21.3L126.3 15.3M131.2 22.2L132.5 16.3M136.7 23.6L138.5 17.9M142.0 25.7L144.4 20.2M145.0 31.7L150.0 23.0M151.7 31.3L155.3 26.5M156.1 34.9L160.1 30.4M160.1 38.9L164.6 34.9M163.7 43.3L168.5 39.7M163.3 50.0L172.0 45.0M169.3 53.0L174.8 50.6M171.4 58.3L177.1 56.5M172.8 63.8L178.7 62.5M173.7 69.4L179.7 68.7M170.0 75.0L180.0 75.0M173.7 80.6L179.7 81.3M172.8 86.2L178.7 87.5M171.4 91.7L177.1 93.5M169.3 97.0L174.8 99.4M163.3 100.0L172.0 105.0M163.7 106.7L168.5 110.3M160.1 111.1L164.6 115.1M156.1 115.1L160.1 119.6M151.7 118.7L155.3 123.5M145.0 118.3L150.0 127.0M142.0 124.3L144.4 129.8M136.7 126.4L138.5 132.1M131.2 127.8L132.5 133.7M125.6 128.7L126.3 134.7M120.0 125.0L120.0 135.0M114.4 128.7L113.7 134.7M108.8 127.8L107.5 133.7M103.3 126.4L101.5 132.1M98.0 124.3L95.6 129.8M95.0 118.3L90.0 127.0M88.3 118.7L84.7 123.5M83.9 115.1L79.9 119.6M79.9 111.1L75.4 115.1M76.3 106.7L71.5 110.3M76.7 100.0L68.0 105.0M70.7 97.0L65.2 99.4M68.6 91.7L62.9 93.5M67.2 86.2L61.3 87.5M66.3 80.6L60.3 81.3M70.0 75.0L60.0 75.0M66.3 69.4L60.3 68.7M67.2 63.8L61.3 62.5M68.6 58.3L62.9 56.5M70.7 53.0L65.2 50.6M76.7 50.0L68.0 45.0M76.3 43.3L71.5 39.7M79.9 38.9L75.4 34.9M83.9 34.9L79.9 30.4M88.3 31.3L84.7 26.5M95.0 31.7L90.0 23.0M98.0 25.7L95.6 20.2M103.3 23.6L101.5 17.9M108.8 22.2L107.5 16.3M114.4 21.3L113.7 15.3"/><path class="sv-mark" d="M120 9v10"/></g><circle class="sv-ring-bg" cx="120" cy="75" r="40"/><circle class="sv-ring" cx="120" cy="75" r="40" pathLength="100"/><path class="sv-key" d="M120 64a7 7 0 0 1 4 12.7V86h-8V76.7A7 7 0 0 1 120 64Z"/></svg><div class="hm-card-body"><p class="hm-k">Control</p><h3>Your data stays yours</h3><p>Tools and private AI that run on your hardware, under your control.</p></div></li>
+  </ul>
 </section>
 
-<section id="services" data-screen-label="03 Services" class="home-sec">
-  <p class="eyebrow"><span class="eyebrow-n">Services</span> · Work we do with you</p>
-  <h2 class="home-h2">Three services, the same rules.</h2>
-  <p class="home-lede">For teams that handle sensitive data: we connect the API to your tools, test what you approve in writing, and install Sovereign AI on your own hardware.</p>
-  <div class="inst-grid">
-    <a class="inst-card tone-api" data-reveal="1" href="/services/api">
-      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="api" variant="k" accent="#ecc57a" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div class="inst-card-fade" aria-hidden="true"></div>
-      <div class="inst-card-body">
-        <div class="inst-card-text">
-          <h3>CyberData API</h3>
-          <p>Exploit priority scores, connected to the tools you already use.</p>
-        </div>
-        <span class="inst-arrow" aria-hidden="true">→</span>
-      </div>
-    </a>
-    <a class="inst-card tone-consulting" data-reveal="1" href="/services/consulting">
-      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="consulting" variant="s" accent="#7db4f2" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div class="inst-card-fade" aria-hidden="true"></div>
-      <div class="inst-card-body">
-        <div class="inst-card-text">
-          <h3>Security consulting</h3>
-          <p>Authorized penetration testing, reviewed by people.</p>
-        </div>
-        <span class="inst-arrow" aria-hidden="true">→</span>
-      </div>
-    </a>
-    <a class="inst-card tone-private-ai" data-reveal="1" href="/services/sovereign-ai">
-      <div class="inst-card-art" aria-hidden="true"><cobalu-instrument kind="privateai" variant="p" accent="#e59bc8" style="display:block;width:100%;height:100%"></cobalu-instrument></div>
-      <div class="inst-card-fade" aria-hidden="true"></div>
-      <div class="inst-card-body">
-        <div class="inst-card-text">
-          <h3>Sovereign AI</h3>
-          <p>A local AI assistant, installed on your own hardware.</p>
-        </div>
-        <span class="inst-arrow" aria-hidden="true">→</span>
-      </div>
-    </a>
+<section class="hm-sec hm-split" data-screen-label="03 Principle" aria-labelledby="principle-title">
+  <div class="hm-split-copy">
+    <p class="eyebrow"><span class="eyebrow-n">How we work</span></p>
+    <h2 id="principle-title" class="hm-h2 hm-h2-s">AI advises. People decide.</h2>
+    <p class="hm-lede">Every finding starts with evidence and ends with a person's judgment. No black boxes.</p>
   </div>
+  <ol class="hm-flow" data-reveal="1" aria-label="How a finding moves">
+    <li class="hm-step" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M15 4v4h4 M8 12h8 M8 16h5"/></svg><span><b>Evidence</b>Scans, configs and captures</span></li>
+    <li class="hm-step" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H11l-4 4v-4H4z M8 10h8 M8 13h5"/></svg><span><b>AI explains</b>Cited, plain-language context</span></li>
+    <li class="hm-step hm-step-you" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>You decide</b>Scope, priority and fixes</span></li>
+  </ol>
 </section>
 
-<section id="approach" data-screen-label="04 Approach" style="padding:clamp(104px,14vh,160px) clamp(20px,5vw,72px) 0;max-width:1240px;margin:0 auto">
-  <p class="eyebrow"><span class="eyebrow-n">Approach</span> · Three rules</p>
-  <h2 style="margin:var(--space-4) 0 0;max-width:16em;font-family:var(--font-heading);font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.025em;font-weight:500;text-wrap:balance">Every tool follows the same three rules.</h2>
-  <div style="display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);margin-top:clamp(40px,6vh,80px);max-width:1080px">
-    <div class="rule-row" data-reveal="1" style="display:grid;grid-template-columns:minmax(min(100%,120px),max-content) minmax(min(100%,320px),1fr);gap:var(--space-4) clamp(28px,5vw,72px);align-items:start">
-      <div style="font-size:clamp(56px,7vw,96px);line-height:.85;font-weight:500;letter-spacing:-0.04em;color:var(--color-accent)">01</div>
-      <div style="padding-top:var(--space-2)"><h3 style="margin:0 0 var(--space-3);font-family:var(--font-heading);font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-0.015em;font-weight:500">Your data stays with you</h3><p style="margin:0;font-size:18px;line-height:1.55;max-width:34em;color:var(--color-neutral-300);text-wrap:pretty">Captures, scan results and findings stay with you. Anything that leaves, such as an IP lookup, is opt-in.</p></div>
+<section id="vision" class="hm-sec hm-split hm-vision" data-screen-label="04 Vision" aria-labelledby="vision-title">
+  <div class="hm-split-copy">
+    <p class="eyebrow"><span class="eyebrow-n">Vision</span></p>
+    <h2 id="vision-title" class="hm-h2 hm-h2-s">A safer digital world, one business at a time.</h2>
+    <p class="hm-lede">Strong security shouldn't need a large security team. We build practical tools and services that growing businesses can understand, trust and run themselves.</p>
+  </div>
+  <div class="hm-vision-art" data-reveal="1"><svg class="hm-art sv-vision" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><line class="sv-hz" x1="8" y1="110" x2="312" y2="110"/><circle class="sv-rp" style="--i:0" cx="160" cy="110" r="96"/><circle class="sv-rp" style="--i:1" cx="160" cy="110" r="96"/><circle class="sv-rp" style="--i:2" cx="160" cy="110" r="96"/><circle class="sv-rp" style="--i:3" cx="160" cy="110" r="96"/><circle class="sv-core" cx="160" cy="110" r="5"/></svg></div>
+</section>
+
+<section class="cta-band-wrap tone-site" aria-labelledby="cta-title" data-screen-label="06 Contact">
+  <div class="cta-band">
+    <div class="cta-copy">
+      <h2 id="cta-title">See your whole surface.</h2>
+      <p>Tell us what you're protecting. We reply within one business day.</p>
     </div>
-    <div class="rule-row" data-reveal="1" style="display:grid;grid-template-columns:minmax(min(100%,120px),max-content) minmax(min(100%,320px),1fr);gap:var(--space-4) clamp(28px,5vw,72px);align-items:start">
-      <div style="font-size:clamp(56px,7vw,96px);line-height:.85;font-weight:500;letter-spacing:-0.04em;color:var(--color-accent)">02</div>
-      <div style="padding-top:var(--space-2)"><h3 style="margin:0 0 var(--space-3);font-family:var(--font-heading);font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-0.015em;font-weight:500">The model proposes, code decides</h3><p style="margin:0;font-size:18px;line-height:1.55;max-width:34em;color:var(--color-neutral-300);text-wrap:pretty">Scope checks, risk tiers and authorization gates are plain code that runs the same way every time. The model never gets to grade its own permission slip.</p></div>
-    </div>
-    <div class="rule-row" data-reveal="1" style="display:grid;grid-template-columns:minmax(min(100%,120px),max-content) minmax(min(100%,320px),1fr);gap:var(--space-4) clamp(28px,5vw,72px);align-items:start">
-      <div style="font-size:clamp(56px,7vw,96px);line-height:.85;font-weight:500;letter-spacing:-0.04em;color:var(--color-accent)">03</div>
-      <div style="padding-top:var(--space-2)"><h3 style="margin:0 0 var(--space-3);font-family:var(--font-heading);font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-0.015em;font-weight:500">Grounded, not guessing</h3><p style="margin:0;font-size:18px;line-height:1.55;max-width:34em;color:var(--color-neutral-300);text-wrap:pretty">The AI explains evidence that a parser, scanner or rules engine already produced, and cites it. It does not invent findings, and it says when it cannot tell.</p></div>
-    </div>
+    <a class="btn btn-primary cta-btn" href="/consult">Request a consult <span aria-hidden="true">→</span></a>
   </div>
 </section>
-
-<section id="contact" data-screen-label="05 Contact" style="padding:clamp(120px,16vh,176px) clamp(20px,5vw,72px) clamp(72px,10vh,112px);display:flex;flex-direction:column;align-items:flex-start;max-width:1240px;margin:0 auto">
-  <h2 data-reveal="1" style="margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.2;letter-spacing:-0.015em;font-weight:400;text-wrap:balance">Want a closer look? <a href="mailto:hello@cobalu.com" style="font-style:italic">hello@cobalu.com</a></h2>
-  <a class="btn btn-primary" href="/consult" style="margin-top:var(--space-6);text-decoration:none;white-space:nowrap">Request a consult</a>
-</section>
-
-<section id="about" data-screen-label="06 About" style="padding:0 clamp(20px,5vw,72px) clamp(72px,10vh,112px);max-width:1240px;margin:0 auto">
-  <div style="max-width:760px">
-    <p class="eyebrow"><span class="eyebrow-n">About</span></p>
-    <h2 style="margin:var(--space-4) 0 0;font-family:var(--font-heading);font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-0.025em;font-weight:500;text-wrap:balance">Built by a practitioner.</h2>
-    <p style="margin:var(--space-4) 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--color-neutral-300);text-wrap:pretty">Cobalu was founded by Jordan Watt. He is motivated by securing the world, and builds practical security testing, tools and local AI to help protect organizations and make the digital world safer.</p>
-    <ul class="about-creds" aria-label="Certifications">
-      <li>CISSP</li><li>Security+</li><li>Network+</li><li>Claude Architect</li><li>AWS certified</li><li>Azure certified</li>
-    </ul>
-  </div>
-</section>
+</main>
 
 <footer class="site-foot">
   <div class="site-foot-grid">
@@ -192,8 +116,9 @@
     </nav>
     <nav class="site-foot-col" aria-label="Company">
       <h2>Company</h2>
+      <a href="/about">About us</a>
+      <a href="#vision">Vision</a>
       <a href="/consult">Contact</a>
-      <a href="#about">About</a>
       <a href="/privacy">Privacy and legal</a>
     </nav>
   </div>
@@ -202,10 +127,9 @@
   </div>
 </footer>
 </div>
-<script src="/assets/hero.js?v=39841072" defer></script>
-<script src="/assets/instrument-hero.js?v=39841072" defer></script>
-<script src="/assets/menu.js?v=39841072" defer></script>
-<script src="/assets/product.js?v=39841072" defer></script>
-<script src="/assets/notice.js?v=39841072" defer></script>
+<script src="/assets/hero.js?v=41217185" defer></script>
+<script src="/assets/menu.js?v=41217185" defer></script>
+<script src="/assets/product.js?v=41217185" defer></script>
+<script src="/assets/notice.js?v=41217185" defer></script>
 </body>
 </html>
