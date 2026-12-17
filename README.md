@@ -13,6 +13,7 @@ savant.html            Savant               /savant   (replaces Network Analyst)
 services/api.html      CyberData API        /services/api  (moved from api.html; /api and /api.html 301 here)
 services/consulting.html  Security consulting  /services/consulting
 services/sovereign-ai.html  Sovereign AI (was Private AI)    /services/sovereign-ai  (/services/private-ai 301 here)
+about.html             About us: founder, mission, certifications (text only)   /about
 privacy.html           privacy statement, legal note and terms of use   /privacy  (/legal 301s to /privacy#legal)
 consult.html           consult / early-access form     /consult  (posts to /api/consult; ?topic= preselects the topic)
 404.html               branded not-found page (served with status 404 via assets.not_found_handling)
@@ -63,9 +64,8 @@ site is meant to be served from the root of a domain (cobalu.com or a preview UR
 ## Home page
 
 Under the unchanged hero: an overview (#overview, the Explore target) with three value cards (Visibility, Testing,
-Control), each with its own small inline SVG drawing; "How we work" (AI advises, people decide); Vision (#vision);
-About us (#about, founder and certifications as text, no logos); and the shared contact band in the site tone. The home
-page has no product or service cards or links in its body; those live in the header dropdowns and the footer. The
+Control), each with its own small inline SVG drawing; "How we work" (AI advises, people decide); Vision (#vision)
+and the shared contact band in the site tone. About us lives on its own page (/about). The home page has no product or service cards or links in its body; those live in the header dropdowns and the footer. The
 drawings are CSS-animated and hold a still, complete frame under reduced motion.
 
 Header (every page): Products, Services and Company dropdowns (Company: About us, Vision, Contact). On phones the
