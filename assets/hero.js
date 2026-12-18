@@ -251,6 +251,7 @@ window.LighthouseScene = (V) => {
       const k = .5, bw = Math.ceil(W*k), bh = Math.ceil(H*k);
       const buf = document.createElement('canvas'); buf.width = bw; buf.height = bh;
       const mir = document.createElement('canvas'); mir.width = bw; mir.height = bh;
+      const msrc = document.createElement('canvas'); msrc.width = bw; msrc.height = bh;   // mirror source without a beam that points away
       const lands = geo.lands.map(o => makeLand(o, W, H));
       const lh = {...geo.lh};
       if (lh.on !== undefined){ lh.base = lands[lh.on].top(lh.x) + 1; }
@@ -293,12 +294,12 @@ window.LighthouseScene = (V) => {
       box.m = (x, y) => { const xi = (x - box.l)|0, yi = (y - box.t)|0; return xi < 0 || yi < 0 || xi >= mw || yi >= mh ? 0 : mask[yi*mw + xi]; };
       const stars = [];
       for (let i = 0; i < (V.night ? 260 : V.still ? 140 : 70); i++) stars.push({x: hash(i,1)*W, y: Math.pow(hash(i,2), 1.4)*hz*.92, m: Math.pow(hash(i,3), 3), tw: 1 + hash(i,4)*3});
-      G = {...geo, k, bw, bh, buf, bx: buf.getContext('2d', {willReadFrequently: true}), mir, mx: mir.getContext('2d'), lands, lh, rows, fs, box, stars};
+      G = {...geo, k, bw, bh, buf, bx: buf.getContext('2d', {willReadFrequently: true}), mir, mx: mir.getContext('2d'), msrc, lands, lh, rows, fs, box, stars};
     },
 
     draw(env){
       const {ctx, W, H, t, put, portrait} = env;
-      const {k, bw, bh, buf, bx, mir, mx, lands, lh, horizon: hz, sun, rows, box, stars} = G;
+      const {k, bw, bh, buf, bx, mir, mx, msrc, lands, lh, horizon: hz, sun, rows, box, stars} = G;
       const night = !!V.night, still = !!V.still;
       const c = bx;
       c.setTransform(k,0,0,k,0,0);
@@ -369,7 +370,10 @@ window.LighthouseScene = (V) => {
         const a0 = (V.beam ?? .55)*(.55 + .8*toward*toward);
         return {a: th, sx, cz, toward, pts, a0, S, alpha, tilt};
       });
+      let bc = c;
+      const paintBeamOn = (cc, b) => { bc = cc; paintBeam(b); bc = c; };
       const paintBeam = (b) => {
+        const c = bc;
         const p0 = b.pts[0], pN = b.pts[b.pts.length - 1];
         let dx = pN.x - p0.x, dy = pN.y - p0.y, len = Math.hypot(dx, dy);
         if (len < 2) return;
@@ -394,10 +398,19 @@ window.LighthouseScene = (V) => {
       // flash: how squarely the lamp faces the viewer
       const flash = Math.max(...beams.map(b => Math.exp(-Math.pow(Math.acos(clamp(-b.cz, -1, 1))/.3, 2))));
       const facing = Math.max(...beams.map(b => b.toward));
+      // how far the beam has swung away behind the headland (0 = side-on or toward the viewer, 1 = pointing away)
+      const awayOf = b => sstep(.02, .5, b.cz);
+      const away = Math.max(...beams.map(awayOf));
+      const sc2 = msrc.getContext('2d');
+      if (away > 0){   // mirror source: the sky as it is before the away-facing beam is painted
+        sc2.setTransform(1,0,0,1,0,0); sc2.globalCompositeOperation = 'source-over'; sc2.globalAlpha = 1;
+        sc2.clearRect(0, 0, bw, bh); sc2.drawImage(buf, 0, 0);
+      }
       // the beam behind the tower (facing away) is drawn before land so the headland occludes it
       for (const b of beams) if (b.cz > 0) paintBeam(b);
 
       // ---- land: fill, strata, rim light
+      const paintLands = (c) => {
       for (const L of lands){
         const x0 = Math.max(-10, L.x0), x1 = Math.min(W + 10, L.x1);
         landPath(c, L, x0, x1);
@@ -423,18 +436,29 @@ window.LighthouseScene = (V) => {
       // lighthouse + cottage
       if (V.cottage !== false) paintCottage(c, lh, night);
       paintLighthouse(c, lh, t, night);
+      };
+      paintLands(c);
+      if (away > 0){ sc2.setTransform(k,0,0,k,0,0); paintLands(sc2); }
       // a beam swinging toward the viewer passes in front of the tower
       for (const b of beams) if (b.cz <= 0) paintBeam(b);
+      if (away > 0) for (const b of beams) if (b.cz <= 0) paintBeamOn(sc2, b);
       // the air around the lantern lights up as the beam comes round
+      const lanternAir = (c) => {
       if (facing > .5){
         const R = lh.h*(.55 + .9*flash), hg = c.createRadialGradient(lampX, lampY, 0, lampX, lampY, R);
         hg.addColorStop(0, `rgba(${ACC},${.3*sstep(.5,1,facing)})`); hg.addColorStop(.3, `rgba(${ACC},${.07*sstep(.5,1,facing)})`); hg.addColorStop(1, `rgba(${ACC},0)`);
         c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = hg; c.fillRect(lampX - R, lampY - R, R*2, R*2); c.restore();
       }
+      };
+      lanternAir(c);
+      if (away > 0) lanternAir(sc2);
 
       // ---- sea: mirrored scene with ripples
       const hzb = Math.round(hz*k);
       mx.setTransform(1,0,0,1,0,0); mx.clearRect(0,0,bw,bh); mx.drawImage(buf, 0, 0);
+      // a beam pointing away lights the sea behind the headland, out of sight: fade its mirror image
+      // out as it swings behind the cliff and back in as it comes round the other side
+      if (away > 0){ mx.globalAlpha = away; mx.drawImage(msrc, 0, 0); mx.globalAlpha = 1; }
       c.setTransform(1,0,0,1,0,0);
       const sq = still ? 1.0 : 1.18, amp = still ? .8 : 2.6;
       for (let by = hzb; by < bh; by++){
@@ -494,7 +518,7 @@ window.LighthouseScene = (V) => {
           if (Zs < .3) continue;
           const [x] = proj(X, 0, Zs), y = hz + cam.f*eye/Zs + 1.5 + hash(n, 43)*cam.f*eye*.6/Zs;
           if (y < hz + 1) continue;
-          const tw = sstep(.3, .65, n1(n*1.9 + t*2.4)), a = b.a0*1.1*Math.exp(-s/4)*tw*(1 - Math.abs(off)/(half + 1e-6)*.6);
+          const tw = sstep(.3, .65, n1(n*1.9 + t*2.4)), a = b.a0*1.1*Math.exp(-s/4)*tw*(1 - Math.abs(off)/(half + 1e-6)*.6)*(1 - awayOf(b));
           if (a < .02) continue;
           const lw = 4 + 26/Zs*hash(n, 44);
           c.fillStyle = `rgba(${ACC},${a})`; c.fillRect(x - lw/2, y, lw, 1.2 + .6/Zs);
