@@ -51,14 +51,14 @@
 .home .vb-tile{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid rgba(140,176,255,.16);border-radius:22px;overflow:hidden;
   background:linear-gradient(180deg,#111c35 0%,#0c1426 100%);box-shadow:inset 0 1px 0 rgba(220,232,255,.05)}
 .home .vb-tile-lg{grid-row:span 2}
-.home .vb-tile::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 80% 55% at 50% -10%,rgba(91,140,255,.16),transparent 70%)}
+.home .vb-tile::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 80% 55% at 50% -10%,rgba(91,140,255,.16),rgba(91,140,255,0) 70%)}
 .home .vb-art{position:relative;flex:1 1 auto;min-height:0;display:flex}
 .home .vb-art svg{display:block;width:100%;height:100%}
 .home .vb-tile-lg .vb-art{min-height:380px}
 .home .vb-art-sm{aspect-ratio:440/200;flex:none}
 .home .vb-art-sm svg{height:auto}
 .home .vb-body{position:relative;z-index:1;padding:22px 28px 28px}
-.home .vb-tile-lg .vb-body{padding:8px 36px 34px;background:linear-gradient(180deg,transparent,#0c1426 40%)}
+.home .vb-tile-lg .vb-body{padding:8px 36px 34px;background:linear-gradient(180deg,rgba(12,20,38,0),#0c1426 40%)}
 .home .vb-k{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8cb0ff}
 .home .vb-body h3,.home .vb-artbody h3{margin:0;font-family:var(--font-heading);font-size:clamp(22px,1.9vw,27px);line-height:1.15;letter-spacing:-.015em;font-weight:500;color:var(--color-neutral-100)}
 .home .vb-tile-lg .vb-body h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em}
@@ -86,7 +86,7 @@
 /* Outcomes: artifact cards */
 .home .vb-arts{list-style:none;margin:clamp(40px,6vh,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.6vw,22px)}
 .home .vb-artcard{display:flex;flex-direction:column;min-width:0;border:1px solid rgba(140,176,255,.16);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#111c35 0%,#0c1426 100%);box-shadow:inset 0 1px 0 rgba(220,232,255,.05)}
-.home .vb-doc{position:relative;padding:clamp(18px,2vw,28px) clamp(18px,2vw,28px) 0;background:radial-gradient(ellipse 70% 70% at 50% 20%,rgba(91,140,255,.14),transparent 70%)}
+.home .vb-doc{position:relative;padding:clamp(18px,2vw,28px) clamp(18px,2vw,28px) 0;background:radial-gradient(ellipse 70% 70% at 50% 20%,rgba(91,140,255,.14),rgba(91,140,255,0) 70%)}
 .home .vb-doc svg{display:block;width:100%;height:auto}
 .home .vb-artbody{padding:22px 28px 28px;border-top:1px solid rgba(140,176,255,.1);margin-top:18px}
 
@@ -265,15 +265,40 @@ html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.we
   /* the radar sweep rests at its starting angle instead of disappearing */
 }
 
-/* ---- Phone landscape (Dec 18, 2026) ----
-   Short landscape screens (phones turned sideways, up to 520px tall): the hero is exactly one screen tall (it had a
-   560px minimum, which pushed the horizon and Explore below the fold), the copy starts a clear gap below the header
-   instead of 15svh (which put "See" against the logo), and the headline and subtitle scale with the screen height. */
+/* ---- Phone landscape (Dec 18, 2026; height revised Dec 18, 2026) ----
+   Short landscape screens (phones turned sideways, up to 520px tall): in Safari the small viewport (100svh) is only
+   ~290-330px tall once the top and bottom bars are showing, so a hero of exactly 100svh became a thin ~3:1 strip.
+   The hero now keeps a cinematic proportion based on its width (about 1.8:1), never shorter than one screen, and the
+   copy still starts a clear gap below the header so "See the whole surface_" never touches the logo. */
 @media (max-height:520px) and (orientation:landscape){
-  .home .home-hero.hero{min-height:0;height:100svh}
-  .home .hero .copy{top:calc(60px + clamp(14px,5svh,24px));left:max(clamp(22px,5vw,48px),env(safe-area-inset-left,0px));right:22px;max-width:none}
-  .home .hero .copy h1{font-size:clamp(40px,13svh,58px);white-space:nowrap}
-  .home .hero .sub{margin-top:clamp(8px,2.6svh,14px);font-size:clamp(15px,4.2svh,18px);max-width:46ch}
-  .home .hero .explore{bottom:calc(16px + var(--safe-b));padding:9px 16px 9px 18px;font-size:15px}
-  .home.has-cookie-notice.cn-wait .explore{bottom:calc(16px + var(--safe-b))}
+  .home .home-hero.hero{height:auto;min-height:max(100svh,clamp(430px,56vw,520px))}
+  .home .hero .copy{top:calc(60px + clamp(16px,5svh,26px));left:max(clamp(22px,5vw,48px),env(safe-area-inset-left,0px));right:22px;max-width:none}
+  .home .hero .copy h1{font-size:clamp(42px,6.2vw,60px);white-space:nowrap}
+  .home .hero .sub{margin-top:clamp(10px,1.6vw,16px);font-size:clamp(15px,2vw,18px);max-width:46ch}
+  .home .hero .explore{bottom:calc(22px + var(--safe-b));padding:10px 16px 10px 18px;font-size:15px}
+  .home.has-cookie-notice.cn-wait .explore{bottom:calc(22px + var(--safe-b))}
+}
+
+/* ---- Landscape phones and small tablets: keep the bento, flow and outcome cards compact (Dec 18, 2026) ----
+   Below 901px the three grids used to collapse to one column, so on a phone turned sideways (about 660-900px wide)
+   every card stretched across the full width and its artwork grew to 450-500px tall. From 680px the desktop
+   multi-column layouts are used again; below 680px a single-column card keeps its artwork from ballooning. */
+@media (min-width:680px) and (max-width:900px){
+  .home .vb-bento{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  .home .vb-tile-lg{grid-row:span 2}
+  .home .vb-tile-lg .vb-art{aspect-ratio:auto;min-height:300px}
+  .home .vb-tile-lg .vb-art svg{height:100%}
+  .home .vb-tile-lg .vb-body{padding:8px 26px 26px}
+  .home .vb-body,.home .vb-artbody{padding-left:22px;padding-right:22px}
+  .home .vb-flow-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home .vb-flow-steps li+li{border-left:1px solid rgba(140,176,255,.12);border-top:0}
+  .home .vb-flow-steps li+li::before,.home .vb-flow-steps li+li::after{display:block}
+  .home .vb-arts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home .vb-artbody h3{font-size:20px}
+  .home .vb-body h3{font-size:21px}
+  .home .vb-body>p:last-child,.home .vb-artbody>p:last-child{font-size:15px}
+}
+@media (max-width:679px){
+  .home .vb-doc svg{max-width:440px;margin-left:auto;margin-right:auto}
+  .home .vb-art-sm svg{max-width:520px;margin-left:auto;margin-right:auto}
 }
