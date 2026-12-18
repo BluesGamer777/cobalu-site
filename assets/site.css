@@ -229,5 +229,6 @@ header.pp-head,.home header.hero-head,.pp-nav,.home .hero-nav{align-items:center
 picture:has(>.brand-logo){display:contents}
 /* Phones: the symbol alone (the brand pack's choice for small spaces), so the logo and the three menus stay on one row down to 320px. */
 @media (max-width:700px){.brand-logo{height:30px}}
-@media (max-width:700px){header.pp-head,.home header.hero-head{justify-content:flex-start;gap:18px}}
+/* Phones: the menus sit at the right edge, away from the logo mark on the left. */
+@media (max-width:700px){header.pp-head,.home header.hero-head{justify-content:space-between;gap:18px}}
 @media (max-width:340px){header.pp-head,.home header.hero-head{gap:14px}}
