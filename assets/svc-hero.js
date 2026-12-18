@@ -239,7 +239,7 @@
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
       // Mobile portrait/narrow: finer glyph grid (~40-46 columns) so the geometric 0/1 art stays crisp
-      if (this.W < 768) this.cell = Math.max(8, Math.min(11, this.W / 43));
+      if (this.W < 768) this.cell = Math.max(8, Math.min(11, Math.round(this.W / 43)));
       else this.cell = this.W < 1024 ? 17 : 16;
       this.cols = Math.ceil(this.W / this.cell);
       this.rows = Math.ceil(this.H / this.cell);
@@ -278,7 +278,27 @@
         }
       }
 
+      this.textGlyphs = this.W < 768;
+      if (this.textGlyphs) {
+        const c = this.ctx;
+        c.font = '500 ' + Math.round(this.cell * 0.72) + 'px "JetBrains Mono",ui-monospace,monospace';
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+      }
       this.buildAtlas();
+    }
+
+    // Draw one 0/1 glyph. Desktop keeps the sprite atlas. On narrow screens the finer grid means ~4x
+    // more glyphs per frame, and canvas fillText is ~3x cheaper per glyph than drawImage there, so
+    // mobile draws the same glyphs (same font, size, colour and centring as the atlas) with fillText.
+    glyph(c, hot, bit, x, y) {
+      if (this.textGlyphs) {
+        const col = hot ? this.hotColor : this.acc;
+        if (c.fillStyle !== col) c.fillStyle = col;
+        c.fillText(bit ? "1" : "0", x + this.cell * 0.5, y + this.cell * 0.52);
+        return;
+      }
+      c.drawImage(this.atlas, (hot + bit) * this.sw, 0, this.sw, this.sh, x, y, this.cell, this.cell);
     }
 
     draw() {
@@ -378,7 +398,7 @@
           if (a < 0.035) continue;
 
           c.globalAlpha = hot ? Math.min(0.96, a * 1.16) : Math.min(0.9, a);
-          c.drawImage(atlas, (hot + bit) * sw, 0, sw, sh, x, y, cell, cell);
+          this.glyph(c, hot, bit, x, y);
         }
       }
     }
@@ -452,7 +472,7 @@
           if (a < 0.035) continue;
 
           c.globalAlpha = hot ? Math.min(0.96, a * 1.15) : a;
-          c.drawImage(atlas, (hot + bit) * sw, 0, sw, sh, x, y, cell, cell);
+          this.glyph(c, hot, bit, x, y);
         }
       }
     }
@@ -610,7 +630,7 @@
           if (a < 0.035) continue;
 
           c.globalAlpha = hot ? Math.min(0.96, a * 1.15) : Math.min(0.9, a);
-          c.drawImage(atlas, (hot + bit) * sw, 0, sw, sh, x, y, cell, cell);
+          this.glyph(c, hot, bit, x, y);
         }
       }
     }
