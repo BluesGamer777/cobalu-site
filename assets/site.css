@@ -190,8 +190,8 @@ footer .foot-sep{color:var(--color-neutral-700)}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible,.nav-dd-panel a[aria-current="page"]{color:var(--dd) !important}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible{background:color-mix(in srgb,var(--dd) 10%,var(--color-neutral-900))}
 
-/* Company dropdown (every page): About us, Vision, Contact, tinted with the site accent */
-.nav-dd-panel a[href$="#about"],.nav-dd-panel a[href$="#vision"],.nav-dd-panel a[href="/consult"]{--dd:#b3a9ee}
+/* Company dropdown (every page): About Us, Vision, Contact, tinted with the logo-blue site accent */
+.nav-dd-panel a[href="/about"],.nav-dd-panel a[href="/vision"],.nav-dd-panel a[href="/consult"]{--dd:#8cb0ff}
 
 /* Phones: the wordmark and the three menus share one row. Smaller type and tighter gaps keep it on one line down to
    320px; each trigger keeps a 44px-tall hit area. An open menu drops as a full-width sheet under the header so it

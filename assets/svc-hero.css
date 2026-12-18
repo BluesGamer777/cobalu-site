@@ -3,6 +3,6 @@
 .svc-hero-art{position:absolute;inset:0;overflow:hidden}
 .svc-hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 html:not(.js) .svc-hero-art{background-position:center;background-size:cover;background-repeat:no-repeat;opacity:.9}
-html:not(.js) .svc-hero-art[data-concept="api"]{background-image:url(/assets/hero-still-api.png)}
-html:not(.js) .svc-hero-art[data-concept="consulting"]{background-image:url(/assets/hero-still-consulting.png)}
-html:not(.js) .svc-hero-art[data-concept="sovereign"]{background-image:url(/assets/hero-still-sovereign.png)}
+html:not(.js) .svc-hero-art[data-concept="api"]{background-image:url(/assets/hero-still-api.png?v=12180807)}
+html:not(.js) .svc-hero-art[data-concept="consulting"]{background-image:url(/assets/hero-still-consulting.png?v=12180807)}
+html:not(.js) .svc-hero-art[data-concept="sovereign"]{background-image:url(/assets/hero-still-sovereign.png?v=12180807)}
