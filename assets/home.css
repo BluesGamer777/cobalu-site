@@ -261,5 +261,6 @@ html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.we
   .home .vb-hot-glow, .home .vb-hot-ring, .home .vb-rank, .home .vb-chk, .home .vb-seal, .home .vb-tl { animation: none; }
   /* added moving parts rest hidden, so the still frame is the original drawing */
   .home .vb-sonar, .home .vb-beam-shim, .home .vb-verify-pulse, .home .vb-lock-glow, .home .vb-hot-ring,
-  .home .vb-trace, .home .vb-trace-mid, .home .vb-climb, .home .vb-sweep { opacity: 0; }
+  .home .vb-trace, .home .vb-trace-mid, .home .vb-climb { opacity: 0; }
+  /* the radar sweep rests at its starting angle instead of disappearing */
 }
