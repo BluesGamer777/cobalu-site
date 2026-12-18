@@ -67,9 +67,12 @@ site is meant to be served from the root of a domain (cobalu.com or a preview UR
 
 ## Home page
 
-Under the hero: an overview (#overview, the Explore target) with three value cards (Visibility, Testing,
-Control), each with its own small inline SVG drawing; "How we work" (AI advises, people decide); and the shared contact band in the site tone. About us and Vision each live on their own pages (/about, /vision). The home page has no product or service cards or links in its body; those live in the header dropdowns and the footer. The
-drawings are CSS-animated and hold a still, complete frame under reduced motion.
+Under the hero: an overview (#overview, the Explore target) in a bento grid of three tiles (Visibility, Testing,
+Control), each with its own inline SVG drawing; "How we work" (Understand, Insight, Improvement) as one flow card
+with a small diagram per stage; "What you walk away with" as three deliverable cards; and the shared contact band in
+the site tone. About us and Vision each live on their own pages (/about, /vision). The home page has no product or
+service cards or links in its body; those live in the header dropdowns and the footer. Each drawing is a labelled
+image for screen readers (role="img" with an aria-label, inner shapes hidden).
 
 Header (every page): Products, Services and Company menus (Company: About Us, Vision, Contact). The menu names are
 buttons, so clicking or tapping one opens its menu instead of going to a page; the pages are linked inside the menus. On phones the
