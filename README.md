@@ -5,16 +5,15 @@ from `main`, with no build step. Pushes to `main` deploy to production; other br
 (`npx wrangler preview`, which needs `"previews": {}` in `wrangler.jsonc`).
 
 ```
-index.html             home page: hero, Products (3 cards), Services (3 cards), Approach (three rules), Contact.
+index.html             home page: hero, overview, How we work, and the contact band.
                        Static HTML, so the content reads with JavaScript off and can be indexed
 renegade.html          Renegade             /renegade
 sojourner.html         Sojourner            /sojourner
 savant.html            Savant               /savant   (replaces Network Analyst)
-services/api.html      CyberData API        /services/api  (moved from api.html; /api and /api.html 301 here)
-services/consulting.html  Security consulting  /services/consulting
-services/sovereign-ai.html  Sovereign AI (was Private AI)    /services/sovereign-ai  (/services/private-ai 301 here)
+services/cybersecurity.html  Cybersecurity (security consulting for businesses, executives and families)   /services/cybersecurity
+services/ai.html       Artificial Intelligence (local AI and AI architecture)   /services/ai
 vision.html            Mission and vision, horizon-ripple visual   /vision
-about.html             About us: founder, mission, certifications (text only)   /about
+about.html             About Us: mission and certifications (text only)   /about
 privacy.html           privacy statement, legal note and terms of use   /privacy  (/legal 301s to /privacy#legal)
 consult.html           consult / early-access form     /consult  (posts to /api/consult; ?topic= preselects the topic)
 404.html               branded not-found page (served with status 404 via assets.not_found_handling)
@@ -26,12 +25,11 @@ assets/og.png          1200x630 share image (og:image and twitter:image)
 sitemap.xml, robots.txt, .well-known/security.txt, favicon.ico, apple-touch-icon.png
 assets/hero.js         home hero: the coastline canvas. ~30 fps, pixel ratio capped at 2, pauses off screen, one
                        still frame under reduced motion
-assets/instrument-hero.js  <cobalu-instrument> custom element: product and service heroes, and the home cards (vanilla JS, ~30 fps, pauses off screen, one still frame at t = 0 under
+assets/instrument-hero.js  <cobalu-instrument> custom element: product page heroes (vanilla JS, ~30 fps, pauses off screen, one still frame at t = 0 under
                        reduced motion, so every scene must look complete at t = 0). Variants in use: Renegade = ring
-                       (renegade_z), Sojourner = sonar scope (sojourner_a), Savant = sand (analyst_r), CyberData API =
-                       brain (api_k), Security consulting = scope gate (consulting_s), Sovereign AI = closed office
-                       (privateai_p)
-assets/tone.css        page accents: one class per product or service (.tone-renegade, .tone-api, ...) sets --tone,
+                       (renegade_z), Sojourner = sonar scope (sojourner_a), Savant = sand (analyst_r). The
+                       service pages use the canvas scenes in assets/svc-hero.js instead
+assets/tone.css        page accents: one class per product or service (.tone-renegade, .tone-consulting, .tone-private-ai, ...) sets --tone,
                        --tone-ground and --tone-glow, which the hero, icons and cards read
 assets/product.css     layout for the product pages, the service pages and the privacy page
 assets/services.css    service page parts: product-style hero, how-it-works section
@@ -40,15 +38,17 @@ assets/site.css        shared rules: self-hosted @font-face, shared tokens (sect
                        eyebrows, instrument cards and grid, Products and Services dropdowns, cookie notice, privacy
                        page, 44px tap targets
 assets/product.js      scroll reveals; under reduced motion it freezes the how-it-works diagrams 85% through
-assets/menu.js         Products and Services dropdowns; on touch a tap toggles one, a second tap closes it, and only
-                       one is open at a time
+assets/menu.js         Products, Services and Company menus; the triggers are buttons that only open and close a menu.
+                       Hover opens on desktop, a click or tap toggles, and only one is open at a time
 assets/notice.js       cookie notice (no tracking cookies; dismissal stored in localStorage)
 _ds/nocturne-*/        the Nocturne design system (styles.css and its readme)
 assets/favicon.svg
 fonts/                 self-hosted Inter, Source Serif 4 and JetBrains Mono (latin subset, variable WOFF2; licences in
                        fonts/LICENSES.txt)
 _headers               CSP and security headers, plus cache rules
-_redirects             301s: /network-analyst(.html) to /savant, /api(.html) to /services/api (one hop each)
+_redirects             301s: /network-analyst(.html) to /savant; /services, /services/api, /api and /services/consulting
+                       (with or without .html) to /services/cybersecurity; /services/sovereign-ai and /services/private-ai
+                       (with or without .html) to /services/ai; /legal to /privacy#legal
 wrangler.jsonc         Worker config (assets directory ".", observability, "previews": {})
 .assetsignore          files the Worker does not serve (wrangler config, README, git files)
 ```
@@ -58,7 +58,7 @@ rendered static HTML, with hover rules as plain CSS, so nothing needs React or a
 
 ## Links and addresses
 
-Links and asset paths are root-relative (`/assets/site.css`, `/services/api`) and use the clean addresses, because
+Links and asset paths are root-relative (`/assets/site.css`, `/services/cybersecurity`) and use the clean addresses, because
 pages now live at two folder depths. Workers static assets serves `/renegade` from `renegade.html` (the `.html` addresses answer with a redirect to the clean one). Because of the root paths, the
 site is meant to be served from the root of a domain (cobalu.com or a preview URL), not from a sub-path.
 
@@ -68,15 +68,17 @@ Under the unchanged hero: an overview (#overview, the Explore target) with three
 Control), each with its own small inline SVG drawing; "How we work" (AI advises, people decide); and the shared contact band in the site tone. About us and Vision each live on their own pages (/about, /vision). The home page has no product or service cards or links in its body; those live in the header dropdowns and the footer. The
 drawings are CSS-animated and hold a still, complete frame under reduced motion.
 
-Header (every page): Products, Services and Company dropdowns (Company: About us, Vision, Contact). On phones the
+Header (every page): Products, Services and Company menus (Company: About Us, Vision, Contact). The menu names are
+buttons, so clicking or tapping one opens its menu instead of going to a page; the pages are linked inside the menus. On phones the
 wordmark and the three menus share one row (smaller type below 380px and 340px), and an open menu drops as a
 full-width sheet under the header.
 
 ## Products and services
 
-Products: Renegade, Sojourner, Savant. Services: CyberData API, Security consulting, Sovereign AI (renamed from
-Sovereign AI). There are no product or service numbers or hero eyebrows on the site. The old /services index page was
-removed; /services, /services/ and /services.html 301 to /services/api (the first service; the home page no longer lists products or services). Product and service
+Products: Renegade, Sojourner, Savant. Services: Cybersecurity and Artificial Intelligence. There are no product or
+service numbers or hero eyebrows on the site. The old /services index page and the CyberData API page were removed;
+/services, /services/, /services.html, /services/api and /services/consulting 301 to /services/cybersecurity, and the old
+/services/sovereign-ai and /services/private-ai addresses 301 to /services/ai (the home page no longer lists products or services). Product and service
 pages have no "Next" links; each ends with its own content, the shared contact band and the footer.
 
 Service pages say who they are for as "teams that handle sensitive data" and name no industries. They show no prices,
@@ -152,12 +154,12 @@ tone-site). Products say "Get early access" (they are in development); services 
 
 ## Service hero scenes and diagrams
 
-assets/svc-hero.js draws one scene per service page on a canvas (data-concept on .svc-hero-art): api = "Risk terrain"
-(a rolling landscape of bits whose high peaks glow), consulting = "Scope scan" (a scan passes only inside a scope frame
-and brackets findings), sovereign = "Contained flow" (bits swirl around a glowing core inside an office outline). 30 fps
+assets/svc-hero.js draws one scene per service page on a canvas (data-concept on .svc-hero-art): consulting = "Scope scan" (Cybersecurity: a scan passes only inside a scope frame
+and brackets findings), sovereign = "Contained flow" (Artificial Intelligence: bits swirl around a glowing core inside an office outline). 30 fps
 cap, pixel ratio capped at 2, paused off screen and in hidden tabs; one still frame under reduced motion. Without
 JavaScript, svc-hero.css shows a still PNG of the same scene (assets/hero-still-*.png).
 
 Every product and service page has its own how-it-works diagram, and none share a visual or motion: Renegade = week
-strip and severity bars, Sojourner = radar sweep, Savant = network map, CyberData API = feeds into a gauge, Security
-consulting = scope frame with checks, Sovereign AI = office outline with a model chip and a typed answer.
+strip and severity bars, Sojourner = radar sweep, Savant = network map, Cybersecurity = reviews for a
+business, an executive and a family, each signed off with a plan, Artificial Intelligence = a question typed into a
+local AI assistant with answers lighting up the passages in your own files.
