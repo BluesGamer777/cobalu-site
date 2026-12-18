@@ -146,7 +146,7 @@ html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.we
    Rotations and scales use transform-box: fill-box with transform-origin: center, which resolves to each shape's own
    centre in every engine, including iOS Safari, so a shape never drifts. Elements that carry an SVG transform attribute
    are never animated directly (a CSS transform would replace that attribute); their untransformed children are. */
-.home .vb-bento svg *, .home .vb-flow svg * { transform-box: fill-box; transform-origin: center; }
+.home .vb-bento svg *, .home .vb-flow svg *, .home .vb-arts svg * { transform-box: fill-box; transform-origin: center; }
 
 /* Know what's exposed: Visibility */
 .home .vb-sonar { opacity: 0; stroke-width: 1.5; animation: vb-sonar 5.6s cubic-bezier(.2,.6,.3,1) infinite; }
@@ -191,7 +191,7 @@ html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.we
 @keyframes vb-led { 0%, 30%, 100% { opacity: .55; } 12% { opacity: 1; } }
 
 /* How we work: 01 Understand */
-.home .vb-sweep { transform-box: view-box; transform-origin: 150px 85px; animation: vb-spin 9s linear infinite; }
+.home .vb-flow svg .vb-sweep { transform-box: view-box; transform-origin: 150px 85px; animation: vb-spin 9s linear infinite; }
 .home .vb-ping { animation: vb-ping 9s ease-out infinite; }
 .home .vb-ping-p2 { animation-delay: -7.9s; }
 .home .vb-ping-p3 { animation-delay: -6.9s; }
@@ -255,6 +255,7 @@ html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.we
   .home .vb-sonar, .home .vb-beam-shim, .home .vb-beacon-ring, .home .vb-nd, .home .vb-chip-dot, .home .vb-chip-ring,
   .home .vb-flow-in, .home .vb-flow-out, .home .vb-verify-glow, .home .vb-verify-pulse,
   .home .vb-orbit, .home .vb-orbit-rev, .home .vb-ctrl-glow, .home .vb-lock-glow, .home .vb-led,
+  .home .vb-flow svg .vb-sweep,
   .home .vb-sweep, .home .vb-ping, .home .vb-trace, .home .vb-trace-mid, .home .vb-top-bar,
   .home .vb-climb, .home .vb-step, .home .vb-loop-ico,
   .home .vb-hot-glow, .home .vb-hot-ring, .home .vb-rank, .home .vb-chk, .home .vb-seal, .home .vb-tl { animation: none; }
