@@ -54,6 +54,7 @@
       this._cv.width = Math.round(W * dpr); this._cv.height = Math.round(H * dpr);
       this.ctx = this._cv.getContext('2d'); this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       this.W = W; this.H = H;
+      this.mob = W < 768 && H > W * 1.2;
       this.key = (this.getAttribute('kind') || 'renegade') + '_' + ((this.getAttribute('variant') || 'a').toLowerCase());
       this.acc = this.getAttribute('accent') || '#86dcc6';
       this.ink = this.getAttribute('ink') || '#efe6d8';
@@ -62,6 +63,7 @@
       this.draw(0);
     }
     g(ch, x, y, c, a, px, b) {
+      if (this.mob) { if (this.key === 'renegade_z') { px = Math.max(px * 2.0, 4.5); a *= 1.55; } else if (this.key === 'sojourner_a') a *= 1.3; }
       a *= this.dim(x, y); if (a < 0.02) return;
       const f = (b ? '600 ' : '') + Math.round(px) + 'px ' + SERIF, ctx = this.ctx;
       if (f !== this._f) { ctx.font = f; this._f = f; }
@@ -108,7 +110,7 @@
 
     // SOJOURNER A: sonar scope. The sweep finds contacts; hover reads them, click pings.
     sojourner_a(t, dt) {
-      const { W, H, st, acc, ink } = this, cx = W / 2, cy = H / 2, R = Math.min(W * 0.44, H * 0.45);
+      const { W, H, st, acc, ink } = this, cx = W / 2, cy = H / 2, R = this.mob ? Math.min(W * 0.465, H * 0.36) : Math.min(W * 0.44, H * 0.45);
       if (!st.c) st.c = Array.from({ length: 30 }, (_, i) => ({ r: R * (0.16 + 0.8 * Math.sqrt(hash(i, 1, 9))), a: hash(i, 2, 9) * TAU, lit: -99, id: i }));
       for (let k = 1; k <= 4; k++) { const r = R * k / 4, n = Math.floor(TAU * r / 14); for (let i = 0; i < n; i++) { const a = i / n * TAU; this.g('·', cx + Math.cos(a) * r, cy + Math.sin(a) * r, ink, k === 4 ? 0.4 : 0.2, 13, false); } }
       for (let d = 0; d < 360; d += 30) { const a = (d - 90) * Math.PI / 180; this.label(String(d).padStart(3, '0'), cx + Math.cos(a) * R * 1.08, cy + Math.sin(a) * R * 1.08, ink, 0.45, 12, 'center'); }
@@ -179,7 +181,7 @@
 
     // RENEGADE Z: ring. Eight terminals built of 0s and 1s stand in a ring, cabled to a router at the centre; the camera orbits while the breach runs router to terminal and each screen spells BREACHED. Cursor steers the camera.
     renegade_z(t, dt) {
-      const { W, H, st, acc, ink } = this, N = 8, R = 3, D = 8.4, f = Math.min(W * 0.9, H * 1.55), cx = W / 2, cy = H * 0.5, GC = 33, GR = 21, SW = 1.1, SH = 0.7, FY = -0.75, PK = 1.4;
+      const { W, H, st, acc, ink } = this, N = 8, R = 3, D = 8.4, f = this.mob ? Math.min(W * (W < 360 ? 0.74 : 0.88), H * 0.62) : Math.min(W * 0.9, H * 1.55), cx = W / 2, cy = H * 0.5, GC = 33, GR = 21, SW = 1.1, SH = 0.7, FY = -0.75, PK = 1.4;
       if (!st.bmp) {
         const F = { B: ['110', '101', '110', '101', '110'], R: ['110', '101', '110', '101', '101'], E: ['111', '100', '110', '100', '111'], A: ['010', '101', '111', '101', '101'], C: ['011', '100', '100', '100', '011'], H: ['101', '101', '111', '101', '101'], D: ['110', '101', '101', '101', '110'] };
         const L = ['..XXXXX..', '.X.....X.', '.X.......', '.X.......', 'XXXXXXXXX', 'XXXX.XXXX', 'XXX...XXX', 'XXXX.XXXX', 'XXXXXXXXX'];
@@ -193,7 +195,8 @@
         else { st.k++; st.pk = { a: st.ord[st.k - 1], b: st.ord[st.k], t }; st.b[st.ord[st.k]] = t + PK; st.next = t + (st.k === N - 1 ? PK + 5 : PK + 0.6); }
       }
       const yaw = t * 0.1 + (this.sm.x / W - 0.5) * 0.9, pitch = 0.3 + (this.sm.y / H - 0.5) * 0.25, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const P = (x, y, z) => { const x1 = x * cyw - z * syw, z1 = x * syw + z * cyw, y2 = y * cp + z1 * sp, z2 = -y * sp + z1 * cp + D; return [cx + x1 * f / z2, cy - y2 * f / z2, z2]; };
+      const VY = this.mob ? (W < 360 ? 2.3 : clamp(H / W * 0.9, 1.45, 1.95)) : 1; // portrait: open the ring vertically so it frames the title instead of hiding behind it
+      const P = (x, y, z) => { const x1 = x * cyw - z * syw, z1 = x * syw + z * cyw, y2 = y * cp + z1 * sp, z2 = -y * sp + z1 * cp + D; return [cx + x1 * f / z2, cy - y2 * f * VY / z2, z2]; };
       const cam = [-D * cp * syw, D * sp, -D * cp * cyw];
       const fog = (z) => clamp(1.3 - (z - (D - R)) / (2 * R) * 0.75, 0.35, 1);
       for (let k = 0; k < 140; k++) { const a = k / 140 * TAU; for (const rr of [R * 1.3]) { const p = P(Math.cos(a) * rr, FY, Math.sin(a) * rr); this.g(k % 2 ? '0' : '1', p[0], p[1], ink, 0.14 * fog(p[2]), 0.05 * f / p[2], false); } }

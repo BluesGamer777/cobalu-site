@@ -18,7 +18,7 @@
 .cx-field label{font-size:15px;font-weight:500;color:var(--color-neutral-200)}
 .cx-field .req{color:var(--tone);margin-left:2px}
 .cx-field .opt{font-weight:400;color:var(--color-neutral-500)}
-.cx-field input,.cx-field select,.cx-field textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);background:#11131e;color:var(--color-neutral-100);font:inherit;font-size:16px;line-height:1.4}
+.cx-field input,.cx-field select,.cx-field textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);background:#09101f;color:var(--color-neutral-100);font:inherit;font-size:16px;line-height:1.4}
 .cx-field textarea{min-height:150px;resize:vertical}
 .cx-field select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,var(--color-neutral-400) 50%),linear-gradient(135deg,var(--color-neutral-400) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .cx-field input:focus,.cx-field select:focus,.cx-field textarea:focus{outline:2px solid var(--tone);outline-offset:1px;border-color:var(--tone)}

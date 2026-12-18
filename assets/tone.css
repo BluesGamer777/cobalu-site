@@ -1,18 +1,17 @@
-/* Cobalu page accents. Every page and card sets three variables through one class, and the hero, eyebrow number,
-   icons, card arrow and Next card read them:
-     --tone         the accent (numbers, icons, highlights; all above 7:1 contrast on the page ground #161826)
-     --tone-ground  the hero edge and card ground
+/* Per-product and per-service tones. Each class sets three variables used on its own page and on its home card:
+     --tone         the accent (rules, badges, diagram highlight, hero tint)
+     --tone-ground  the dark cobalt-harmonized page background
      --tone-glow    the hero and card centre
-   Products: Renegade, Sojourner, Savant. Services: CyberData API, Security consulting, Private AI.
-   Blurple (--color-accent) stays the site-wide action colour for links, buttons and focus rings.
+   Products: Renegade, Sojourner, Savant. Services: Cybersecurity, Artificial Intelligence.
+   Logo blue (#5b8cff, --color-accent) is the site-wide action colour for links, buttons and focus rings.
    The canvas instruments take the same accent as a literal hex in their accent="" attribute (canvas cannot read CSS
    variables), and so do the SMIL diagrams' fill attributes, so change those together with the values here. */
-.tone-renegade{--tone:#ff8a70;--tone-ground:#2a1414;--tone-glow:#3f1f1b}
-.tone-sojourner{--tone:#86dcc6;--tone-ground:#0e2523;--tone-glow:#173a36}
-.tone-savant{--tone:#aed474;--tone-ground:#16230f;--tone-glow:#24361a}
-.tone-api{--tone:#ecc57a;--tone-ground:#272012;--tone-glow:#3b301a}
-.tone-consulting{--tone:#7db4f2;--tone-ground:#131d28;--tone-glow:#1b2a3b}
-.tone-private-ai{--tone:#e59bc8;--tone-ground:#28131f;--tone-glow:#3b1b2f}
-/* The site accent as a tone, for parts that are not about one product or service (/services, /consult, 404) */
-.tone-site{--tone:#9184d9;--tone-ground:#1b1b2c;--tone-glow:#272640}
+.tone-renegade{--tone:#ff8a70;--tone-ground:#191521;--tone-glow:#2d1e26}
+.tone-sojourner{--tone:#86dcc6;--tone-ground:#0c1b24;--tone-glow:#143038}
+.tone-savant{--tone:#aed474;--tone-ground:#101b1e;--tone-glow:#1b2e2a}
+.tone-api{--tone:#ecc57a;--tone-ground:#141822;--tone-glow:#23242c}
+.tone-consulting{--tone:#7db4f2;--tone-ground:#0c1526;--tone-glow:#152745}
+.tone-private-ai{--tone:#e59bc8;--tone-ground:#151424;--tone-glow:#281e36}
+/* The site accent as a tone, for parts that are not about one product or service (/about, /vision, /consult, 404) */
+.tone-site{--tone:#5b8cff;--tone-ground:#0d1629;--tone-glow:#17284a}
 .tone{color:var(--tone)}

@@ -11,10 +11,12 @@
 import { DurableObject } from "cloudflare:workers";
 
 const TOPICS = {
-  consulting: "Security consulting",
-  api: "CyberData API",
-  "sovereign-ai": "Sovereign AI",
-  "private-ai": "Sovereign AI", // old name, still accepted
+  cybersecurity: "Cybersecurity",
+  ai: "Artificial Intelligence",
+  consulting: "Cybersecurity", // old name, still accepted
+  api: "CyberData API", // retired service, still accepted from old links
+  "sovereign-ai": "Artificial Intelligence", // old name, still accepted
+  "private-ai": "Artificial Intelligence", // old name, still accepted
   renegade: "Early access: Renegade",
   sojourner: "Early access: Sojourner",
   savant: "Early access: Savant",
