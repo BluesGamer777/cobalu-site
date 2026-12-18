@@ -183,9 +183,8 @@ footer .foot-sep{color:var(--color-neutral-700)}
 .nav-dd-panel a[href="/renegade"]{--dd:#ff8a70}
 .nav-dd-panel a[href="/sojourner"]{--dd:#86dcc6}
 .nav-dd-panel a[href="/savant"]{--dd:#aed474}
-.nav-dd-panel a[href="/services/api"]{--dd:#ecc57a}
-.nav-dd-panel a[href="/services/consulting"]{--dd:#7db4f2}
-.nav-dd-panel a[href="/services/sovereign-ai"]{--dd:#e59bc8}
+.nav-dd-panel a[href="/services/cybersecurity"]{--dd:#7db4f2}
+.nav-dd-panel a[href="/services/ai"]{--dd:#e59bc8}
 .nav-dd-panel a{color:color-mix(in srgb,var(--dd) 72%,var(--color-neutral-100)) !important}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible,.nav-dd-panel a[aria-current="page"]{color:var(--dd) !important}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible{background:color-mix(in srgb,var(--dd) 10%,var(--color-neutral-900))}

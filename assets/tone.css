@@ -2,7 +2,7 @@
      --tone         the accent (rules, badges, diagram highlight, hero tint)
      --tone-ground  the dark cobalt-harmonized page background
      --tone-glow    the hero and card centre
-   Products: Renegade, Sojourner, Savant. Services: CyberData API, Security consulting, Sovereign AI.
+   Products: Renegade, Sojourner, Savant. Services: Cybersecurity, Artificial Intelligence.
    Logo blue (#5b8cff, --color-accent) is the site-wide action colour for links, buttons and focus rings.
    The canvas instruments take the same accent as a literal hex in their accent="" attribute (canvas cannot read CSS
    variables), and so do the SMIL diagrams' fill attributes, so change those together with the values here. */
