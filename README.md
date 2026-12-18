@@ -23,8 +23,10 @@ assets/consult.js      consult form: topic preselect, checks, fetch submit, succ
 assets/consult.css     consult form and 404 page rules
 assets/og.png          1200x630 share image (og:image and twitter:image)
 sitemap.xml, robots.txt, .well-known/security.txt, favicon.ico, apple-touch-icon.png
-assets/hero.js         home hero: the coastline canvas. ~30 fps, pixel ratio capped at 2, pauses off screen, one
-                       still frame under reduced motion
+assets/hero.js         home hero: the "Dusk" lighthouse scene (Dec 18, 2026 design), drawn as ones and zeros on
+                       #sea. ~30 fps on touch devices, ~45 fps otherwise, pixel ratio capped at 2, pauses off screen
+                       or in a hidden tab, one still frame (t = 3.4) under reduced motion. Without JavaScript,
+                       home.css shows a still WebP of the scene (assets/hero-still-home*.webp).
 assets/instrument-hero.js  <cobalu-instrument> custom element: product page heroes (vanilla JS, ~30 fps, pauses off screen, one still frame at t = 0 under
                        reduced motion, so every scene must look complete at t = 0). Variants in use: Renegade = ring
                        (renegade_z), Sojourner = sonar scope (sojourner_a), Savant = sand (analyst_r). The
@@ -40,7 +42,8 @@ assets/site.css        shared rules: self-hosted @font-face, shared tokens (sect
 assets/product.js      scroll reveals; under reduced motion it freezes the how-it-works diagrams 85% through
 assets/menu.js         Products, Services and Company menus; the triggers are buttons that only open and close a menu.
                        Hover opens on desktop, a click or tap toggles, and only one is open at a time
-assets/notice.js       cookie notice (no tracking cookies; dismissal stored in localStorage)
+assets/notice.js       cookie notice (no tracking cookies; dismissal stored in localStorage). On the home page it
+                       waits below the fold until the visitor scrolls, so it never covers the hero on first load
 _ds/nocturne-*/        the Nocturne design system (styles.css and its readme)
 assets/favicon.svg
 fonts/                 self-hosted Inter, Source Serif 4 and JetBrains Mono (latin subset, variable WOFF2; licences in
@@ -64,7 +67,7 @@ site is meant to be served from the root of a domain (cobalu.com or a preview UR
 
 ## Home page
 
-Under the unchanged hero: an overview (#overview, the Explore target) with three value cards (Visibility, Testing,
+Under the hero: an overview (#overview, the Explore target) with three value cards (Visibility, Testing,
 Control), each with its own small inline SVG drawing; "How we work" (AI advises, people decide); and the shared contact band in the site tone. About us and Vision each live on their own pages (/about, /vision). The home page has no product or service cards or links in its body; those live in the header dropdowns and the footer. The
 drawings are CSS-animated and hold a still, complete frame under reduced motion.
 

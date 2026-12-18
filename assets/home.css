@@ -229,3 +229,37 @@
   .home .ho-tick{stroke-dashoffset:0}
   .home .ho-rail-fill{stroke-dashoffset:34}
 }
+
+/* ---- "Dusk" lighthouse hero (Dec 18, 2026 design, cobalu-hero.html) ----
+   The design's <style> block, scoped to the home hero. The header keeps the site's own logo and menus. */
+.home .home-hero.hero{--hero-ink:#eef2fa;--hero-ink-2:#c3cbe0;--hero-accent:#5b8cff;--safe-b:env(safe-area-inset-bottom,0px);
+  position:relative;display:block;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:#060914;color:var(--hero-ink);touch-action:pan-y}
+.home .hero #sea{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+/* no JavaScript: a still frame of the scene sits behind the copy */
+html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.webp?v=12181640) center/cover no-repeat}
+@media (max-width:899px){html:not(.js) .home .hero #sea{background-image:url(/assets/hero-still-home-mobile.webp?v=12181640)}}
+.home .hero .hero-head{position:absolute;top:0;left:0;right:0;z-index:5}
+.home .hero .copy{position:absolute;z-index:1;left:22px;right:22px;top:15svh;max-width:640px}
+.home .hero .copy h1{margin:0;font-weight:500;letter-spacing:-.035em;line-height:.98;font-size:clamp(46px,12.5vw,92px);color:var(--hero-ink)}
+.home .hero .cursor{display:inline-block;width:.42em;height:.07em;background:var(--hero-accent);margin-left:.04em;
+  box-shadow:0 0 18px var(--hero-accent);animation:hero-blink 1.1s steps(1) infinite}
+@keyframes hero-blink{50%{opacity:0}}
+.home .hero .sub{margin:18px 0 0;font-size:clamp(17px,4.6vw,21px);line-height:1.42;color:var(--hero-ink-2);max-width:30ch;text-wrap:pretty}
+.home .hero .explore{z-index:2;right:22px;bottom:calc(26px + var(--safe-b));gap:10px;color:var(--hero-ink);font-size:17px;
+  padding:12px 18px 12px 22px;border-color:rgba(255,255,255,.28);background:rgba(8,12,24,.28);transition:opacity .3s,background .2s,border-color .2s,color .2s}
+.home .hero .explore:hover{border-color:var(--hero-accent)}
+.home .hero .explore svg{flex:none}
+.home .hero-fade{height:clamp(80px,12vh,140px);background:linear-gradient(to bottom,#060914,var(--color-bg))}
+@media (min-width:900px){
+  .home .hero .copy{left:48px;top:22vh}
+  .home .hero .sub{max-width:34ch}
+  .home .hero .explore{right:48px;bottom:36px}
+}
+@media (prefers-reduced-motion:reduce){.home .hero .cursor{animation:none}}
+/* cookie notice on the home page: kept off the hero on first load, shown once the visitor scrolls (notice.js) */
+.cookie-notice.cn-wait{transform:translateY(110%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
+.cookie-notice{transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+@media (prefers-reduced-motion:reduce){.cookie-notice,.cookie-notice.cn-wait{transition:none}}
+/* while the notice is still waiting below the fold, the Explore button keeps its design position */
+.home.has-cookie-notice.cn-wait .explore{bottom:calc(26px + var(--safe-b))}
+@media (min-width:900px){.home.has-cookie-notice.cn-wait .explore{bottom:36px}}
