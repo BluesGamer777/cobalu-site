@@ -238,7 +238,9 @@
       this.cv.height = Math.round(this.H * this.dpr);
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-      this.cell = this.W < 640 ? 19 : this.W < 1024 ? 17 : 16;
+      // Mobile portrait/narrow: finer glyph grid (~40-46 columns) so the geometric 0/1 art stays crisp
+      if (this.W < 768) this.cell = Math.max(8, Math.min(11, this.W / 43));
+      else this.cell = this.W < 1024 ? 17 : 16;
       this.cols = Math.ceil(this.W / this.cell);
       this.rows = Math.ceil(this.H / this.cell);
       this.ox = (this.W - this.cols * this.cell) * 0.5;
@@ -252,8 +254,11 @@
 
       this.cx = this.W * 0.5;
       this.cy = this.H * 0.49;
-      const clearRx = Math.min(this.W * 0.34, 330);
-      const clearRy = Math.min(this.H * 0.23, 148);
+      const narrow = this.W < 768 && this.H > this.W;
+      // On tall narrow screens the text block is wide but short relative to the hero, so keep the quiet
+      // zone close to the text instead of dimming most of the middle of the screen.
+      const clearRx = narrow ? this.W * 0.36 : Math.min(this.W * 0.34, 330);
+      const clearRy = narrow ? Math.min(this.H * 0.13, 120) : Math.min(this.H * 0.23, 148);
       const edgeRx = this.W * 0.58;
       const edgeRy = this.H * 0.58;
 
