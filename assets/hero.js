@@ -169,7 +169,7 @@
 window.LighthouseScene = (V) => {
   const {hash, n1, fbm, clamp, sstep, lerp} = Hero;
   const P = Object.assign({
-    acc: [150,160,255], sky: ['#060a17','#141b33','#3a2c3e','#7a4d45'],
+    acc: [91,140,255], sky: ['#060a17','#141b33','#3a2c3e','#7a4d45'],
     glow0: '255,190,110', glow1: '240,140,90', glow2: '140,80,120', rim: '255,175,120',
     water: '10,16,34', wave: '150,165,215', glit: [255,190,120],
   }, V.pal || {});
@@ -222,7 +222,7 @@ window.LighthouseScene = (V) => {
     // lantern room (bright), mullions, dome, vent, rod
     const lw = wt*.78, lt = top - h*.16;
     const lg = c.createLinearGradient(0, lt, 0, top - h*.03);
-    lg.addColorStop(0, `rgba(235,238,255,${lit})`); lg.addColorStop(1, `rgba(170,180,255,${lit})`);
+    lg.addColorStop(0, `rgba(238,244,255,${lit})`); lg.addColorStop(1, `rgba(140,176,255,${lit})`);
     c.fillStyle = lg; c.fillRect(x - lw/2, lt, lw, h*.13);
     c.fillStyle = 'rgba(18,22,40,.9)';
     for (const f of [-.5, -.17, .17, .5]) c.fillRect(x + f*lw - h*.004, lt, h*.008, h*.13);
@@ -530,7 +530,7 @@ window.LighthouseScene = (V) => {
           const dd = n/34, y = hz + 3 + (H - hz)*Math.pow(dd, 1.5);
           const x = lampX + (n1(n*2.3 + t*1.7) - .5)*lerp(4, 70, dd)*(1 + flash);
           const a = k2*(.25 + .6*flash)*(1 - dd*.85)*sstep(.25, .55, n1(n*1.1 + t*2.2));
-          c.fillStyle = `rgba(${ACC[0] + 60},${ACC[1] + 60},255,${a})`; c.fillRect(x - 4 - dd*14, y, 8 + dd*28, 1 + dd*2.5);
+          c.fillStyle = `rgba(216,230,255,${a})`; c.fillRect(x - 4 - dd*14, y, 8 + dd*28, 1 + dd*2.5);
         }
       }
       // foam where land meets the sea
@@ -560,26 +560,9 @@ window.LighthouseScene = (V) => {
           c.save(); c.translate(x,y); c.scale(1,.12); c.translate(-x,-y); c.fillStyle = g; c.fillRect(x - w, y - w, w*2, w*2); c.restore();
         }
       }
-      // what's under the surface (scroll reveal)
+      // the scroll reveal no longer paints anything under the surface: the water keeps the dark
+      // reflections of the sea stacks and headland while the visitor scrolls down
       const rv = env.reveal;
-      if (rv > 0){
-        c.save(); c.beginPath(); c.rect(0, hz + 1, W, H); c.clip();
-        G.anchors = [];
-        lands.forEach((L, i) => {
-          if (L.base > hz + 4) return;
-          c.beginPath(); c.moveTo(L.x0 - 10, hz);
-          let best = {x: L.x0, y: hz};
-          for (let x = Math.max(-10, L.x0 - 20); x <= Math.min(W + 10, L.x1 + 20); x += 3){
-            const tp = L.top(Math.min(Math.max(x, L.x0 + 1), L.x1 - 1)); const hgt = isFinite(tp) ? hz - tp : 0;
-            const y = hz + (hgt*2.6 + 14)*(1 - Math.pow(Math.abs((x - (L.x0 + L.x1)/2)/((L.x1 - L.x0)/2 + 20)), 4));
-            c.lineTo(x, y); if (y > best.y) best = {x, y};
-          }
-          c.lineTo(Math.min(W + 10, L.x1 + 20), hz); c.closePath();
-          c.fillStyle = `rgba(${ACC},${.5*rv})`; c.fill();
-          G.anchors.push({x: best.x, y: hz + (best.y - hz)*.55});
-        });
-        c.restore();
-      }
 
       // ---- compose: underlay, crisp details, glyphs, glows
       const img = bx.getImageData(0,0,bw,bh).data;
@@ -632,12 +615,12 @@ window.LighthouseScene = (V) => {
       }
       const fr = lh.h*(.14 + .1*facing + .4*flash);
       const lg2 = ctx.createRadialGradient(lampX, lampY, 0, lampX, lampY, fr);
-      lg2.addColorStop(0,'rgba(235,238,255,.95)'); lg2.addColorStop(.2,'rgba(160,170,255,.5)'); lg2.addColorStop(1,'rgba(150,160,255,0)');
+      lg2.addColorStop(0,'rgba(238,244,255,.95)'); lg2.addColorStop(.2,'rgba(140,176,255,.5)'); lg2.addColorStop(1,'rgba(91,140,255,0)');
       ctx.fillStyle = lg2; ctx.fillRect(lampX - fr, lampY - fr, fr*2, fr*2);
       if (flash > .05){
         const sl = lh.h*(.4 + 2.6*flash), sh = Math.max(1, lh.h*.012);
         const sg2 = ctx.createLinearGradient(lampX - sl, 0, lampX + sl, 0);
-        sg2.addColorStop(0, 'rgba(160,170,255,0)'); sg2.addColorStop(.5, `rgba(225,230,255,${.75*flash})`); sg2.addColorStop(1, 'rgba(160,170,255,0)');
+        sg2.addColorStop(0, 'rgba(140,176,255,0)'); sg2.addColorStop(.5, `rgba(238,244,255,${.75*flash})`); sg2.addColorStop(1, 'rgba(140,176,255,0)');
         ctx.fillStyle = sg2; ctx.fillRect(lampX - sl, lampY - sh/2, sl*2, sh);
       }
       ctx.restore();
@@ -652,7 +635,7 @@ window.LighthouseScene = (V) => {
 /* ---- final "Dusk" configuration: one beam, no button, original-leaning palette, subtle glyphs ---- */
 Hero.start(LighthouseScene({
   clouds: true, staticT: 3.4,
-  ui: 'explore', noTags: true, accent: '#7382f8', beams: 1, copy: { cta: null },
+  ui: 'explore', noTags: true, accent: '#5b8cff', beams: 1, copy: { cta: null },
   // palette: halfway between the first prototype and the original site art
   pal: {
     acc: [124,138,250],

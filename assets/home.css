@@ -232,12 +232,12 @@
 
 /* ---- "Dusk" lighthouse hero (Dec 18, 2026 design, cobalu-hero.html) ----
    The design's <style> block, scoped to the home hero. The header keeps the site's own logo and menus. */
-.home .home-hero.hero{--hero-ink:#eef2fa;--hero-ink-2:#c3cbe0;--hero-accent:#7382f8;--safe-b:env(safe-area-inset-bottom,0px);
+.home .home-hero.hero{--hero-ink:#eef2fa;--hero-ink-2:#c3cbe0;--hero-accent:#5b8cff;--safe-b:env(safe-area-inset-bottom,0px);
   position:relative;display:block;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:#060914;color:var(--hero-ink);touch-action:pan-y}
 .home .hero #sea{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
 /* no JavaScript: a still frame of the scene sits behind the copy */
-html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.webp) center/cover no-repeat}
-@media (max-width:899px){html:not(.js) .home .hero #sea{background-image:url(/assets/hero-still-home-mobile.webp)}}
+html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.webp?v=12181640) center/cover no-repeat}
+@media (max-width:899px){html:not(.js) .home .hero #sea{background-image:url(/assets/hero-still-home-mobile.webp?v=12181640)}}
 .home .hero .hero-head{position:absolute;top:0;left:0;right:0;z-index:5}
 .home .hero .copy{position:absolute;z-index:1;left:22px;right:22px;top:15svh;max-width:640px}
 .home .hero .copy h1{margin:0;font-weight:500;letter-spacing:-.035em;line-height:.98;font-size:clamp(46px,12.5vw,92px);color:var(--hero-ink)}
