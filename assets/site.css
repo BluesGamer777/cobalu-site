@@ -71,6 +71,10 @@ body.has-cookie-notice{padding-bottom:var(--cn-h,5.5rem)}
    second (Services) to the left, so neither panel runs off a phone screen when the nav wraps under the wordmark. */
 .nav-dd{position:relative}
 .nav-dd-link{display:flex;align-items:center;gap:6px}
+/* Menu triggers are buttons (menu only, they do not navigate): look exactly like the links they replaced. */
+button.nav-dd-link{font:inherit;line-height:inherit;letter-spacing:inherit;color:var(--color-neutral-200);background:none;border:0;cursor:pointer;-webkit-appearance:none;appearance:none;text-align:left}
+button.nav-dd-link:hover{color:var(--color-accent-300)}
+button.nav-dd-link.cur{color:var(--color-accent-200)}
 .nav-dd-link.cur{color:var(--color-accent-200) !important}
 .nav-dd-menu{display:none;position:absolute;top:100%;right:-12px;padding-top:12px;z-index:30}
 .nav-dd:first-child .nav-dd-menu{right:auto;left:-12px}
@@ -80,6 +84,7 @@ body.has-cookie-notice{padding-bottom:var(--cn-h,5.5rem)}
    links are not focusable. */
 @media (hover:hover){.nav-dd:hover .nav-dd-menu{display:block}
   nav:has(.nav-dd:hover) .nav-dd.open:not(:hover) .nav-dd-menu{display:none}}
+@media (hover:hover){.nav-dd.dismissed .nav-dd-menu,.nav-dd.dismissed:hover .nav-dd-menu{display:none}}
 .nav-dd-panel{display:flex;flex-direction:column;min-width:220px;padding:var(--space-2);background:var(--color-surface);border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);box-shadow:var(--shadow-lg)}
 .nav-dd-panel a{display:flex;align-items:center;gap:var(--space-3);min-height:44px;padding:0 var(--space-3);border-radius:var(--radius-sm);color:var(--color-neutral-100) !important;text-decoration:none;white-space:nowrap;font-size:17px}
 .nav-dd-panel a:hover,.nav-dd-panel a:focus-visible{background:var(--color-neutral-900);color:var(--color-accent-200) !important}
