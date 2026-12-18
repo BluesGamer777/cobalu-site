@@ -140,3 +140,125 @@ html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.we
 /* while the notice is still waiting below the fold, the Explore button keeps its design position */
 .home.has-cookie-notice.cn-wait .explore{bottom:calc(26px + var(--safe-b))}
 @media (min-width:900px){.home.has-cookie-notice.cn-wait .explore{bottom:36px}}
+
+/* ---- Variant B looping visuals (Dec 18, 2026) ----
+   Calm, continuous loops on the nine section drawings. Only opacity, transform and stroke-dashoffset move.
+   Rotations and scales use transform-box: fill-box with transform-origin: center, which resolves to each shape's own
+   centre in every engine, including iOS Safari, so a shape never drifts. Elements that carry an SVG transform attribute
+   are never animated directly (a CSS transform would replace that attribute); their untransformed children are. */
+.home .vb-bento svg *, .home .vb-flow svg * { transform-box: fill-box; transform-origin: center; }
+
+/* Know what's exposed: Visibility */
+.home .vb-sonar { opacity: 0; stroke-width: 1.5; animation: vb-sonar 5.6s cubic-bezier(.2,.6,.3,1) infinite; }
+.home .vb-sonar-2 { animation-delay: -2.8s; }
+@keyframes vb-sonar { 0% { transform: scale(.55); opacity: 0; } 12% { opacity: .85; } 70% { opacity: .22; } 100% { transform: scale(3.4); opacity: 0; } }
+.home .vb-beam-shim { animation: vb-beam 5.6s ease-in-out infinite; }
+@keyframes vb-beam { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: .85; } 70% { opacity: .45; } 100% { transform: translateY(118px); opacity: 0; } }
+.home .vb-beacon-ring { animation: vb-breathe-ring 5.6s ease-in-out infinite; }
+@keyframes vb-breathe-ring { 0%, 100% { opacity: .45; transform: scale(.92); } 50% { opacity: .9; transform: scale(1.12); } }
+.home .vb-nd { animation: vb-node 7.2s ease-in-out infinite; }
+.home .vb-nd-a2 { animation-delay: .7s; }
+.home .vb-nd-a3 { animation-delay: 1.4s; }
+.home .vb-nd-a4 { animation-delay: 2.1s; }
+.home .vb-nd-a5 { animation-delay: 2.8s; }
+@keyframes vb-node { 0%, 24%, 100% { fill: #9fb8ea; transform: scale(1); } 10% { fill: #f0f5ff; transform: scale(1.7); } }
+.home .vb-chip-dot { animation: vb-live 2.8s ease-in-out infinite; }
+.home .vb-chip-ring { animation: vb-live-ring 2.8s ease-out infinite; }
+@keyframes vb-live { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes vb-live-ring { 0% { transform: scale(.7); opacity: .7; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
+
+/* Know what's exposed: Testing */
+.home .vb-flow-in, .home .vb-flow-out { stroke-dashoffset: 58; animation: vb-dash-58 3.6s linear infinite; }
+.home .vb-flow-out { animation-delay: -1.8s; }
+@keyframes vb-dash-58 { to { stroke-dashoffset: 0; } }
+.home .vb-verify-glow { animation: vb-glow 4.8s ease-in-out infinite; }
+@keyframes vb-glow { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+.home .vb-verify-pulse { opacity: 0; animation: vb-ring-out 4.8s cubic-bezier(.2,.6,.3,1) infinite; }
+@keyframes vb-ring-out { 0% { transform: scale(1); opacity: 0; } 15% { opacity: .45; } 100% { transform: scale(1.38); opacity: 0; } }
+
+/* Know what's exposed: Control */
+.home .vb-orbit { animation: vb-spin 48s linear infinite; }
+.home .vb-orbit-rev { animation: vb-spin-rev 64s linear infinite; }
+@keyframes vb-spin { to { transform: rotate(360deg); } }
+@keyframes vb-spin-rev { to { transform: rotate(-360deg); } }
+.home .vb-ctrl-glow { animation: vb-glow-soft 7s ease-in-out infinite; }
+@keyframes vb-glow-soft { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+.home .vb-lock-glow { opacity: 0; animation: vb-lock 5.2s ease-in-out infinite; }
+@keyframes vb-lock { 0%, 100% { opacity: .15; transform: scale(.85); } 50% { opacity: .8; transform: scale(1.1); } }
+.home .vb-led { animation: vb-led 4.8s ease-in-out infinite; }
+.home .vb-led-2 { animation-delay: .8s; }
+.home .vb-led-3 { animation-delay: 1.6s; }
+@keyframes vb-led { 0%, 30%, 100% { opacity: .55; } 12% { opacity: 1; } }
+
+/* How we work: 01 Understand */
+.home .vb-sweep { transform-box: view-box; transform-origin: 150px 85px; animation: vb-spin 9s linear infinite; }
+.home .vb-ping { animation: vb-ping 9s ease-out infinite; }
+.home .vb-ping-p2 { animation-delay: -7.9s; }
+.home .vb-ping-p3 { animation-delay: -6.9s; }
+.home .vb-ping-p4 { animation-delay: -4.3s; }
+.home .vb-ping-p5 { animation-delay: -2.4s; }
+.home .vb-ping-p6 { animation-delay: -1.4s; }
+@keyframes vb-ping { 0% { stroke: #d6e4ff; stroke-width: 2.2; } 14%, 100% { stroke: #6f8cc4; stroke-width: 1.2; } }
+.home .vb-ping-p3 { animation-name: vb-ping-dim; }
+@keyframes vb-ping-dim { 0% { stroke: #a9c5ff; stroke-width: 2; } 14%, 100% { stroke: #3d5480; stroke-width: 1.2; } }
+
+/* How we work: 02 Insight */
+.home .vb-trace { stroke-dashoffset: 12; opacity: 0; animation: vb-trace 4.8s cubic-bezier(.4,0,.3,1) infinite; }
+.home .vb-trace-2 { animation-delay: .25s; }
+.home .vb-trace-3 { animation-delay: .5s; }
+.home .vb-trace-4 { animation-delay: .75s; }
+.home .vb-trace-5 { animation-delay: 1s; }
+@keyframes vb-trace { 0% { stroke-dashoffset: 12; opacity: 0; } 8% { opacity: .85; } 55% { opacity: .85; } 66%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+.home .vb-trace-mid { stroke-dashoffset: 30; opacity: 0; animation: vb-trace-mid 4.8s ease-in-out infinite; }
+@keyframes vb-trace-mid { 0%, 50% { stroke-dashoffset: 30; opacity: 0; } 58% { opacity: .8; } 70%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+.home .vb-top-bar { animation: vb-top-bar 4.8s ease-in-out infinite; }
+@keyframes vb-top-bar { 0%, 60%, 100% { opacity: 1; } 76% { opacity: .72; } }
+
+/* How we work: 03 Improvement */
+.home .vb-climb { stroke-dashoffset: 14; opacity: 0; animation: vb-climb 6s cubic-bezier(.45,0,.35,1) infinite; }
+@keyframes vb-climb { 0% { stroke-dashoffset: 14; opacity: 0; } 8% { opacity: .8; } 70% { opacity: .8; } 80%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+.home .vb-step { animation: vb-step 6s ease-in-out infinite; }
+.home .vb-step-s2 { animation-delay: 1.1s; }
+.home .vb-step-s3 { animation-name: vb-step, vb-step-lit; }
+.home .vb-step-s4 { animation-name: vb-step, vb-step-dim; }
+.home .vb-step-s3 { animation-delay: 2.2s; }
+.home .vb-step-s4 { animation-delay: 3.3s; }
+@keyframes vb-step { 0%, 26%, 100% { transform: scale(1); } 10% { transform: scale(1.35); } }
+@keyframes vb-step-lit { 0%, 26%, 100% { stroke: #8cb0ff; } 10% { stroke: #e6efff; } }
+@keyframes vb-step-dim { 0%, 26%, 100% { stroke: #4d6699; } 10% { stroke: #a9c5ff; } }
+.home .vb-loop-ico { transform-box: fill-box; transform-origin: center; animation: vb-loop-ico 12s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes vb-loop-ico { 0%, 70% { transform: rotate(0deg); opacity: .8; } 85% { transform: rotate(360deg); opacity: 1; } 100% { transform: rotate(360deg); opacity: .8; } }
+
+/* What you walk away with */
+.home .vb-hot-glow { animation: vb-glow 4.4s ease-in-out infinite; }
+.home .vb-hot-ring { opacity: 0; animation: vb-hot 4.4s cubic-bezier(.2,.6,.3,1) infinite; }
+.home .vb-hot-ring-2 { animation-delay: -2.2s; }
+@keyframes vb-hot { 0% { transform: scale(.8); opacity: 0; } 15% { opacity: .6; } 100% { transform: scale(2.1); opacity: 0; } }
+.home .vb-rank { animation: vb-rank 6s ease-in-out infinite; }
+.home .vb-rank-2 { animation-delay: .45s; }
+.home .vb-rank-3 { animation-delay: .9s; }
+.home .vb-rank-4 { animation-delay: 1.35s; }
+.home .vb-rank-5 { animation-delay: 1.8s; }
+@keyframes vb-rank { 0%, 30%, 100% { opacity: 1; } 14% { opacity: .55; } }
+.home .vb-chk { animation: vb-chk 5.4s ease-in-out infinite; }
+.home .vb-chk-2 { animation-delay: .7s; }
+.home .vb-chk-3 { animation-delay: 1.4s; }
+@keyframes vb-chk { 0%, 32%, 100% { opacity: .7; } 14% { opacity: 1; } }
+.home .vb-seal { animation: vb-seal 5.4s ease-in-out infinite; }
+@keyframes vb-seal { 0%, 100% { stroke-opacity: .45; } 50% { stroke-opacity: 1; } }
+.home .vb-tl { animation: vb-tl 6.6s ease-in-out infinite; }
+.home .vb-tl-t2 { animation-delay: .9s; }
+.home .vb-tl-t3 { animation-delay: 1.8s; }
+@keyframes vb-tl { 0%, 36%, 100% { opacity: 1; } 16% { opacity: .45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .home .vb-sonar, .home .vb-beam-shim, .home .vb-beacon-ring, .home .vb-nd, .home .vb-chip-dot, .home .vb-chip-ring,
+  .home .vb-flow-in, .home .vb-flow-out, .home .vb-verify-glow, .home .vb-verify-pulse,
+  .home .vb-orbit, .home .vb-orbit-rev, .home .vb-ctrl-glow, .home .vb-lock-glow, .home .vb-led,
+  .home .vb-sweep, .home .vb-ping, .home .vb-trace, .home .vb-trace-mid, .home .vb-top-bar,
+  .home .vb-climb, .home .vb-step, .home .vb-loop-ico,
+  .home .vb-hot-glow, .home .vb-hot-ring, .home .vb-rank, .home .vb-chk, .home .vb-seal, .home .vb-tl { animation: none; }
+  /* added moving parts rest hidden, so the still frame is the original drawing */
+  .home .vb-sonar, .home .vb-beam-shim, .home .vb-verify-pulse, .home .vb-lock-glow, .home .vb-hot-ring,
+  .home .vb-trace, .home .vb-trace-mid, .home .vb-climb, .home .vb-sweep { opacity: 0; }
+}
