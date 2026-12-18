@@ -56,6 +56,7 @@
       this.W = W; this.H = H;
       this.mob = W < 768 && H > W * 1.2;
       this.key = (this.getAttribute('kind') || 'renegade') + '_' + ((this.getAttribute('variant') || 'a').toLowerCase());
+      this.place();
       this.acc = this.getAttribute('accent') || '#86dcc6';
       this.ink = this.getAttribute('ink') || '#efe6d8';
       if (!this.st || this.st.key !== this.key || this.st.W !== W || this.st.H !== H) this.st = { key: this.key, W, H };
@@ -63,7 +64,7 @@
       this.draw(0);
     }
     g(ch, x, y, c, a, px, b) {
-      if (this.mob) { if (this.key === 'renegade_z') { px = Math.max(px * 2.0, 4.5); a *= 1.55; } else if (this.key === 'sojourner_a') a *= 1.3; }
+      if (this.mob) { if (this.key === 'renegade_z') { px = Math.max(px * 2.0, this.rgF ? Math.min(4.5, 4.5 * this.rgF / 240) : 4.5); a *= 1.55; } else if (this.key === 'sojourner_a') a *= 1.3; }
       a *= this.dim(x, y); if (a < 0.02) return;
       const f = (b ? '600 ' : '') + Math.round(px) + 'px ' + SERIF, ctx = this.ctx;
       if (f !== this._f) { ctx.font = f; this._f = f; }
@@ -88,7 +89,25 @@
       ctx.beginPath(); ctx.moveTo(h[0][0], h[0][1]); for (let k = 1; k < h.length; k++) ctx.lineTo(h[k][0], h[k][1]); ctx.closePath(); ctx.fill(); ctx.restore();
       this._c = null; this._f = null;
     }
+    // Renegade, portrait phones: the copy block sits at the top under the header (product.css), so the ring is placed in
+    // the space left between the bottom of the copy and the scroll cue, centred there, and never runs under the text.
+    place() {
+      this.rgCy = 0; this.rgF = 0;
+      if (this.key !== 'renegade_z' || !this.mob) return;
+      const host = this.closest('.pp-hero'), title = host && host.querySelector('.pp-title');
+      const hr = this.getBoundingClientRect(), W = this.W, H = this.H;
+      let top = H * 0.46, bottom = H - 84;
+      if (title) { const kids = [...title.children].map(e => e.getBoundingClientRect()); if (kids.length) top = Math.max(...kids.map(r => r.bottom)) - hr.top + 22; }
+      const cue = host && host.querySelector('.pp-down'); if (cue) bottom = cue.getBoundingClientRect().top - hr.top - 18;
+      const VY = 1.12, K = 0.40 * VY; // drawn half-height of the ring, as a multiple of f
+      let f = Math.min(W * (W < 360 ? 0.80 : 0.92), H * 0.42);
+      f = Math.min(f, Math.max(60, bottom - top) / (2 * K)); // shrink so the whole ring fits between the copy and the cue
+      const ext = K * f;
+      const mid = Math.max(top + ext, Math.min((top + bottom) / 2, bottom - ext));
+      this.rgCy = mid / H; this.rgF = f;
+    }
     dim(x, y) {
+      if (this.mob && this.key === 'renegade_z') return 1; // portrait Renegade: text and ring are separated, so no centre fade
       const dx = (x - this.W / 2) / (this.W * 0.27), dy = (y - this.H / 2) / (this.H * 0.12);
       const d = dx * dx + dy * dy; return d >= 1 ? 1 : 0.22 + 0.78 * d;
     }
@@ -101,6 +120,7 @@
       const k = dt ? Math.min(1, dt * 4) : 1;
       this.sm.x += (tx - this.sm.x) * k; this.sm.y += (ty - this.sm.y) * k;
       this.clicks = this.clicks.filter(c => t - c.t < 4);
+      if (this.mob && this.key === 'renegade_z') this.place(); // follow the copy and the cue if they move (fonts, cookie notice dismissed)
       const fn = this[this.key] || this.renegade_z;
       fn.call(this, t, dt || 0);
       ctx.globalAlpha = 1;
@@ -181,7 +201,7 @@
 
     // RENEGADE Z: ring. Eight terminals built of 0s and 1s stand in a ring, cabled to a router at the centre; the camera orbits while the breach runs router to terminal and each screen spells BREACHED. Cursor steers the camera.
     renegade_z(t, dt) {
-      const { W, H, st, acc, ink } = this, N = 8, R = 3, D = 8.4, f = this.mob ? Math.min(W * (W < 360 ? 0.74 : 0.88), H * 0.62) : Math.min(W * 0.9, H * 1.55), cx = W / 2, cy = H * 0.5, GC = 33, GR = 21, SW = 1.1, SH = 0.7, FY = -0.75, PK = 1.4;
+      const { W, H, st, acc, ink } = this, N = 8, R = 3, D = 8.4, f = this.mob ? (this.rgF || Math.min(W * (W < 360 ? 0.80 : 0.92), H * 0.42)) : Math.min(W * 0.9, H * 1.55), cx = W / 2, cy = this.mob ? H * (this.rgCy || 0.70) : H * 0.5, GC = 33, GR = 21, SW = 1.1, SH = 0.7, FY = -0.75, PK = 1.4;
       if (!st.bmp) {
         const F = { B: ['110', '101', '110', '101', '110'], R: ['110', '101', '110', '101', '101'], E: ['111', '100', '110', '100', '111'], A: ['010', '101', '111', '101', '101'], C: ['011', '100', '100', '100', '011'], H: ['101', '101', '111', '101', '101'], D: ['110', '101', '101', '101', '110'] };
         const L = ['..XXXXX..', '.X.....X.', '.X.......', '.X.......', 'XXXXXXXXX', 'XXXX.XXXX', 'XXX...XXX', 'XXXX.XXXX', 'XXXXXXXXX'];
@@ -195,7 +215,7 @@
         else { st.k++; st.pk = { a: st.ord[st.k - 1], b: st.ord[st.k], t }; st.b[st.ord[st.k]] = t + PK; st.next = t + (st.k === N - 1 ? PK + 5 : PK + 0.6); }
       }
       const yaw = t * 0.1 + (this.sm.x / W - 0.5) * 0.9, pitch = 0.3 + (this.sm.y / H - 0.5) * 0.25, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const VY = this.mob ? (W < 360 ? 2.3 : clamp(H / W * 0.9, 1.45, 1.95)) : 1; // portrait: open the ring vertically so it frames the title instead of hiding behind it
+      const VY = this.mob ? 1.12 : 1; // portrait: the ring sits below the title block (see place()), slightly opened vertically so it keeps its depth
       const P = (x, y, z) => { const x1 = x * cyw - z * syw, z1 = x * syw + z * cyw, y2 = y * cp + z1 * sp, z2 = -y * sp + z1 * cp + D; return [cx + x1 * f / z2, cy - y2 * f * VY / z2, z2]; };
       const cam = [-D * cp * syw, D * sp, -D * cp * cyw];
       const fog = (z) => clamp(1.3 - (z - (D - R)) / (2 * R) * 0.75, 0.35, 1);

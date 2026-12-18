@@ -264,3 +264,16 @@ html:not(.js) .home .hero #sea{background:#060914 url(/assets/hero-still-home.we
   .home .vb-trace, .home .vb-trace-mid, .home .vb-climb { opacity: 0; }
   /* the radar sweep rests at its starting angle instead of disappearing */
 }
+
+/* ---- Phone landscape (Dec 18, 2026) ----
+   Short landscape screens (phones turned sideways, up to 520px tall): the hero is exactly one screen tall (it had a
+   560px minimum, which pushed the horizon and Explore below the fold), the copy starts a clear gap below the header
+   instead of 15svh (which put "See" against the logo), and the headline and subtitle scale with the screen height. */
+@media (max-height:520px) and (orientation:landscape){
+  .home .home-hero.hero{min-height:0;height:100svh}
+  .home .hero .copy{top:calc(60px + clamp(14px,5svh,24px));left:max(clamp(22px,5vw,48px),env(safe-area-inset-left,0px));right:22px;max-width:none}
+  .home .hero .copy h1{font-size:clamp(40px,13svh,58px);white-space:nowrap}
+  .home .hero .sub{margin-top:clamp(8px,2.6svh,14px);font-size:clamp(15px,4.2svh,18px);max-width:46ch}
+  .home .hero .explore{bottom:calc(16px + var(--safe-b));padding:9px 16px 9px 18px;font-size:15px}
+  .home.has-cookie-notice.cn-wait .explore{bottom:calc(16px + var(--safe-b))}
+}
