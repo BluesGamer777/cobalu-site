@@ -1,4 +1,5 @@
-/* Cobalu cookie notice: no tracking cookies. Dismissing stores that choice in localStorage. */
+/* Cobalu cookie notice: no tracking cookies. Dismissing stores that choice in localStorage.
+   On the home page it waits until the visitor scrolls, so it never covers the hero on first load. */
 (function () {
   "use strict";
   var KEY = "cobalu-notice-dismissed";
@@ -19,6 +20,7 @@
   function measure() { document.documentElement.style.setProperty("--cn-h", bar.offsetHeight + "px"); }
 
   function dismiss() {
+    document.body.classList.remove("cn-wait");
     try { localStorage.setItem(KEY, "1"); } catch (e) {}
     document.body.classList.remove("has-cookie-notice");
     document.documentElement.style.removeProperty("--cn-h");
@@ -33,8 +35,23 @@
     document.removeEventListener("keydown", onKey);
   });
 
+  // Home page: keep the notice off the hero on first load; slide it in after the first scroll.
+  var waitForScroll = document.body.classList.contains("home") && window.scrollY < 40;
+
+  function reveal() {
+    if (window.scrollY <= 40) return;
+    bar.classList.remove("cn-wait");
+    document.body.classList.remove("cn-wait");
+    window.removeEventListener("scroll", reveal);
+  }
+
   function mount() {
     document.body.classList.add("has-cookie-notice");
+    if (waitForScroll) {
+      bar.classList.add("cn-wait");
+      document.body.classList.add("cn-wait");
+      window.addEventListener("scroll", reveal, { passive: true });
+    }
     document.body.appendChild(bar);
     measure();
     if (window.ResizeObserver) { ro = new ResizeObserver(measure); ro.observe(bar); }
